@@ -1,43 +1,43 @@
 {
   "schema_version": 2,
   "report_date": "2026-12-04",
-  "generated_at": "2026-12-04T11:00:29+08:00",
+  "generated_at": "2026-12-04T22:57:58+08:00",
   "sourcing_rule_version": "sourcing-rules-v7.2.3-official-gameplay-value",
   "scan_summary": {
     "steam_candidates_seen": 260,
-    "steam_candidates_enriched": 2,
-    "media_signals_seen": 339,
-    "media_candidates_seen": 32,
-    "records_total": 289,
-    "formal": 1,
-    "candidate": 158,
-    "excluded": 130,
-    "new_qualified_count": 1,
-    "push_pool_count": 1,
+    "steam_candidates_enriched": 14,
+    "media_signals_seen": 350,
+    "media_candidates_seen": 43,
+    "records_total": 298,
+    "formal": 0,
+    "candidate": 170,
+    "excluded": 128,
+    "new_qualified_count": 0,
+    "push_pool_count": 0,
     "strict_formal_count": 0,
-    "near_pass_review_count": 1,
-    "steam_candidates_scheduled": 2,
-    "steam_candidates_reused": 257,
-    "steam_candidates_fresh_success": 2,
+    "near_pass_review_count": 0,
+    "steam_candidates_scheduled": 14,
+    "steam_candidates_reused": 245,
+    "steam_candidates_fresh_success": 14,
     "steam_candidates_failed": 0,
     "steam_candidates_deferred": 1,
     "steam_candidates_evaluated": 259,
     "backlog_unenriched_count": 1,
     "scheduler_lane_counts": {
-      "new": 1,
+      "new": 14,
       "backlog": 0,
-      "retry_refresh": 1
+      "retry_refresh": 0
     },
-    "evidence_snapshot_rejections": 1
+    "evidence_snapshot_rejections": 0
   },
   "candidates": [
     {
       "decision": "candidate",
       "publication_tier": null,
       "source_type": "media",
-      "project": "10月1日开放Demo试玩",
+      "project": "10月1日开放 Demo 试玩",
       "steam_app_id": null,
-      "dedupe_key": "project:10月1日开放demo试玩",
+      "dedupe_key": "project:10月1日开放 demo 试玩",
       "sourcing_lane": "indie_prelaunch",
       "sourcing_rule_version": "sourcing-rules-v7.2.3-official-gameplay-value",
       "matched_rules": [
@@ -90,6 +90,61 @@
       "decision": "candidate",
       "publication_tier": null,
       "source_type": "media",
+      "project": "Crazy Ant",
+      "steam_app_id": null,
+      "dedupe_key": "project:crazy ant",
+      "sourcing_lane": "indie_prelaunch",
+      "sourcing_rule_version": "sourcing-rules-v7.2.3-official-gameplay-value",
+      "matched_rules": [
+        "media_discovery",
+        "media_expanded",
+        "v7_indie/identity_and_dedupe",
+        "v7_indie/overseas_china_demand",
+        "v7_2_china_joint/identity_and_dedupe"
+      ],
+      "missing_evidence": [
+        "steam_app_id",
+        "steam_app_details",
+        "ea_status",
+        "visual_assets",
+        "steam_review_summary",
+        "prelaunch_window",
+        "publisher_china_capacity_clear",
+        "non_narrative_product",
+        "non_india_team",
+        "official_demo_or_playtest",
+        "official_gameplay",
+        "independent_quality_proof",
+        "non_steam_business_entry",
+        "concrete_china_bilibili_value"
+      ],
+      "exclusion_reasons": [],
+      "source_links": [
+        "https://www.bilibili.com/video/BV1yQk4z6Ee2/"
+      ],
+      "steam_review_summary": {
+        "status": "unknown",
+        "text": null,
+        "recommendation_count": null,
+        "positive_reviews": null,
+        "negative_reviews": null,
+        "total_reviews": null,
+        "positive_rate": null,
+        "language": null,
+        "purchase_type": null,
+        "source_status": "not_fetched"
+      },
+      "ea_state": "unknown",
+      "visual_state": {
+        "status": "unknown",
+        "screenshot_count": null,
+        "movie_count": null
+      }
+    },
+    {
+      "decision": "candidate",
+      "publication_tier": null,
+      "source_type": "media",
       "project": "SEA U AGAIN",
       "steam_app_id": null,
       "dedupe_key": "project:sea u again",
@@ -98,6 +153,7 @@
       "matched_rules": [
         "media_discovery",
         "media_strict",
+        "official_source_matched",
         "v7_indie/identity_and_dedupe",
         "v7_indie/non_steam_business_entry",
         "v7_indie/concrete_china_bilibili_value",
@@ -120,6 +176,7 @@
       ],
       "exclusion_reasons": [],
       "source_links": [
+        "https://www.bilibili.com/video/BV1pbW76SE4M/",
         "https://www.bilibili.com/video/BV1PFW26AEFf/",
         "https://yuanyangstudioitchio.itch.io/sea-u-again"
       ],
@@ -231,8 +288,7 @@
       ],
       "exclusion_reasons": [],
       "source_links": [
-        "http://www.gamelook.com.cn/2026/12/607905/",
-        "https://www.gcores.com/articles/223094"
+        "http://www.gamelook.com.cn/2026/12/607905/"
       ],
       "steam_review_summary": {
         "status": "unknown",
@@ -368,14 +424,14 @@
       "decision": "candidate",
       "publication_tier": null,
       "source_type": "media",
-      "project": "勇者小队全灭了 Demo",
+      "project": "光穹骇斗",
       "steam_app_id": null,
-      "dedupe_key": "project:勇者小队全灭了 demo",
+      "dedupe_key": "project:光穹骇斗",
       "sourcing_lane": "indie_prelaunch",
       "sourcing_rule_version": "sourcing-rules-v7.2.3-official-gameplay-value",
       "matched_rules": [
         "media_discovery",
-        "media_strict",
+        "media_expanded",
         "v7_indie/identity_and_dedupe",
         "v7_indie/overseas_china_demand",
         "v7_2_china_joint/identity_and_dedupe"
@@ -398,7 +454,117 @@
       ],
       "exclusion_reasons": [],
       "source_links": [
-        "https://www.bilibili.com/video/BV1Mv4W6DEnr/"
+        "https://www.bilibili.com/video/BV1Bo1RzQEyk/"
+      ],
+      "steam_review_summary": {
+        "status": "unknown",
+        "text": null,
+        "recommendation_count": null,
+        "positive_reviews": null,
+        "negative_reviews": null,
+        "total_reviews": null,
+        "positive_rate": null,
+        "language": null,
+        "purchase_type": null,
+        "source_status": "not_fetched"
+      },
+      "ea_state": "unknown",
+      "visual_state": {
+        "status": "unknown",
+        "screenshot_count": null,
+        "movie_count": null
+      }
+    },
+    {
+      "decision": "candidate",
+      "publication_tier": null,
+      "source_type": "media",
+      "project": "剑隐侠踪录",
+      "steam_app_id": null,
+      "dedupe_key": "project:剑隐侠踪录",
+      "sourcing_lane": "indie_prelaunch",
+      "sourcing_rule_version": "sourcing-rules-v7.2.3-official-gameplay-value",
+      "matched_rules": [
+        "media_discovery",
+        "media_strict",
+        "v7_indie/identity_and_dedupe",
+        "v7_indie/non_steam_business_entry",
+        "v7_indie/overseas_china_demand",
+        "v7_2_china_joint/identity_and_dedupe"
+      ],
+      "missing_evidence": [
+        "steam_app_id",
+        "steam_app_details",
+        "ea_status",
+        "visual_assets",
+        "steam_review_summary",
+        "prelaunch_window",
+        "publisher_china_capacity_clear",
+        "non_narrative_product",
+        "non_india_team",
+        "official_demo_or_playtest",
+        "official_gameplay",
+        "independent_quality_proof",
+        "concrete_china_bilibili_value"
+      ],
+      "exclusion_reasons": [],
+      "source_links": [
+        "https://www.gcores.com/radios/223163"
+      ],
+      "steam_review_summary": {
+        "status": "unknown",
+        "text": null,
+        "recommendation_count": null,
+        "positive_reviews": null,
+        "negative_reviews": null,
+        "total_reviews": null,
+        "positive_rate": null,
+        "language": null,
+        "purchase_type": null,
+        "source_status": "not_fetched"
+      },
+      "ea_state": "unknown",
+      "visual_state": {
+        "status": "unknown",
+        "screenshot_count": null,
+        "movie_count": null
+      }
+    },
+    {
+      "decision": "candidate",
+      "publication_tier": null,
+      "source_type": "media",
+      "project": "千幻牌",
+      "steam_app_id": null,
+      "dedupe_key": "project:千幻牌",
+      "sourcing_lane": "indie_prelaunch",
+      "sourcing_rule_version": "sourcing-rules-v7.2.3-official-gameplay-value",
+      "matched_rules": [
+        "media_discovery",
+        "media_rescue",
+        "v7_indie/identity_and_dedupe",
+        "v7_indie/non_steam_business_entry",
+        "v7_indie/concrete_china_bilibili_value",
+        "v7_indie/overseas_china_demand",
+        "v7_2_china_joint/identity_and_dedupe"
+      ],
+      "missing_evidence": [
+        "steam_app_id",
+        "steam_app_details",
+        "ea_status",
+        "visual_assets",
+        "steam_review_summary",
+        "prelaunch_window",
+        "publisher_china_capacity_clear",
+        "non_narrative_product",
+        "non_india_team",
+        "official_demo_or_playtest",
+        "official_gameplay",
+        "independent_quality_proof"
+      ],
+      "exclusion_reasons": [],
+      "source_links": [
+        "https://www.yystv.cn/n/1016014"
       ],
       "steam_review_summary": {
         "status": "unknown",
@@ -478,6 +644,61 @@
       "decision": "candidate",
       "publication_tier": null,
       "source_type": "media",
+      "project": "大娘",
+      "steam_app_id": null,
+      "dedupe_key": "project:大娘",
+      "sourcing_lane": "indie_prelaunch",
+      "sourcing_rule_version": "sourcing-rules-v7.2.3-official-gameplay-value",
+      "matched_rules": [
+        "media_discovery",
+        "media_strict",
+        "v7_indie/identity_and_dedupe",
+        "v7_indie/concrete_china_bilibili_value",
+        "v7_indie/overseas_china_demand",
+        "v7_2_china_joint/identity_and_dedupe"
+      ],
+      "missing_evidence": [
+        "steam_app_id",
+        "steam_app_details",
+        "ea_status",
+        "visual_assets",
+        "steam_review_summary",
+        "prelaunch_window",
+        "publisher_china_capacity_clear",
+        "non_narrative_product",
+        "non_india_team",
+        "official_demo_or_playtest",
+        "official_gameplay",
+        "independent_quality_proof",
+        "non_steam_business_entry"
+      ],
+      "exclusion_reasons": [],
+      "source_links": [
+        "https://www.bilibili.com/video/BV1MakCzbETU/"
+      ],
+      "steam_review_summary": {
+        "status": "unknown",
+        "text": null,
+        "recommendation_count": null,
+        "positive_reviews": null,
+        "negative_reviews": null,
+        "total_reviews": null,
+        "positive_rate": null,
+        "language": null,
+        "purchase_type": null,
+        "source_status": "not_fetched"
+      },
+      "ea_state": "unknown",
+      "visual_state": {
+        "status": "unknown",
+        "screenshot_count": null,
+        "movie_count": null
+      }
+    },
+    {
+      "decision": "candidate",
+      "publication_tier": null,
+      "source_type": "media",
       "project": "太吾绘卷",
       "steam_app_id": null,
       "dedupe_key": "project:太吾绘卷",
@@ -533,16 +754,15 @@
       "decision": "candidate",
       "publication_tier": null,
       "source_type": "media",
-      "project": "建筑模拟器：进化",
+      "project": "奉魔",
       "steam_app_id": null,
-      "dedupe_key": "project:建筑模拟器：进化",
+      "dedupe_key": "project:奉魔",
       "sourcing_lane": "indie_prelaunch",
       "sourcing_rule_version": "sourcing-rules-v7.2.3-official-gameplay-value",
       "matched_rules": [
         "media_discovery",
-        "media_rescue",
+        "media_strict",
         "v7_indie/identity_and_dedupe",
-        "v7_indie/non_steam_business_entry",
         "v7_indie/concrete_china_bilibili_value",
         "v7_indie/overseas_china_demand",
         "v7_2_china_joint/identity_and_dedupe"
@@ -559,11 +779,12 @@
         "non_india_team",
         "official_demo_or_playtest",
         "official_gameplay",
-        "independent_quality_proof"
+        "independent_quality_proof",
+        "non_steam_business_entry"
       ],
       "exclusion_reasons": [],
       "source_links": [
-        "https://www.3dmgame.com/news/202612/3962219.html"
+        "https://www.bilibili.com/video/BV1Y5MC6wEw6/"
       ],
       "steam_review_summary": {
         "status": "unknown",
@@ -588,16 +809,16 @@
       "decision": "candidate",
       "publication_tier": null,
       "source_type": "media",
-      "project": "我叫MT",
+      "project": "幻境迷宫",
       "steam_app_id": null,
-      "dedupe_key": "project:我叫mt",
+      "dedupe_key": "project:幻境迷宫",
       "sourcing_lane": "indie_prelaunch",
       "sourcing_rule_version": "sourcing-rules-v7.2.3-official-gameplay-value",
       "matched_rules": [
         "media_discovery",
-        "media_expanded",
+        "media_strict",
         "v7_indie/identity_and_dedupe",
-        "v7_indie/non_steam_business_entry",
+        "v7_indie/concrete_china_bilibili_value",
         "v7_indie/overseas_china_demand",
         "v7_2_china_joint/identity_and_dedupe"
       ],
@@ -614,11 +835,13 @@
         "official_demo_or_playtest",
         "official_gameplay",
         "independent_quality_proof",
-        "concrete_china_bilibili_value"
+        "non_steam_business_entry"
       ],
       "exclusion_reasons": [],
       "source_links": [
-        "http://www.gamelook.com.cn/2026/12/607627/"
+        "https://www.bilibili.com/video/BV1JzyQzCEyW/",
+        "https://www.bilibili.com/video/BV1tqyUz7EC7/",
+        "https://www.bilibili.com/video/BV1b9yfzjEfa/"
       ],
       "steam_review_summary": {
         "status": "unknown",
@@ -755,6 +978,61 @@
       "decision": "candidate",
       "publication_tier": null,
       "source_type": "media",
+      "project": "更名",
+      "steam_app_id": null,
+      "dedupe_key": "project:更名",
+      "sourcing_lane": "indie_prelaunch",
+      "sourcing_rule_version": "sourcing-rules-v7.2.3-official-gameplay-value",
+      "matched_rules": [
+        "media_discovery",
+        "media_expanded",
+        "v7_indie/identity_and_dedupe",
+        "v7_indie/overseas_china_demand",
+        "v7_2_china_joint/identity_and_dedupe"
+      ],
+      "missing_evidence": [
+        "steam_app_id",
+        "steam_app_details",
+        "ea_status",
+        "visual_assets",
+        "steam_review_summary",
+        "prelaunch_window",
+        "publisher_china_capacity_clear",
+        "non_narrative_product",
+        "non_india_team",
+        "official_demo_or_playtest",
+        "official_gameplay",
+        "independent_quality_proof",
+        "non_steam_business_entry",
+        "concrete_china_bilibili_value"
+      ],
+      "exclusion_reasons": [],
+      "source_links": [
+        "https://www.bilibili.com/video/BV1ic1gzHE9j/"
+      ],
+      "steam_review_summary": {
+        "status": "unknown",
+        "text": null,
+        "recommendation_count": null,
+        "positive_reviews": null,
+        "negative_reviews": null,
+        "total_reviews": null,
+        "positive_rate": null,
+        "language": null,
+        "purchase_type": null,
+        "source_status": "not_fetched"
+      },
+      "ea_state": "unknown",
+      "visual_state": {
+        "status": "unknown",
+        "screenshot_count": null,
+        "movie_count": null
+      }
+    },
+    {
+      "decision": "candidate",
+      "publication_tier": null,
+      "source_type": "media",
       "project": "极境：垂钓者",
       "steam_app_id": null,
       "dedupe_key": "project:极境：垂钓者",
@@ -867,16 +1145,16 @@
       "decision": "candidate",
       "publication_tier": null,
       "source_type": "media",
-      "project": "灰烬前哨站",
+      "project": "烽火十四",
       "steam_app_id": null,
-      "dedupe_key": "project:灰烬前哨站",
+      "dedupe_key": "project:烽火十四",
       "sourcing_lane": "indie_prelaunch",
       "sourcing_rule_version": "sourcing-rules-v7.2.3-official-gameplay-value",
       "matched_rules": [
         "media_discovery",
-        "media_strict",
+        "media_expanded",
         "v7_indie/identity_and_dedupe",
-        "v7_indie/concrete_china_bilibili_value",
+        "v7_indie/non_steam_business_entry",
         "v7_indie/overseas_china_demand",
         "v7_2_china_joint/identity_and_dedupe"
       ],
@@ -893,11 +1171,11 @@
         "official_demo_or_playtest",
         "official_gameplay",
         "independent_quality_proof",
-        "non_steam_business_entry"
+        "concrete_china_bilibili_value"
       ],
       "exclusion_reasons": [],
       "source_links": [
-        "https://www.bilibili.com/video/BV1zask6mEqi/"
+        "https://www.gamersky.com/news/202612/2260952.shtml"
       ],
       "steam_review_summary": {
         "status": "unknown",
@@ -930,10 +1208,7 @@
       "matched_rules": [
         "media_discovery",
         "media_strict",
-        "official_source_matched",
         "v7_indie/identity_and_dedupe",
-        "v7_indie/official_gameplay",
-        "v7_indie/non_steam_business_entry",
         "v7_indie/overseas_china_demand",
         "v7_2_china_joint/identity_and_dedupe"
       ],
@@ -948,12 +1223,13 @@
         "non_narrative_product",
         "non_india_team",
         "official_demo_or_playtest",
+        "official_gameplay",
         "independent_quality_proof",
+        "non_steam_business_entry",
         "concrete_china_bilibili_value"
       ],
       "exclusion_reasons": [],
       "source_links": [
-        "https://www.bilibili.com/video/BV19RnY6TEVP/",
         "https://www.bilibili.com/video/BV1FbaM6MEFa/"
       ],
       "steam_review_summary": {
@@ -1010,6 +1286,61 @@
       "exclusion_reasons": [],
       "source_links": [
         "https://www.bilibili.com/video/BV1MEHx6kEhk/"
+      ],
+      "steam_review_summary": {
+        "status": "unknown",
+        "text": null,
+        "recommendation_count": null,
+        "positive_reviews": null,
+        "negative_reviews": null,
+        "total_reviews": null,
+        "positive_rate": null,
+        "language": null,
+        "purchase_type": null,
+        "source_status": "not_fetched"
+      },
+      "ea_state": "unknown",
+      "visual_state": {
+        "status": "unknown",
+        "screenshot_count": null,
+        "movie_count": null
+      }
+    },
+    {
+      "decision": "candidate",
+      "publication_tier": null,
+      "source_type": "media",
+      "project": "给我的像素游戏搓了套火系连招：铺火、续杯、原地引爆",
+      "steam_app_id": null,
+      "dedupe_key": "project:给我的像素游戏搓了套火系连招：铺火、续杯、原地引爆",
+      "sourcing_lane": "indie_prelaunch",
+      "sourcing_rule_version": "sourcing-rules-v7.2.3-official-gameplay-value",
+      "matched_rules": [
+        "media_discovery",
+        "media_expanded",
+        "v7_indie/identity_and_dedupe",
+        "v7_indie/overseas_china_demand",
+        "v7_2_china_joint/identity_and_dedupe"
+      ],
+      "missing_evidence": [
+        "steam_app_id",
+        "steam_app_details",
+        "ea_status",
+        "visual_assets",
+        "steam_review_summary",
+        "prelaunch_window",
+        "publisher_china_capacity_clear",
+        "non_narrative_product",
+        "non_india_team",
+        "official_demo_or_playtest",
+        "official_gameplay",
+        "independent_quality_proof",
+        "non_steam_business_entry",
+        "concrete_china_bilibili_value"
+      ],
+      "exclusion_reasons": [],
+      "source_links": [
+        "https://www.bilibili.com/video/BV1Cr1zz2EPh/"
       ],
       "steam_review_summary": {
         "status": "unknown",
@@ -2528,6 +2859,165 @@
           "title": "魔物调查者",
           "validatedPcHit": false,
           "website": null
+        },
+        "expires_on": "2026-12-11"
+      }
+    },
+    {
+      "decision": "excluded",
+      "publication_tier": null,
+      "source_type": "steam",
+      "project": "Elements Destiny",
+      "steam_app_id": "1635500",
+      "dedupe_key": "steam:1635500",
+      "sourcing_lane": "china_joint",
+      "sourcing_rule_version": "sourcing-rules-v7.2.3-official-gameplay-value",
+      "matched_rules": [
+        "steam_discovery",
+        "steam_enriched",
+        "v7_indie/identity_and_dedupe",
+        "v7_indie/publisher_china_capacity_clear",
+        "v7_indie/non_india_team",
+        "v7_indie/official_demo_or_playtest",
+        "v7_indie/official_gameplay",
+        "v7_indie/non_steam_business_entry",
+        "v7_2_china_joint/identity_and_dedupe",
+        "v7_2_china_joint/mature_china_partner_clear"
+      ],
+      "missing_evidence": [
+        "steam_review_summary",
+        "current_china_opportunity"
+      ],
+      "exclusion_reasons": [
+        "project does not meet the locked Steam recommendation/rating threshold or verified-team current-event path"
+      ],
+      "source_links": [
+        "https://store.steampowered.com/app/1635500/",
+        "https://steamdb.info/app/1635500/",
+        "https://elementsdestiny.de"
+      ],
+      "steam_review_summary": {
+        "status": "unknown",
+        "text": null,
+        "recommendation_count": null,
+        "positive_reviews": null,
+        "negative_reviews": null,
+        "total_reviews": null,
+        "positive_rate": null,
+        "language": null,
+        "purchase_type": null,
+        "source_status": "steam_appdetails"
+      },
+      "ea_state": "no",
+      "visual_state": {
+        "status": "available",
+        "screenshot_count": 11,
+        "movie_count": 3
+      },
+      "first_seen": "2026-12-04",
+      "last_seen": "2026-12-04",
+      "enrichment_status": "success",
+      "enrichment_attempts": 1,
+      "last_attempted_at": "2026-12-04T22:57:58+08:00",
+      "last_enriched_at": "2026-12-04T22:57:58+08:00",
+      "next_retry_date": null,
+      "scheduler_lane": "new",
+      "evidence_snapshot": {
+        "captured_at": "2026-12-04T22:57:58+08:00",
+        "contract_version": 1,
+        "dedupe_key": "steam:1635500",
+        "evidence": {
+          "alreadyReleased": false,
+          "appId": "1635500",
+          "categories": [
+            "Single-player",
+            "Steam Achievements",
+            "Full controller support",
+            "Captions available",
+            "DualShock Controller Support",
+            "DualSense Controller Support",
+            "Family Sharing"
+          ],
+          "chinaBilibiliValue": null,
+          "chinaDemandEvidence": null,
+          "chinaPartnerOccupied": false,
+          "comingSoon": true,
+          "contactMethods": [
+            {
+              "note": "Steam support email",
+              "type": "Email",
+              "value": "support@elementsdestiny.de"
+            },
+            {
+              "note": "Steam official website",
+              "type": "官网",
+              "value": "https://elementsdestiny.de"
+            },
+            {
+              "note": "Steam community backup",
+              "type": "Steam",
+              "value": "https://steamcommunity.com/app/1635500/discussions/"
+            }
+          ],
+          "country": "海外",
+          "daysToRelease": 4,
+          "developers": [
+            "ShrooMoon UG"
+          ],
+          "domesticQuery": false,
+          "earlyAccess": false,
+          "genres": [
+            "Adventure",
+            "Indie",
+            "RPG"
+          ],
+          "hasDemoSignal": true,
+          "hasDetails": true,
+          "highVisual": true,
+          "indiaTeam": false,
+          "mobileAdaptationPotential": true,
+          "movieCount": 3,
+          "narrativeHeavy": true,
+          "officialDemoEvidence": [
+            {
+              "type": "steam_demo",
+              "url": "https://store.steampowered.com/app/2122440/",
+              "value": "Steam official Demo"
+            }
+          ],
+          "officialGameplayEvidence": [
+            {
+              "basis": "official_video_title",
+              "evidence_version": "official-gameplay-metadata-v1",
+              "source_url": "https://store.steampowered.com/app/1635500/",
+              "steam_app_id": "1635500",
+              "type": "steam_official_gameplay",
+              "url": "https://video.akamai.steamstatic.com/store_trailers/1635500/740841/557b1dd2e732a2a84fa6687e4f325128422a098a/1751012436/hls_264_master.m3u8?t=1723730252",
+              "value": "Gameplay Trailer",
+              "video_id": "257046463"
+            }
+          ],
+          "publisherOccupied": false,
+          "publishers": [
+            "Deck13"
+          ],
+          "qualityProofs": [],
+          "recommendationCount": 0,
+          "region": "海外",
+          "releaseDate": "2026-12-08",
+          "releaseTooSoon": true,
+          "reviewText": "",
+          "score": -18,
+          "screenshotCount": 11,
+          "shortDescription": "Use the power of the elements and face your destiny. Elements Destiny is a 2D Fantasy RPG with pixelated retro visuals. An emotional journey with a deep story, challenging turn based combat and handcrafted artworks. And yes, the soundtrack is massive!",
+          "source": "Steam CN Demo/Next Fest Window",
+          "steamDbUrl": "https://steamdb.info/app/1635500/",
+          "storeUrl": "https://store.steampowered.com/app/1635500/",
+          "strongData": false,
+          "strongGameplay": false,
+          "title": "Elements Destiny",
+          "validatedPcHit": false,
+          "website": "https://elementsdestiny.de"
         },
         "expires_on": "2026-12-11"
       }
@@ -7556,6 +8046,139 @@
       "decision": "candidate",
       "publication_tier": null,
       "source_type": "steam",
+      "project": "名剑录：洪武天下 Legend of the Sword：Hongwu Age",
+      "steam_app_id": "2586740",
+      "dedupe_key": "steam:2586740",
+      "sourcing_lane": "indie_prelaunch",
+      "sourcing_rule_version": "sourcing-rules-v7.2.3-official-gameplay-value",
+      "matched_rules": [
+        "steam_discovery",
+        "steam_enriched",
+        "v7_indie/identity_and_dedupe",
+        "v7_indie/prelaunch_window",
+        "v7_indie/publisher_china_capacity_clear",
+        "v7_indie/non_narrative_product",
+        "v7_indie/non_india_team",
+        "v7_indie/non_steam_business_entry",
+        "v7_indie/concrete_china_bilibili_value",
+        "v7_indie/overseas_china_demand",
+        "v7_2_china_joint/identity_and_dedupe",
+        "v7_2_china_joint/mature_china_partner_clear"
+      ],
+      "missing_evidence": [
+        "steam_review_summary",
+        "official_demo_or_playtest",
+        "official_gameplay",
+        "independent_quality_proof"
+      ],
+      "exclusion_reasons": [],
+      "source_links": [
+        "https://store.steampowered.com/app/2586740/",
+        "https://steamdb.info/app/2586740/"
+      ],
+      "steam_review_summary": {
+        "status": "unknown",
+        "text": null,
+        "recommendation_count": null,
+        "positive_reviews": null,
+        "negative_reviews": null,
+        "total_reviews": null,
+        "positive_rate": null,
+        "language": null,
+        "purchase_type": null,
+        "source_status": "steam_appdetails"
+      },
+      "ea_state": "no",
+      "visual_state": {
+        "status": "available",
+        "screenshot_count": 5,
+        "movie_count": 0
+      },
+      "first_seen": "2026-12-04",
+      "last_seen": "2026-12-04",
+      "enrichment_status": "success",
+      "enrichment_attempts": 1,
+      "last_attempted_at": "2026-12-04T22:57:58+08:00",
+      "last_enriched_at": "2026-12-04T22:57:58+08:00",
+      "next_retry_date": null,
+      "scheduler_lane": "new",
+      "evidence_snapshot": {
+        "captured_at": "2026-12-04T22:57:58+08:00",
+        "contract_version": 1,
+        "dedupe_key": "steam:2586740",
+        "evidence": {
+          "alreadyReleased": false,
+          "appId": "2586740",
+          "categories": [
+            "Single-player",
+            "Family Sharing"
+          ],
+          "chinaBilibiliValue": "系统型玩法可形成机制讲解、效率挑战和长期栏目，并以简中本地化承接B站社区反馈。",
+          "chinaDemandEvidence": null,
+          "chinaPartnerOccupied": false,
+          "comingSoon": true,
+          "contactMethods": [
+            {
+              "note": "Steam support email",
+              "type": "Email",
+              "value": "405055676@qq.com"
+            },
+            {
+              "note": "Steam community backup",
+              "type": "Steam",
+              "value": "https://steamcommunity.com/app/2586740/discussions/"
+            }
+          ],
+          "country": "中国（待确认）",
+          "daysToRelease": null,
+          "developers": [
+            "飞雨工作室"
+          ],
+          "domesticQuery": true,
+          "earlyAccess": false,
+          "genres": [
+            "Indie",
+            "RPG",
+            "Strategy"
+          ],
+          "hasDemoSignal": false,
+          "hasDetails": true,
+          "highVisual": true,
+          "indiaTeam": false,
+          "mobileAdaptationPotential": true,
+          "movieCount": 0,
+          "narrativeHeavy": false,
+          "officialDemoEvidence": [],
+          "officialGameplayEvidence": [],
+          "publisherOccupied": false,
+          "publishers": [
+            "飞雨工作室"
+          ],
+          "qualityProofs": [],
+          "recommendationCount": 0,
+          "region": "中国",
+          "releaseDate": "Coming soon",
+          "releaseTooSoon": false,
+          "reviewText": "",
+          "score": 123,
+          "screenshotCount": 5,
+          "shortDescription": "一款融合历史、武侠、恋爱元素的角色扮演游戏。玩家扮演玄素山庄少庄主，游走于朝廷、义军、江湖之中，经历一系列事件，成就属于自己的一代传奇。在游戏中有多种结局，玩家需要合理安排时间和精力，学习技能，发展门派，整合江湖，结识好友，陪伴爱人，推动剧情，达成完美结局。",
+          "source": "Steam CN Guofeng Keyword Upcoming",
+          "steamDbUrl": "https://steamdb.info/app/2586740/",
+          "storeUrl": "https://store.steampowered.com/app/2586740/",
+          "strongData": false,
+          "strongGameplay": true,
+          "title": "名剑录：洪武天下 Legend of the Sword：Hongwu Age",
+          "validatedPcHit": false,
+          "website": null
+        },
+        "expires_on": "2026-12-11"
+      }
+    },
+    {
+      "decision": "candidate",
+      "publication_tier": null,
+      "source_type": "steam",
       "project": "卷壹:梦行记Volume 1 Dreamwalker's Diary",
       "steam_app_id": "2589930",
       "dedupe_key": "steam:2589930",
@@ -9835,152 +10458,6 @@
       }
     },
     {
-      "decision": "excluded",
-      "publication_tier": null,
-      "source_type": "steam",
-      "project": "Cultivation Realm: Card Survival",
-      "steam_app_id": "2921670",
-      "dedupe_key": "steam:2921670",
-      "sourcing_lane": "china_joint",
-      "sourcing_rule_version": "sourcing-rules-v7.2.3-official-gameplay-value",
-      "matched_rules": [
-        "steam_discovery",
-        "steam_evidence_reused",
-        "v7_indie/identity_and_dedupe",
-        "v7_indie/publisher_china_capacity_clear",
-        "v7_indie/non_narrative_product",
-        "v7_indie/non_india_team",
-        "v7_indie/official_demo_or_playtest",
-        "v7_indie/non_steam_business_entry",
-        "v7_indie/concrete_china_bilibili_value",
-        "v7_indie/overseas_china_demand",
-        "v7_2_china_joint/identity_and_dedupe",
-        "v7_2_china_joint/mature_china_partner_clear"
-      ],
-      "missing_evidence": [
-        "steam_review_summary",
-        "current_china_opportunity"
-      ],
-      "exclusion_reasons": [
-        "project does not meet the locked Steam recommendation/rating threshold or verified-team current-event path"
-      ],
-      "source_links": [
-        "https://store.steampowered.com/app/2921670/",
-        "https://steamdb.info/app/2921670/"
-      ],
-      "steam_review_summary": {
-        "status": "unknown",
-        "text": null,
-        "recommendation_count": null,
-        "positive_reviews": null,
-        "negative_reviews": null,
-        "total_reviews": null,
-        "positive_rate": null,
-        "language": null,
-        "purchase_type": null,
-        "source_status": "steam_appdetails"
-      },
-      "ea_state": "no",
-      "visual_state": {
-        "status": "available",
-        "screenshot_count": 12,
-        "movie_count": 1
-      },
-      "first_seen": "2026-12-04",
-      "last_seen": "2026-12-04",
-      "enrichment_status": "success",
-      "enrichment_attempts": 1,
-      "last_attempted_at": "2026-12-04T10:30:00+08:00",
-      "last_enriched_at": "2026-12-04T10:30:00+08:00",
-      "next_retry_date": null,
-      "scheduler_lane": "reuse",
-      "evidence_snapshot": {
-        "captured_at": "2026-12-04T10:30:00+08:00",
-        "contract_version": 1,
-        "dedupe_key": "steam:2921670",
-        "evidence": {
-          "alreadyReleased": false,
-          "appId": "2921670",
-          "categories": [
-            "Single-player",
-            "Steam Achievements",
-            "Custom Volume Controls",
-            "Adjustable Difficulty",
-            "#category_playable_at_your_own_pace",
-            "Playable without Timed Input",
-            "Save Anytime",
-            "Steam Cloud"
-          ],
-          "chinaBilibiliValue": "系统型玩法可形成机制讲解、效率挑战和长期栏目，并以简中本地化承接B站社区反馈。",
-          "chinaDemandEvidence": null,
-          "chinaPartnerOccupied": false,
-          "comingSoon": true,
-          "contactMethods": [
-            {
-              "note": "Steam support email",
-              "type": "Email",
-              "value": "hk.okjoy@gmail.com"
-            },
-            {
-              "note": "Steam community backup",
-              "type": "Steam",
-              "value": "https://steamcommunity.com/app/2921670/discussions/"
-            }
-          ],
-          "country": "中国（待确认）",
-          "daysToRelease": 0,
-          "developers": [
-            "木蛙游戏"
-          ],
-          "domesticQuery": false,
-          "earlyAccess": false,
-          "genres": [
-            "Adventure",
-            "Indie",
-            "RPG",
-            "Strategy"
-          ],
-          "hasDemoSignal": true,
-          "hasDetails": true,
-          "highVisual": true,
-          "indiaTeam": false,
-          "mobileAdaptationPotential": true,
-          "movieCount": 1,
-          "narrativeHeavy": false,
-          "officialDemoEvidence": [
-            {
-              "type": "steam_demo",
-              "url": "https://store.steampowered.com/app/3040460/",
-              "value": "Steam official Demo"
-            }
-          ],
-          "officialGameplayEvidence": [],
-          "publisherOccupied": false,
-          "publishers": [
-            "OKJOY"
-          ],
-          "qualityProofs": [],
-          "recommendationCount": 0,
-          "region": "中国",
-          "releaseDate": "2026-12-04",
-          "releaseTooSoon": true,
-          "reviewText": "",
-          "score": 113,
-          "screenshotCount": 12,
-          "shortDescription": "Cultivation Realm: Card Survival is a cultivation survival game built around card-based interactions. Trapped in a mysterious realm that drains your lifespan but brims with spirit power, you must cultivate, survive, fight, and find a way to escape.",
-          "source": "Steam CN Demo/Next Fest Window",
-          "steamDbUrl": "https://steamdb.info/app/2921670/",
-          "storeUrl": "https://store.steampowered.com/app/2921670/",
-          "strongData": false,
-          "strongGameplay": true,
-          "title": "Cultivation Realm: Card Survival",
-          "validatedPcHit": false,
-          "website": null
-        },
-        "expires_on": "2026-12-11"
-      }
-    },
-    {
       "decision": "candidate",
       "publication_tier": null,
       "source_type": "steam",
@@ -10850,138 +11327,6 @@
           "website": null
         },
         "expires_on": "2026-12-09"
-      }
-    },
-    {
-      "decision": "excluded",
-      "publication_tier": null,
-      "source_type": "steam",
-      "project": "Tinycraft",
-      "steam_app_id": "3007150",
-      "dedupe_key": "steam:3007150",
-      "sourcing_lane": "china_joint",
-      "sourcing_rule_version": "sourcing-rules-v7.2.3-official-gameplay-value",
-      "matched_rules": [
-        "steam_discovery",
-        "steam_enriched",
-        "v7_indie/identity_and_dedupe",
-        "v7_indie/publisher_china_capacity_clear",
-        "v7_indie/non_narrative_product",
-        "v7_indie/non_india_team",
-        "v7_indie/non_steam_business_entry",
-        "v7_indie/concrete_china_bilibili_value",
-        "v7_indie/overseas_china_demand",
-        "v7_2_china_joint/identity_and_dedupe",
-        "v7_2_china_joint/mature_china_partner_clear"
-      ],
-      "missing_evidence": [
-        "steam_review_summary",
-        "current_china_opportunity"
-      ],
-      "exclusion_reasons": [
-        "project does not meet the locked Steam recommendation/rating threshold or verified-team current-event path"
-      ],
-      "source_links": [
-        "https://store.steampowered.com/app/3007150/",
-        "https://steamdb.info/app/3007150/"
-      ],
-      "steam_review_summary": {
-        "status": "unknown",
-        "text": null,
-        "recommendation_count": null,
-        "positive_reviews": null,
-        "negative_reviews": null,
-        "total_reviews": null,
-        "positive_rate": null,
-        "language": null,
-        "purchase_type": null,
-        "source_status": "steam_appdetails"
-      },
-      "ea_state": "no",
-      "visual_state": {
-        "status": "available",
-        "screenshot_count": 5,
-        "movie_count": 0
-      },
-      "first_seen": "2026-11-17",
-      "last_seen": "2026-12-04",
-      "enrichment_status": "success",
-      "enrichment_attempts": 3,
-      "last_attempted_at": "2026-12-04T11:00:29+08:00",
-      "last_enriched_at": "2026-12-04T11:00:29+08:00",
-      "next_retry_date": null,
-      "scheduler_lane": "retry_refresh",
-      "evidence_snapshot": {
-        "captured_at": "2026-12-04T11:00:29+08:00",
-        "contract_version": 1,
-        "dedupe_key": "steam:3007150",
-        "evidence": {
-          "alreadyReleased": false,
-          "appId": "3007150",
-          "categories": [
-            "Single-player",
-            "Family Sharing"
-          ],
-          "chinaBilibiliValue": "系统型玩法可形成机制讲解、效率挑战和长期栏目，并以简中本地化承接B站社区反馈。",
-          "chinaDemandEvidence": "Demons from another world are coming, leading the allied forces of the Six Races to resist them. Choose your hero, build and continuously strengthen your team, and enjoy the collision of traditional RTS and Rogue mechanics in this world of sword and magic! Demons from another world are coming, leading the allied forces of the Six Races to resist them. Choose your main race and heroes independently and form your team through a Rogue mechanism. Purchase equipment, runes and talents to continuously enhance the overall combat effectiveness, so that you can win in waves of enemy attacks! Features 6 races, 24 heroes, 40 units，6 towers 80+ equipment, 150+ runes and talents, in addition to being extracted through Rogue mechanism, it can also be dropped by defeating neutral creatures Enjoy the joy of controlling multiple units in combat through the traditional RTS operation method Most of the abilities are passive or can be cast automatically, which reduces the operating pressure while retaining the upper limit of operation Production and construction have been simplified to focus on fast-paced combat Plan the construction route, change the main race when conditions are met, and experience endless hero combinations Demons from another world are coming, leading the allied forces of the Six Races to resist them. Choose your main race and heroes independently and form your team through a Rogue mechanism. Purchase equipment, runes and talents to continuously enhance the overall combat effectiveness, so that you can win in waves of enemy attacks! Features 6 races, 24 heroes, 40 units，6 towers 80+ equipment, 150+ runes and talents, in addition to being extracted through Rogue mechanism, it can also be dropped by defeating neutral creatures Enjoy the joy of controlling multiple units in combat through the traditional RTS operation method Most of the abilities are passive or can be cast automatically, which reduces the operating pressure while retaining the upper limit of operation Production and construction have been simplified to focus on fast-paced combat Plan the construction route, change the main race when conditions are met, and experience endless hero combinations English, Simplified Chinese, Traditional Chinese",
-          "chinaPartnerOccupied": false,
-          "comingSoon": true,
-          "contactMethods": [
-            {
-              "note": "Steam support email",
-              "type": "Email",
-              "value": "1392345560@qq.com"
-            },
-            {
-              "note": "Steam community backup",
-              "type": "Steam",
-              "value": "https://steamcommunity.com/app/3007150/discussions/"
-            }
-          ],
-          "country": "海外",
-          "daysToRelease": 28,
-          "developers": [
-            "Zhuojiu Games"
-          ],
-          "domesticQuery": false,
-          "earlyAccess": false,
-          "genres": [
-            "Indie",
-            "RPG",
-            "Strategy"
-          ],
-          "hasDemoSignal": true,
-          "hasDetails": true,
-          "highVisual": true,
-          "indiaTeam": false,
-          "mobileAdaptationPotential": true,
-          "movieCount": 0,
-          "narrativeHeavy": false,
-          "officialDemoEvidence": [],
-          "officialGameplayEvidence": [],
-          "publisherOccupied": false,
-          "publishers": [
-            "Zhuojiu Games"
-          ],
-          "qualityProofs": [],
-          "recommendationCount": 0,
-          "region": "海外",
-          "releaseDate": "2027-01-01",
-          "releaseTooSoon": true,
-          "reviewText": "",
-          "score": 45,
-          "screenshotCount": 5,
-          "shortDescription": "Demons from another world are coming, leading the allied forces of the Six Races to resist them. Choose your hero, build and continuously strengthen your team, and enjoy the collision of traditional RTS and Rogue mechanics in this world of sword and magic!",
-          "source": "Steam CN Roguelike Keyword Upcoming",
-          "steamDbUrl": "https://steamdb.info/app/3007150/",
-          "storeUrl": "https://store.steampowered.com/app/3007150/",
-          "strongData": false,
-          "strongGameplay": true,
-          "title": "Tinycraft",
-          "validatedPcHit": false,
-          "website": null
-        },
-        "expires_on": "2026-12-11"
       }
     },
     {
@@ -12688,165 +13033,6 @@
       "decision": "excluded",
       "publication_tier": null,
       "source_type": "steam",
-      "project": "Bleeding Nightmare | 血に染まる悪夢",
-      "steam_app_id": "3161250",
-      "dedupe_key": "steam:3161250",
-      "sourcing_lane": "china_joint",
-      "sourcing_rule_version": "sourcing-rules-v7.2.3-official-gameplay-value",
-      "matched_rules": [
-        "steam_discovery",
-        "steam_evidence_reused",
-        "v7_indie/identity_and_dedupe",
-        "v7_indie/publisher_china_capacity_clear",
-        "v7_indie/non_narrative_product",
-        "v7_indie/non_india_team",
-        "v7_indie/official_gameplay",
-        "v7_indie/non_steam_business_entry",
-        "v7_indie/overseas_china_demand",
-        "v7_2_china_joint/identity_and_dedupe",
-        "v7_2_china_joint/mature_china_partner_clear"
-      ],
-      "missing_evidence": [
-        "steam_review_summary",
-        "current_china_opportunity"
-      ],
-      "exclusion_reasons": [
-        "project does not meet the locked Steam recommendation/rating threshold or verified-team current-event path"
-      ],
-      "source_links": [
-        "https://store.steampowered.com/app/3161250/",
-        "https://steamdb.info/app/3161250/",
-        "https://grimtalin.com/nightmare"
-      ],
-      "steam_review_summary": {
-        "status": "unknown",
-        "text": null,
-        "recommendation_count": null,
-        "positive_reviews": null,
-        "negative_reviews": null,
-        "total_reviews": null,
-        "positive_rate": null,
-        "language": null,
-        "purchase_type": null,
-        "source_status": "steam_appdetails"
-      },
-      "ea_state": "no",
-      "visual_state": {
-        "status": "available",
-        "screenshot_count": 11,
-        "movie_count": 2
-      },
-      "first_seen": "2026-12-04",
-      "last_seen": "2026-12-04",
-      "enrichment_status": "success",
-      "enrichment_attempts": 1,
-      "last_attempted_at": "2026-12-04T10:30:00+08:00",
-      "last_enriched_at": "2026-12-04T10:30:00+08:00",
-      "next_retry_date": null,
-      "scheduler_lane": "reuse",
-      "evidence_snapshot": {
-        "captured_at": "2026-12-04T10:30:00+08:00",
-        "contract_version": 1,
-        "dedupe_key": "steam:3161250",
-        "evidence": {
-          "alreadyReleased": false,
-          "appId": "3161250",
-          "categories": [
-            "Single-player",
-            "Steam Achievements",
-            "Full controller support",
-            "Custom Volume Controls",
-            "Save Anytime",
-            "Steam Cloud",
-            "Family Sharing"
-          ],
-          "chinaBilibiliValue": null,
-          "chinaDemandEvidence": null,
-          "chinaPartnerOccupied": false,
-          "comingSoon": true,
-          "contactMethods": [
-            {
-              "note": "Steam support email",
-              "type": "Email",
-              "value": "darkaniaworkssrl@gmail.com"
-            },
-            {
-              "note": "Steam official website",
-              "type": "官网",
-              "value": "https://grimtalin.com/nightmare"
-            },
-            {
-              "note": "Found on official site",
-              "type": "Email",
-              "value": "contact@grimtalin.com"
-            },
-            {
-              "note": "Found on official site",
-              "type": "X/Twitter",
-              "value": "https://x.com/Darkania_Works"
-            }
-          ],
-          "country": "中国（待确认）",
-          "daysToRelease": 0,
-          "developers": [
-            "Darkania Works",
-            "GrimTalin"
-          ],
-          "domesticQuery": false,
-          "earlyAccess": false,
-          "genres": [
-            "Adventure",
-            "Indie"
-          ],
-          "hasDemoSignal": true,
-          "hasDetails": true,
-          "highVisual": true,
-          "indiaTeam": false,
-          "mobileAdaptationPotential": false,
-          "movieCount": 2,
-          "narrativeHeavy": false,
-          "officialDemoEvidence": [],
-          "officialGameplayEvidence": [
-            {
-              "basis": "official_video_title",
-              "evidence_version": "official-gameplay-metadata-v1",
-              "source_url": "https://store.steampowered.com/app/3161250/",
-              "steam_app_id": "3161250",
-              "type": "steam_official_gameplay",
-              "url": "https://video.akamai.steamstatic.com/store_trailers/3161250/1803789729/cd84fdbb0352bf6bf4c552225b0f02c81e8199a4/1794256730/hls_264_master.m3u8?t=1794257591",
-              "value": "Bleeding Nightmare | 血に染まる悪夢 - Gameplay Trailer",
-              "video_id": "257499364"
-            }
-          ],
-          "publisherOccupied": false,
-          "publishers": [
-            "Darkania Works"
-          ],
-          "qualityProofs": [],
-          "recommendationCount": 0,
-          "region": "中国",
-          "releaseDate": "2026-12-04",
-          "releaseTooSoon": true,
-          "reviewText": "",
-          "score": 95,
-          "screenshotCount": 11,
-          "shortDescription": "Descend into the fever dreams of a traumatized young man in a first-person psychological horror game about grief, trauma, and fractured memories. Confront the horrors of your past and find a way back home from Hell. KNOCK, AND THEY WILL ANSWER.",
-          "source": "Steam CN Demo/Next Fest Window",
-          "steamDbUrl": "https://steamdb.info/app/3161250/",
-          "storeUrl": "https://store.steampowered.com/app/3161250/",
-          "strongData": false,
-          "strongGameplay": false,
-          "title": "Bleeding Nightmare | 血に染まる悪夢",
-          "validatedPcHit": false,
-          "website": "https://grimtalin.com/nightmare"
-        },
-        "expires_on": "2026-12-11"
-      }
-    },
-    {
-      "decision": "excluded",
-      "publication_tier": null,
-      "source_type": "steam",
       "project": "Dragon's Brew",
       "steam_app_id": "3168560",
       "dedupe_key": "steam:3168560",
@@ -13426,6 +13612,61 @@
       "decision": "candidate",
       "publication_tier": null,
       "source_type": "media",
+      "project": "不义派对",
+      "steam_app_id": "3196640",
+      "dedupe_key": "steam:3196640",
+      "sourcing_lane": "indie_prelaunch",
+      "sourcing_rule_version": "sourcing-rules-v7.2.3-official-gameplay-value",
+      "matched_rules": [
+        "media_discovery",
+        "media_strict",
+        "steam_entity_matched",
+        "v7_indie/identity_and_dedupe",
+        "v7_indie/prelaunch_window",
+        "v7_indie/publisher_china_capacity_clear",
+        "v7_indie/non_narrative_product",
+        "v7_indie/non_india_team",
+        "v7_indie/non_steam_business_entry",
+        "v7_indie/concrete_china_bilibili_value",
+        "v7_indie/overseas_china_demand",
+        "v7_2_china_joint/identity_and_dedupe",
+        "v7_2_china_joint/mature_china_partner_clear"
+      ],
+      "missing_evidence": [
+        "steam_review_summary",
+        "official_demo_or_playtest",
+        "official_gameplay",
+        "independent_quality_proof"
+      ],
+      "exclusion_reasons": [],
+      "source_links": [
+        "https://www.bilibili.com/video/BV1K2kszTEVX/",
+        "https://store.steampowered.com/app/3196640/",
+        "https://steamdb.info/app/3196640/"
+      ],
+      "steam_review_summary": {
+        "status": "unknown",
+        "text": null,
+        "recommendation_count": null,
+        "positive_reviews": null,
+        "negative_reviews": null,
+        "total_reviews": null,
+        "positive_rate": null,
+        "language": null,
+        "purchase_type": null,
+        "source_status": "steam_appdetails"
+      },
+      "ea_state": "no",
+      "visual_state": {
+        "status": "available",
+        "screenshot_count": 8,
+        "movie_count": 1
+      }
+    },
+    {
+      "decision": "candidate",
+      "publication_tier": null,
+      "source_type": "media",
       "project": "偷天换命",
       "steam_app_id": "3197180",
       "dedupe_key": "steam:3197180",
@@ -13440,6 +13681,7 @@
         "v7_indie/publisher_china_capacity_clear",
         "v7_indie/non_narrative_product",
         "v7_indie/non_india_team",
+        "v7_indie/official_demo_or_playtest",
         "v7_indie/official_gameplay",
         "v7_indie/non_steam_business_entry",
         "v7_indie/overseas_china_demand",
@@ -13448,7 +13690,6 @@
       ],
       "missing_evidence": [
         "steam_review_summary",
-        "official_demo_or_playtest",
         "independent_quality_proof",
         "concrete_china_bilibili_value"
       ],
@@ -13475,7 +13716,7 @@
       "visual_state": {
         "status": "available",
         "screenshot_count": 14,
-        "movie_count": 1
+        "movie_count": 2
       }
     },
     {
@@ -16268,7 +16509,7 @@
       "official_gameplay_lookup": {
         "version": "official-gameplay-metadata-v1",
         "steam_app_id": "3588840",
-        "checked_on": "2026-11-30",
+        "checked_on": "2026-12-04",
         "status": "not_confirmed",
         "evidence": []
       }
@@ -17012,7 +17253,7 @@
       "official_gameplay_lookup": {
         "version": "official-gameplay-metadata-v1",
         "steam_app_id": "3661560",
-        "checked_on": "2026-11-30",
+        "checked_on": "2026-12-04",
         "status": "not_confirmed",
         "evidence": []
       }
@@ -17915,7 +18156,7 @@
       "official_gameplay_lookup": {
         "version": "official-gameplay-metadata-v1",
         "steam_app_id": "3823010",
-        "checked_on": "2026-11-30",
+        "checked_on": "2026-12-04",
         "status": "not_confirmed",
         "evidence": []
       }
@@ -18710,7 +18951,7 @@
       "official_gameplay_lookup": {
         "version": "official-gameplay-metadata-v1",
         "steam_app_id": "3891300",
-        "checked_on": "2026-11-30",
+        "checked_on": "2026-12-04",
         "status": "not_confirmed",
         "evidence": []
       }
@@ -19675,148 +19916,6 @@
       }
     },
     {
-      "decision": "excluded",
-      "publication_tier": null,
-      "source_type": "steam",
-      "project": "A Game About Digging A Hole™ Together",
-      "steam_app_id": "4018610",
-      "dedupe_key": "steam:4018610",
-      "sourcing_lane": "china_joint",
-      "sourcing_rule_version": "sourcing-rules-v7.2.3-official-gameplay-value",
-      "matched_rules": [
-        "steam_discovery",
-        "steam_evidence_reused",
-        "v7_indie/identity_and_dedupe",
-        "v7_indie/publisher_china_capacity_clear",
-        "v7_indie/non_narrative_product",
-        "v7_indie/non_india_team",
-        "v7_indie/non_steam_business_entry",
-        "v7_indie/concrete_china_bilibili_value",
-        "v7_2_china_joint/identity_and_dedupe",
-        "v7_2_china_joint/mature_china_partner_clear"
-      ],
-      "missing_evidence": [
-        "steam_review_summary",
-        "current_china_opportunity"
-      ],
-      "exclusion_reasons": [
-        "project does not meet the locked Steam recommendation/rating threshold or verified-team current-event path"
-      ],
-      "source_links": [
-        "https://store.steampowered.com/app/4018610/",
-        "https://steamdb.info/app/4018610/",
-        "https://www.rokaplay.com/"
-      ],
-      "steam_review_summary": {
-        "status": "unknown",
-        "text": null,
-        "recommendation_count": null,
-        "positive_reviews": null,
-        "negative_reviews": null,
-        "total_reviews": null,
-        "positive_rate": null,
-        "language": null,
-        "purchase_type": null,
-        "source_status": "steam_appdetails"
-      },
-      "ea_state": "no",
-      "visual_state": {
-        "status": "available",
-        "screenshot_count": 9,
-        "movie_count": 1
-      },
-      "first_seen": "2026-11-27",
-      "last_seen": "2026-12-04",
-      "enrichment_status": "success",
-      "enrichment_attempts": 2,
-      "last_attempted_at": "2026-12-04T10:30:00+08:00",
-      "last_enriched_at": "2026-12-04T10:30:00+08:00",
-      "next_retry_date": null,
-      "scheduler_lane": "reuse",
-      "evidence_snapshot": {
-        "captured_at": "2026-12-04T10:30:00+08:00",
-        "contract_version": 1,
-        "dedupe_key": "steam:4018610",
-        "evidence": {
-          "alreadyReleased": false,
-          "appId": "4018610",
-          "categories": [
-            "Single-player",
-            "Multi-player",
-            "Co-op",
-            "Online Co-op",
-            "Cross-Platform Multiplayer",
-            "Steam Achievements",
-            "Full controller support",
-            "Steam Cloud"
-          ],
-          "chinaBilibiliValue": "多人协作循环可形成主播组队、挑战局和高密度切片，并以简中社区运营承接B站反馈。",
-          "chinaDemandEvidence": null,
-          "chinaPartnerOccupied": false,
-          "comingSoon": true,
-          "contactMethods": [
-            {
-              "note": "Steam support email",
-              "type": "Email",
-              "value": "support@rokaplay.com"
-            },
-            {
-              "note": "Steam official website",
-              "type": "官网",
-              "value": "https://www.rokaplay.com/"
-            },
-            {
-              "note": "Steam community backup",
-              "type": "Steam",
-              "value": "https://steamcommunity.com/app/4018610/discussions/"
-            }
-          ],
-          "country": "海外",
-          "daysToRelease": 0,
-          "developers": [
-            "Mi'pu'mi Games GmbH"
-          ],
-          "domesticQuery": false,
-          "earlyAccess": false,
-          "genres": [
-            "Simulation"
-          ],
-          "hasDemoSignal": false,
-          "hasDetails": true,
-          "highVisual": true,
-          "indiaTeam": false,
-          "mobileAdaptationPotential": true,
-          "movieCount": 1,
-          "narrativeHeavy": false,
-          "officialDemoEvidence": [],
-          "officialGameplayEvidence": [],
-          "publisherOccupied": false,
-          "publishers": [
-            "rokaplay Select",
-            "Shochiku"
-          ],
-          "qualityProofs": [],
-          "recommendationCount": 0,
-          "region": "海外",
-          "releaseDate": "2026-12-04",
-          "releaseTooSoon": true,
-          "reviewText": "",
-          "score": 45,
-          "screenshotCount": 9,
-          "shortDescription": "A minimalist game about digging a hole at the beach, now with friends. Dig together, collect resources, sell them, upgrade your equipment and search for a promised treasure buried deep beneath the sand. Play solo or with friends (1 to 4 players), with crossplay.",
-          "source": "Steam CN Popular Upcoming",
-          "steamDbUrl": "https://steamdb.info/app/4018610/",
-          "storeUrl": "https://store.steampowered.com/app/4018610/",
-          "strongData": false,
-          "strongGameplay": true,
-          "title": "A Game About Digging A Hole™ Together",
-          "validatedPcHit": false,
-          "website": "https://www.rokaplay.com/"
-        },
-        "expires_on": "2026-12-11"
-      }
-    },
-    {
       "decision": "candidate",
       "publication_tier": null,
       "source_type": "steam",
@@ -19962,36 +20061,39 @@
       }
     },
     {
-      "decision": "excluded",
+      "decision": "candidate",
       "publication_tier": null,
       "source_type": "steam",
-      "project": "桂冠之人 Laureate",
-      "steam_app_id": "4040480",
-      "dedupe_key": "steam:4040480",
-      "sourcing_lane": "china_joint",
+      "project": "SlashZero",
+      "steam_app_id": "4061170",
+      "dedupe_key": "steam:4061170",
+      "sourcing_lane": "indie_prelaunch",
       "sourcing_rule_version": "sourcing-rules-v7.2.3-official-gameplay-value",
       "matched_rules": [
         "steam_discovery",
-        "steam_evidence_reused",
+        "steam_enriched",
         "v7_indie/identity_and_dedupe",
         "v7_indie/publisher_china_capacity_clear",
+        "v7_indie/non_narrative_product",
         "v7_indie/non_india_team",
         "v7_indie/official_demo_or_playtest",
         "v7_indie/non_steam_business_entry",
-        "v7_indie/overseas_china_demand",
         "v7_2_china_joint/identity_and_dedupe",
         "v7_2_china_joint/mature_china_partner_clear"
       ],
       "missing_evidence": [
         "steam_review_summary",
-        "current_china_opportunity"
+        "prelaunch_window",
+        "official_gameplay",
+        "independent_quality_proof",
+        "concrete_china_bilibili_value",
+        "overseas_china_demand"
       ],
-      "exclusion_reasons": [
-        "project does not meet the locked Steam recommendation/rating threshold or verified-team current-event path"
-      ],
+      "exclusion_reasons": [],
       "source_links": [
-        "https://store.steampowered.com/app/4040480/",
-        "https://steamdb.info/app/4040480/"
+        "https://store.steampowered.com/app/4061170/",
+        "https://steamdb.info/app/4061170/",
+        "https://streetlampgame.com/"
       ],
       "steam_review_summary": {
         "status": "unknown",
@@ -20009,26 +20111,32 @@
       "visual_state": {
         "status": "available",
         "screenshot_count": 9,
-        "movie_count": 1
+        "movie_count": 2
       },
       "first_seen": "2026-12-04",
       "last_seen": "2026-12-04",
       "enrichment_status": "success",
       "enrichment_attempts": 1,
-      "last_attempted_at": "2026-12-04T10:30:00+08:00",
-      "last_enriched_at": "2026-12-04T10:30:00+08:00",
+      "last_attempted_at": "2026-12-04T22:57:58+08:00",
+      "last_enriched_at": "2026-12-04T22:57:58+08:00",
       "next_retry_date": null,
-      "scheduler_lane": "reuse",
+      "scheduler_lane": "new",
       "evidence_snapshot": {
-        "captured_at": "2026-12-04T10:30:00+08:00",
+        "captured_at": "2026-12-04T22:57:58+08:00",
         "contract_version": 1,
-        "dedupe_key": "steam:4040480",
+        "dedupe_key": "steam:4061170",
         "evidence": {
-          "alreadyReleased": true,
-          "appId": "4040480",
+          "alreadyReleased": false,
+          "appId": "4061170",
           "categories": [
             "Single-player",
-            "Family Sharing"
+            "Full controller support",
+            "Gamepad Recommended",
+            "DualShock Controller Support",
+            "DualShock Controller Support",
+            "DualSense Controller Support",
+            "DualSense Controller Support",
+            "Steam Cloud"
           ],
           "chinaBilibiliValue": null,
           "chinaDemandEvidence": null,
@@ -20036,25 +20144,35 @@
           "comingSoon": true,
           "contactMethods": [
             {
-              "note": "Steam official website",
-              "type": "官网",
-              "value": "https://space.bilibili.com/32589074"
+              "note": "Steam support email",
+              "type": "Email",
+              "value": "support@mail.streetlampgame.com"
             },
             {
-              "note": "Steam community backup",
-              "type": "Steam",
-              "value": "https://steamcommunity.com/app/4040480/discussions/"
+              "note": "Steam official website",
+              "type": "官网",
+              "value": "https://streetlampgame.com/"
+            },
+            {
+              "note": "Found on official site",
+              "type": "Email",
+              "value": "slashzero@skystone.games"
+            },
+            {
+              "note": "Found on official site",
+              "type": "Discord",
+              "value": "https://discord.gg/6spfGrcKpb"
             }
           ],
-          "country": "中国（待确认）",
-          "daysToRelease": -1,
+          "country": "海外",
+          "daysToRelease": null,
           "developers": [
-            "陆君"
+            "Streetlamp Studio"
           ],
           "domesticQuery": false,
           "earlyAccess": false,
           "genres": [
-            "Adventure",
+            "Action",
             "Indie",
             "RPG"
           ],
@@ -20062,38 +20180,38 @@
           "hasDetails": true,
           "highVisual": true,
           "indiaTeam": false,
-          "mobileAdaptationPotential": false,
-          "movieCount": 1,
-          "narrativeHeavy": true,
+          "mobileAdaptationPotential": true,
+          "movieCount": 2,
+          "narrativeHeavy": false,
           "officialDemoEvidence": [
             {
               "type": "steam_demo",
-              "url": "https://store.steampowered.com/app/4678170/",
+              "url": "https://store.steampowered.com/app/5099550/",
               "value": "Steam official Demo"
             }
           ],
           "officialGameplayEvidence": [],
           "publisherOccupied": false,
           "publishers": [
-            "陆君"
+            "Skystone Games"
           ],
           "qualityProofs": [],
           "recommendationCount": 0,
-          "region": "中国",
-          "releaseDate": "2026-12-03",
+          "region": "海外",
+          "releaseDate": "Q1 2027",
           "releaseTooSoon": false,
           "reviewText": "",
-          "score": -16,
+          "score": 75,
           "screenshotCount": 9,
-          "shortDescription": "&quot;A one-of-a-kind visual novel—a useless, yet truly unique work of art.&quot;",
-          "source": "Steam CN Demo/Next Fest Window",
-          "steamDbUrl": "https://steamdb.info/app/4040480/",
-          "storeUrl": "https://store.steampowered.com/app/4040480/",
+          "shortDescription": "SlashZero is a side-scrolling action roguelike game. As a Timehacker, your job is to travel across timelines and explore a cyberpunk world, use combat skills and strategies to piece together the truth, and take down the Lord of the Void! Is what you see the truth?",
+          "source": "Steam CN Roguelike Keyword Upcoming",
+          "steamDbUrl": "https://steamdb.info/app/4061170/",
+          "storeUrl": "https://store.steampowered.com/app/4061170/",
           "strongData": false,
-          "strongGameplay": false,
-          "title": "桂冠之人 Laureate",
+          "strongGameplay": true,
+          "title": "SlashZero",
           "validatedPcHit": false,
-          "website": null
+          "website": "https://streetlampgame.com/"
         },
         "expires_on": "2026-12-11"
       }
@@ -20369,7 +20487,7 @@
       "official_gameplay_lookup": {
         "version": "official-gameplay-metadata-v1",
         "steam_app_id": "4081780",
-        "checked_on": "2026-11-30",
+        "checked_on": "2026-12-04",
         "status": "not_confirmed",
         "evidence": []
       }
@@ -20528,6 +20646,154 @@
             "evidence_version": "official-gameplay-metadata-v1"
           }
         ]
+      }
+    },
+    {
+      "decision": "excluded",
+      "publication_tier": null,
+      "source_type": "steam",
+      "project": "Late Night Chats",
+      "steam_app_id": "4129970",
+      "dedupe_key": "steam:4129970",
+      "sourcing_lane": "china_joint",
+      "sourcing_rule_version": "sourcing-rules-v7.2.3-official-gameplay-value",
+      "matched_rules": [
+        "steam_discovery",
+        "steam_enriched",
+        "v7_indie/identity_and_dedupe",
+        "v7_indie/publisher_china_capacity_clear",
+        "v7_indie/non_narrative_product",
+        "v7_indie/non_india_team",
+        "v7_indie/official_gameplay",
+        "v7_indie/non_steam_business_entry",
+        "v7_2_china_joint/identity_and_dedupe",
+        "v7_2_china_joint/mature_china_partner_clear"
+      ],
+      "missing_evidence": [
+        "steam_review_summary",
+        "current_china_opportunity"
+      ],
+      "exclusion_reasons": [
+        "project does not meet the locked Steam recommendation/rating threshold or verified-team current-event path"
+      ],
+      "source_links": [
+        "https://store.steampowered.com/app/4129970/",
+        "https://steamdb.info/app/4129970/"
+      ],
+      "steam_review_summary": {
+        "status": "unknown",
+        "text": null,
+        "recommendation_count": null,
+        "positive_reviews": null,
+        "negative_reviews": null,
+        "total_reviews": null,
+        "positive_rate": null,
+        "language": null,
+        "purchase_type": null,
+        "source_status": "steam_appdetails"
+      },
+      "ea_state": "no",
+      "visual_state": {
+        "status": "available",
+        "screenshot_count": 12,
+        "movie_count": 2
+      },
+      "first_seen": "2026-12-04",
+      "last_seen": "2026-12-04",
+      "enrichment_status": "success",
+      "enrichment_attempts": 1,
+      "last_attempted_at": "2026-12-04T22:57:58+08:00",
+      "last_enriched_at": "2026-12-04T22:57:58+08:00",
+      "next_retry_date": null,
+      "scheduler_lane": "new",
+      "evidence_snapshot": {
+        "captured_at": "2026-12-04T22:57:58+08:00",
+        "contract_version": 1,
+        "dedupe_key": "steam:4129970",
+        "evidence": {
+          "alreadyReleased": false,
+          "appId": "4129970",
+          "categories": [
+            "Single-player",
+            "Steam Achievements",
+            "Custom Volume Controls",
+            "Mouse Only Option",
+            "#category_playable_at_your_own_pace",
+            "Playable without Timed Input",
+            "Save Anytime",
+            "Steam Cloud"
+          ],
+          "chinaBilibiliValue": null,
+          "chinaDemandEvidence": null,
+          "chinaPartnerOccupied": false,
+          "comingSoon": true,
+          "contactMethods": [
+            {
+              "note": "Steam support email",
+              "type": "Email",
+              "value": "support@crimsonsky.games"
+            },
+            {
+              "note": "Steam community backup",
+              "type": "Steam",
+              "value": "https://steamcommunity.com/app/4129970/discussions/"
+            }
+          ],
+          "country": "海外",
+          "daysToRelease": 0,
+          "developers": [
+            "Vincent Finley"
+          ],
+          "domesticQuery": false,
+          "earlyAccess": false,
+          "genres": [
+            "Casual",
+            "Indie",
+            "Free To Play"
+          ],
+          "hasDemoSignal": false,
+          "hasDetails": true,
+          "highVisual": true,
+          "indiaTeam": false,
+          "mobileAdaptationPotential": false,
+          "movieCount": 2,
+          "narrativeHeavy": false,
+          "officialDemoEvidence": [],
+          "officialGameplayEvidence": [
+            {
+              "basis": "official_video_title",
+              "evidence_version": "official-gameplay-metadata-v1",
+              "source_url": "https://store.steampowered.com/app/4129970/",
+              "steam_app_id": "4129970",
+              "type": "steam_official_gameplay",
+              "url": "https://video.akamai.steamstatic.com/store_trailers/4129970/1339014079/e3a0f9f9a9d90ee583a095ca41cf351bc70a5038/1793432963/hls_264_master.m3u8?t=1793433459",
+              "value": "Late Night Chats Gameplay Trailer",
+              "video_id": "257486462"
+            }
+          ],
+          "publisherOccupied": false,
+          "publishers": [
+            "Vincent Finley"
+          ],
+          "qualityProofs": [],
+          "recommendationCount": 0,
+          "region": "海外",
+          "releaseDate": "2026-12-04",
+          "releaseTooSoon": true,
+          "reviewText": "",
+          "score": 17,
+          "screenshotCount": 12,
+          "shortDescription": "In this game you play through a series of late night conversations within a dysfunctional friend group, while the narrator awkwardly judges every decision you make. It's intense, suffocating, and a little unhinged. &quot;I need to go back, I need to change my choices.&quot; - My Mom",
+          "source": "Steam CN Popular Upcoming",
+          "steamDbUrl": "https://steamdb.info/app/4129970/",
+          "storeUrl": "https://store.steampowered.com/app/4129970/",
+          "strongData": false,
+          "strongGameplay": false,
+          "title": "Late Night Chats",
+          "validatedPcHit": false,
+          "website": null
+        },
+        "expires_on": "2026-12-11"
       }
     },
     {
@@ -22480,152 +22746,6 @@
       "decision": "excluded",
       "publication_tier": null,
       "source_type": "steam",
-      "project": "The Last Opening",
-      "steam_app_id": "4321390",
-      "dedupe_key": "steam:4321390",
-      "sourcing_lane": "china_joint",
-      "sourcing_rule_version": "sourcing-rules-v7.2.3-official-gameplay-value",
-      "matched_rules": [
-        "steam_discovery",
-        "steam_enriched",
-        "v7_indie/identity_and_dedupe",
-        "v7_indie/publisher_china_capacity_clear",
-        "v7_indie/non_narrative_product",
-        "v7_indie/non_india_team",
-        "v7_indie/official_demo_or_playtest",
-        "v7_indie/non_steam_business_entry",
-        "v7_2_china_joint/identity_and_dedupe",
-        "v7_2_china_joint/mature_china_partner_clear"
-      ],
-      "missing_evidence": [
-        "steam_review_summary",
-        "current_china_opportunity"
-      ],
-      "exclusion_reasons": [
-        "project does not meet the locked Steam recommendation/rating threshold or verified-team current-event path"
-      ],
-      "source_links": [
-        "https://store.steampowered.com/app/4321390/",
-        "https://steamdb.info/app/4321390/"
-      ],
-      "steam_review_summary": {
-        "status": "unknown",
-        "text": null,
-        "recommendation_count": null,
-        "positive_reviews": null,
-        "negative_reviews": null,
-        "total_reviews": null,
-        "positive_rate": null,
-        "language": null,
-        "purchase_type": null,
-        "source_status": "steam_appdetails"
-      },
-      "ea_state": "no",
-      "visual_state": {
-        "status": "available",
-        "screenshot_count": 15,
-        "movie_count": 1
-      },
-      "first_seen": "2026-12-04",
-      "last_seen": "2026-12-04",
-      "enrichment_status": "success",
-      "enrichment_attempts": 1,
-      "last_attempted_at": "2026-12-04T11:00:29+08:00",
-      "last_enriched_at": "2026-12-04T11:00:29+08:00",
-      "next_retry_date": null,
-      "scheduler_lane": "new",
-      "evidence_snapshot": {
-        "captured_at": "2026-12-04T11:00:29+08:00",
-        "contract_version": 1,
-        "dedupe_key": "steam:4321390",
-        "evidence": {
-          "alreadyReleased": false,
-          "appId": "4321390",
-          "categories": [
-            "Single-player",
-            "Steam Achievements",
-            "Full controller support",
-            "Camera Comfort",
-            "Custom Volume Controls",
-            "Adjustable Difficulty",
-            "Mouse Only Option",
-            "#category_playable_at_your_own_pace"
-          ],
-          "chinaBilibiliValue": null,
-          "chinaDemandEvidence": null,
-          "chinaPartnerOccupied": false,
-          "comingSoon": true,
-          "contactMethods": [
-            {
-              "note": "Steam support email",
-              "type": "Email",
-              "value": "sutra.me.probudi@gmail.com"
-            },
-            {
-              "note": "Steam support URL",
-              "type": "官网",
-              "value": "www.svarogsdream.com"
-            },
-            {
-              "note": "Steam community backup",
-              "type": "Steam",
-              "value": "https://steamcommunity.com/app/4321390/discussions/"
-            }
-          ],
-          "country": "海外",
-          "daysToRelease": 0,
-          "developers": [
-            "VI Game Forge"
-          ],
-          "domesticQuery": false,
-          "earlyAccess": false,
-          "genres": [
-            "RPG"
-          ],
-          "hasDemoSignal": true,
-          "hasDetails": true,
-          "highVisual": true,
-          "indiaTeam": false,
-          "mobileAdaptationPotential": false,
-          "movieCount": 1,
-          "narrativeHeavy": false,
-          "officialDemoEvidence": [
-            {
-              "type": "steam_demo",
-              "url": "https://store.steampowered.com/app/4878020/",
-              "value": "Steam official Demo"
-            }
-          ],
-          "officialGameplayEvidence": [],
-          "publisherOccupied": false,
-          "publishers": [
-            "VI Game Forge"
-          ],
-          "qualityProofs": [],
-          "recommendationCount": 0,
-          "region": "海外",
-          "releaseDate": "2026-12-04",
-          "releaseTooSoon": true,
-          "reviewText": "",
-          "score": 7,
-          "screenshotCount": 15,
-          "shortDescription": "You are dead. To return, you must survive 40 nights in the woods, making brutal choices by day and playing chess against Death each night. The forest is cold. The nights are long. Win, and you may see the dawn. Lose… and the world forgets you.",
-          "source": "Steam CN Demo/Next Fest Window",
-          "steamDbUrl": "https://steamdb.info/app/4321390/",
-          "storeUrl": "https://store.steampowered.com/app/4321390/",
-          "strongData": false,
-          "strongGameplay": false,
-          "title": "The Last Opening",
-          "validatedPcHit": false,
-          "website": null
-        },
-        "expires_on": "2026-12-11"
-      }
-    },
-    {
-      "decision": "excluded",
-      "publication_tier": null,
-      "source_type": "steam",
       "project": "岁时断章",
       "steam_app_id": "4330420",
       "dedupe_key": "steam:4330420",
@@ -23495,141 +23615,6 @@
       }
     },
     {
-      "decision": "excluded",
-      "publication_tier": null,
-      "source_type": "steam",
-      "project": "The Heroic Tale of Illumina: 0",
-      "steam_app_id": "4419990",
-      "dedupe_key": "steam:4419990",
-      "sourcing_lane": "china_joint",
-      "sourcing_rule_version": "sourcing-rules-v7.2.3-official-gameplay-value",
-      "matched_rules": [
-        "steam_discovery",
-        "steam_evidence_reused",
-        "v7_indie/identity_and_dedupe",
-        "v7_indie/publisher_china_capacity_clear",
-        "v7_indie/non_narrative_product",
-        "v7_indie/non_india_team",
-        "v7_indie/non_steam_business_entry",
-        "v7_2_china_joint/identity_and_dedupe",
-        "v7_2_china_joint/mature_china_partner_clear"
-      ],
-      "missing_evidence": [
-        "steam_review_summary",
-        "current_china_opportunity"
-      ],
-      "exclusion_reasons": [
-        "project does not meet the locked Steam recommendation/rating threshold or verified-team current-event path"
-      ],
-      "source_links": [
-        "https://store.steampowered.com/app/4419990/",
-        "https://steamdb.info/app/4419990/",
-        "https://www.kaguragames.com/"
-      ],
-      "steam_review_summary": {
-        "status": "unknown",
-        "text": null,
-        "recommendation_count": null,
-        "positive_reviews": null,
-        "negative_reviews": null,
-        "total_reviews": null,
-        "positive_rate": null,
-        "language": null,
-        "purchase_type": null,
-        "source_status": "steam_appdetails"
-      },
-      "ea_state": "no",
-      "visual_state": {
-        "status": "available",
-        "screenshot_count": 5,
-        "movie_count": 1
-      },
-      "first_seen": "2026-12-04",
-      "last_seen": "2026-12-04",
-      "enrichment_status": "success",
-      "enrichment_attempts": 1,
-      "last_attempted_at": "2026-12-04T10:30:00+08:00",
-      "last_enriched_at": "2026-12-04T10:30:00+08:00",
-      "next_retry_date": null,
-      "scheduler_lane": "reuse",
-      "evidence_snapshot": {
-        "captured_at": "2026-12-04T10:30:00+08:00",
-        "contract_version": 1,
-        "dedupe_key": "steam:4419990",
-        "evidence": {
-          "alreadyReleased": true,
-          "appId": "4419990",
-          "categories": [
-            "Single-player",
-            "Family Sharing"
-          ],
-          "chinaBilibiliValue": null,
-          "chinaDemandEvidence": null,
-          "chinaPartnerOccupied": false,
-          "comingSoon": true,
-          "contactMethods": [
-            {
-              "note": "Steam support email",
-              "type": "Email",
-              "value": "info@kaguragames.com"
-            },
-            {
-              "note": "Steam official website",
-              "type": "官网",
-              "value": "https://www.kaguragames.com/"
-            },
-            {
-              "note": "Steam community backup",
-              "type": "Steam",
-              "value": "https://steamcommunity.com/app/4419990/discussions/"
-            }
-          ],
-          "country": "海外",
-          "daysToRelease": -1,
-          "developers": [
-            "Totomel"
-          ],
-          "domesticQuery": false,
-          "earlyAccess": false,
-          "genres": [
-            "Adventure",
-            "RPG"
-          ],
-          "hasDemoSignal": true,
-          "hasDetails": true,
-          "highVisual": true,
-          "indiaTeam": false,
-          "mobileAdaptationPotential": false,
-          "movieCount": 1,
-          "narrativeHeavy": false,
-          "officialDemoEvidence": [],
-          "officialGameplayEvidence": [],
-          "publisherOccupied": false,
-          "publishers": [
-            "Kagura Games"
-          ],
-          "qualityProofs": [],
-          "recommendationCount": 0,
-          "region": "海外",
-          "releaseDate": "2026-12-03",
-          "releaseTooSoon": false,
-          "reviewText": "",
-          "score": -43,
-          "screenshotCount": 5,
-          "shortDescription": "The great world tree, Yggdrasil, has long stood watch over the world, providing shelter and bounty for its people. However, the arrival of Dark Lord Asmodeus has Yggdrasil and the world at large on the brink of ruin.",
-          "source": "Steam CN Demo/Next Fest Window",
-          "steamDbUrl": "https://steamdb.info/app/4419990/",
-          "storeUrl": "https://store.steampowered.com/app/4419990/",
-          "strongData": false,
-          "strongGameplay": false,
-          "title": "The Heroic Tale of Illumina: 0",
-          "validatedPcHit": false,
-          "website": "https://www.kaguragames.com/"
-        },
-        "expires_on": "2026-12-11"
-      }
-    },
-    {
       "decision": "candidate",
       "publication_tier": null,
       "source_type": "steam",
@@ -24066,6 +24051,172 @@
           "website": "https://mightyedenstudio.com"
         },
         "expires_on": "2026-12-10"
+      }
+    },
+    {
+      "decision": "excluded",
+      "publication_tier": null,
+      "source_type": "steam",
+      "project": "Planet No More",
+      "steam_app_id": "4456110",
+      "dedupe_key": "steam:4456110",
+      "sourcing_lane": "china_joint",
+      "sourcing_rule_version": "sourcing-rules-v7.2.3-official-gameplay-value",
+      "matched_rules": [
+        "steam_discovery",
+        "steam_enriched",
+        "v7_indie/identity_and_dedupe",
+        "v7_indie/publisher_china_capacity_clear",
+        "v7_indie/non_narrative_product",
+        "v7_indie/non_india_team",
+        "v7_indie/official_demo_or_playtest",
+        "v7_indie/official_gameplay",
+        "v7_indie/non_steam_business_entry",
+        "v7_indie/concrete_china_bilibili_value",
+        "v7_2_china_joint/identity_and_dedupe",
+        "v7_2_china_joint/mature_china_partner_clear"
+      ],
+      "missing_evidence": [
+        "steam_review_summary",
+        "current_china_opportunity"
+      ],
+      "exclusion_reasons": [
+        "project does not meet the locked Steam recommendation/rating threshold or verified-team current-event path"
+      ],
+      "source_links": [
+        "https://store.steampowered.com/app/4456110/",
+        "https://steamdb.info/app/4456110/",
+        "https://www.wisemonkees.com/gamepages/pnm.html"
+      ],
+      "steam_review_summary": {
+        "status": "unknown",
+        "text": null,
+        "recommendation_count": null,
+        "positive_reviews": null,
+        "negative_reviews": null,
+        "total_reviews": null,
+        "positive_rate": null,
+        "language": null,
+        "purchase_type": null,
+        "source_status": "steam_appdetails"
+      },
+      "ea_state": "no",
+      "visual_state": {
+        "status": "available",
+        "screenshot_count": 11,
+        "movie_count": 1
+      },
+      "first_seen": "2026-12-04",
+      "last_seen": "2026-12-04",
+      "enrichment_status": "success",
+      "enrichment_attempts": 1,
+      "last_attempted_at": "2026-12-04T22:57:58+08:00",
+      "last_enriched_at": "2026-12-04T22:57:58+08:00",
+      "next_retry_date": null,
+      "scheduler_lane": "new",
+      "evidence_snapshot": {
+        "captured_at": "2026-12-04T22:57:58+08:00",
+        "contract_version": 1,
+        "dedupe_key": "steam:4456110",
+        "evidence": {
+          "alreadyReleased": false,
+          "appId": "4456110",
+          "categories": [
+            "Single-player",
+            "Steam Achievements",
+            "Mouse Only Option",
+            "Touch Only Option",
+            "Steam Cloud",
+            "Family Sharing"
+          ],
+          "chinaBilibiliValue": "系统型玩法可形成机制讲解、效率挑战和长期栏目，并以简中本地化承接B站社区反馈。",
+          "chinaDemandEvidence": null,
+          "chinaPartnerOccupied": false,
+          "comingSoon": true,
+          "contactMethods": [
+            {
+              "note": "Steam support email",
+              "type": "Email",
+              "value": "contact@wisemonkees.com"
+            },
+            {
+              "note": "Steam official website",
+              "type": "官网",
+              "value": "https://www.wisemonkees.com/gamepages/pnm.html"
+            },
+            {
+              "note": "Steam support URL",
+              "type": "官网",
+              "value": "https://www.wisemonkees.com/contact-us"
+            },
+            {
+              "note": "Steam community backup",
+              "type": "Steam",
+              "value": "https://steamcommunity.com/app/4456110/discussions/"
+            }
+          ],
+          "country": "海外",
+          "daysToRelease": 0,
+          "developers": [
+            "WiseMonkeES"
+          ],
+          "domesticQuery": false,
+          "earlyAccess": false,
+          "genres": [
+            "Casual",
+            "Simulation",
+            "Strategy"
+          ],
+          "hasDemoSignal": true,
+          "hasDetails": true,
+          "highVisual": true,
+          "indiaTeam": false,
+          "mobileAdaptationPotential": true,
+          "movieCount": 1,
+          "narrativeHeavy": false,
+          "officialDemoEvidence": [
+            {
+              "type": "steam_demo",
+              "url": "https://store.steampowered.com/app/4604740/",
+              "value": "Steam official Demo"
+            }
+          ],
+          "officialGameplayEvidence": [
+            {
+              "basis": "official_video_title",
+              "evidence_version": "official-gameplay-metadata-v1",
+              "source_url": "https://store.steampowered.com/app/4456110/",
+              "steam_app_id": "4456110",
+              "type": "steam_official_gameplay",
+              "url": "https://video.akamai.steamstatic.com/store_trailers/4456110/1619159096/6ea7873d60e96ffa11b5e31d1957415f5d02c95e/1794223430/hls_264_master.m3u8?t=1796380957",
+              "value": "Planet No More - Gameplay Trailer",
+              "video_id": "257329562"
+            }
+          ],
+          "publisherOccupied": false,
+          "publishers": [
+            "Rogue Duck Interactive",
+            "Gamersky Games"
+          ],
+          "qualityProofs": [],
+          "recommendationCount": 0,
+          "region": "海外",
+          "releaseDate": "2026-12-04",
+          "releaseTooSoon": true,
+          "reviewText": "",
+          "score": 45,
+          "screenshotCount": 11,
+          "shortDescription": "An arcade-incremental game where you DESTROY planets! Build a fleet, upgrade weapons, max out your skill tree and destroy your target slowly. You'll advance deep into the galaxy, strategically shattering planets to their cores to unlock the next celestial.",
+          "source": "Steam CN Popular Upcoming",
+          "steamDbUrl": "https://steamdb.info/app/4456110/",
+          "storeUrl": "https://store.steampowered.com/app/4456110/",
+          "strongData": false,
+          "strongGameplay": true,
+          "title": "Planet No More",
+          "validatedPcHit": false,
+          "website": "https://www.wisemonkees.com/gamepages/pnm.html"
+        },
+        "expires_on": "2026-12-11"
       }
     },
     {
@@ -24781,174 +24932,6 @@
       }
     },
     {
-      "decision": "excluded",
-      "publication_tier": null,
-      "source_type": "steam",
-      "project": "STARCULT Night Twisted Age",
-      "steam_app_id": "4517570",
-      "dedupe_key": "steam:4517570",
-      "sourcing_lane": "china_joint",
-      "sourcing_rule_version": "sourcing-rules-v7.2.3-official-gameplay-value",
-      "matched_rules": [
-        "steam_discovery",
-        "steam_evidence_reused",
-        "v7_indie/identity_and_dedupe",
-        "v7_indie/publisher_china_capacity_clear",
-        "v7_indie/non_narrative_product",
-        "v7_indie/non_india_team",
-        "v7_indie/official_demo_or_playtest",
-        "v7_indie/official_gameplay",
-        "v7_indie/non_steam_business_entry",
-        "v7_indie/concrete_china_bilibili_value",
-        "v7_2_china_joint/identity_and_dedupe",
-        "v7_2_china_joint/mature_china_partner_clear"
-      ],
-      "missing_evidence": [
-        "steam_review_summary",
-        "current_china_opportunity"
-      ],
-      "exclusion_reasons": [
-        "project does not meet the locked Steam recommendation/rating threshold or verified-team current-event path"
-      ],
-      "source_links": [
-        "https://store.steampowered.com/app/4517570/",
-        "https://steamdb.info/app/4517570/",
-        "https://www.notacatstudios.com/"
-      ],
-      "steam_review_summary": {
-        "status": "unknown",
-        "text": null,
-        "recommendation_count": null,
-        "positive_reviews": null,
-        "negative_reviews": null,
-        "total_reviews": null,
-        "positive_rate": null,
-        "language": null,
-        "purchase_type": null,
-        "source_status": "steam_appdetails"
-      },
-      "ea_state": "yes",
-      "visual_state": {
-        "status": "available",
-        "screenshot_count": 17,
-        "movie_count": 3
-      },
-      "first_seen": "2026-12-04",
-      "last_seen": "2026-12-04",
-      "enrichment_status": "success",
-      "enrichment_attempts": 1,
-      "last_attempted_at": "2026-12-04T10:30:00+08:00",
-      "last_enriched_at": "2026-12-04T10:30:00+08:00",
-      "next_retry_date": null,
-      "scheduler_lane": "reuse",
-      "evidence_snapshot": {
-        "captured_at": "2026-12-04T10:30:00+08:00",
-        "contract_version": 1,
-        "dedupe_key": "steam:4517570",
-        "evidence": {
-          "alreadyReleased": false,
-          "appId": "4517570",
-          "categories": [
-            "Single-player",
-            "Steam Achievements",
-            "Adjustable Text Size",
-            "Camera Comfort",
-            "Custom Volume Controls",
-            "Mouse Only Option",
-            "Narrated Game Menus",
-            "#category_playable_at_your_own_pace"
-          ],
-          "chinaBilibiliValue": "系统型玩法可形成机制讲解、效率挑战和长期栏目，并以简中本地化承接B站社区反馈。",
-          "chinaDemandEvidence": null,
-          "chinaPartnerOccupied": false,
-          "comingSoon": true,
-          "contactMethods": [
-            {
-              "note": "Steam support email",
-              "type": "Email",
-              "value": "support@notacatstudios.com"
-            },
-            {
-              "note": "Steam official website",
-              "type": "官网",
-              "value": "https://www.notacatstudios.com/"
-            },
-            {
-              "note": "Steam support URL",
-              "type": "官网",
-              "value": "https://www.notacatstudios.com/contact"
-            },
-            {
-              "note": "Found on official site",
-              "type": "Email",
-              "value": "user@domain.com"
-            }
-          ],
-          "country": "海外",
-          "daysToRelease": 0,
-          "developers": [
-            "NOT A CAT STUDIOS"
-          ],
-          "domesticQuery": false,
-          "earlyAccess": true,
-          "genres": [
-            "Indie",
-            "RPG",
-            "Simulation",
-            "Early Access"
-          ],
-          "hasDemoSignal": true,
-          "hasDetails": true,
-          "highVisual": true,
-          "indiaTeam": false,
-          "mobileAdaptationPotential": true,
-          "movieCount": 3,
-          "narrativeHeavy": false,
-          "officialDemoEvidence": [
-            {
-              "type": "steam_demo",
-              "url": "https://store.steampowered.com/app/4646520/",
-              "value": "Steam official Demo"
-            }
-          ],
-          "officialGameplayEvidence": [
-            {
-              "basis": "official_video_title",
-              "evidence_version": "official-gameplay-metadata-v1",
-              "source_url": "https://store.steampowered.com/app/4517570/",
-              "steam_app_id": "4517570",
-              "type": "steam_official_gameplay",
-              "url": "https://video.akamai.steamstatic.com/store_trailers/4517570/1480892901/3637b68d9fc2c2f011c957fda4b04d1a1840c8c3/1787306202/hls_264_master.m3u8?t=1787306604",
-              "value": "STARCULT Gameplay Trailer",
-              "video_id": "257404961"
-            }
-          ],
-          "publisherOccupied": false,
-          "publishers": [
-            "NOT A CAT STUDIOS"
-          ],
-          "qualityProofs": [],
-          "recommendationCount": 0,
-          "region": "海外",
-          "releaseDate": "2026-12-04",
-          "releaseTooSoon": true,
-          "reviewText": "",
-          "score": -5,
-          "screenshotCount": 17,
-          "shortDescription": "...Everyone suspects you of murder. Become the Villainess everyone thinks you are. Create or join a cult. Manipulate people using the Emotion Palette. Enjoy power and peaceful moments... until bigger problems arise.",
-          "source": "Steam CN Popular Upcoming",
-          "steamDbUrl": "https://steamdb.info/app/4517570/",
-          "storeUrl": "https://store.steampowered.com/app/4517570/",
-          "strongData": false,
-          "strongGameplay": true,
-          "title": "STARCULT Night Twisted Age",
-          "validatedPcHit": false,
-          "website": "https://www.notacatstudios.com/"
-        },
-        "expires_on": "2026-12-11"
-      }
-    },
-    {
       "decision": "candidate",
       "publication_tier": null,
       "source_type": "steam",
@@ -25368,156 +25351,6 @@
       }
     },
     {
-      "decision": "excluded",
-      "publication_tier": null,
-      "source_type": "steam",
-      "project": "Farmed & Dangerous",
-      "steam_app_id": "4533230",
-      "dedupe_key": "steam:4533230",
-      "sourcing_lane": "china_joint",
-      "sourcing_rule_version": "sourcing-rules-v7.2.3-official-gameplay-value",
-      "matched_rules": [
-        "steam_discovery",
-        "steam_evidence_reused",
-        "v7_indie/identity_and_dedupe",
-        "v7_indie/publisher_china_capacity_clear",
-        "v7_indie/non_narrative_product",
-        "v7_indie/non_india_team",
-        "v7_indie/non_steam_business_entry",
-        "v7_indie/concrete_china_bilibili_value",
-        "v7_2_china_joint/identity_and_dedupe",
-        "v7_2_china_joint/mature_china_partner_clear"
-      ],
-      "missing_evidence": [
-        "steam_review_summary",
-        "current_china_opportunity"
-      ],
-      "exclusion_reasons": [
-        "project does not meet the locked Steam recommendation/rating threshold or verified-team current-event path"
-      ],
-      "source_links": [
-        "https://store.steampowered.com/app/4533230/",
-        "https://steamdb.info/app/4533230/",
-        "https://liminagames.com/"
-      ],
-      "steam_review_summary": {
-        "status": "unknown",
-        "text": null,
-        "recommendation_count": null,
-        "positive_reviews": null,
-        "negative_reviews": null,
-        "total_reviews": null,
-        "positive_rate": null,
-        "language": null,
-        "purchase_type": null,
-        "source_status": "steam_appdetails"
-      },
-      "ea_state": "no",
-      "visual_state": {
-        "status": "available",
-        "screenshot_count": 8,
-        "movie_count": 1
-      },
-      "first_seen": "2026-12-03",
-      "last_seen": "2026-12-04",
-      "enrichment_status": "success",
-      "enrichment_attempts": 1,
-      "last_attempted_at": "2026-12-03T07:18:23+08:00",
-      "last_enriched_at": "2026-12-03T07:18:23+08:00",
-      "next_retry_date": null,
-      "scheduler_lane": "reuse",
-      "evidence_snapshot": {
-        "captured_at": "2026-12-03T07:18:23+08:00",
-        "contract_version": 1,
-        "dedupe_key": "steam:4533230",
-        "evidence": {
-          "alreadyReleased": false,
-          "appId": "4533230",
-          "categories": [
-            "Single-player",
-            "Multi-player",
-            "Co-op",
-            "Online Co-op",
-            "Steam Achievements",
-            "Steam Cloud",
-            "Family Sharing"
-          ],
-          "chinaBilibiliValue": "多人协作循环可形成主播组队、挑战局和高密度切片，并以简中社区运营承接B站反馈。",
-          "chinaDemandEvidence": null,
-          "chinaPartnerOccupied": false,
-          "comingSoon": true,
-          "contactMethods": [
-            {
-              "note": "Steam support email",
-              "type": "Email",
-              "value": "support@liminagames.com"
-            },
-            {
-              "note": "Steam official website",
-              "type": "官网",
-              "value": "https://liminagames.com/"
-            },
-            {
-              "note": "Found on official site",
-              "type": "Email",
-              "value": "hey@liminagames.com"
-            },
-            {
-              "note": "Steam community backup",
-              "type": "Steam",
-              "value": "https://steamcommunity.com/app/4533230/discussions/"
-            }
-          ],
-          "country": "海外",
-          "daysToRelease": 1,
-          "developers": [
-            "Limina Games"
-          ],
-          "domesticQuery": false,
-          "earlyAccess": false,
-          "genres": [
-            "Action",
-            "Adventure",
-            "Casual",
-            "Indie",
-            "Simulation"
-          ],
-          "hasDemoSignal": true,
-          "hasDetails": true,
-          "highVisual": true,
-          "indiaTeam": false,
-          "mobileAdaptationPotential": true,
-          "movieCount": 1,
-          "narrativeHeavy": false,
-          "officialDemoEvidence": [],
-          "officialGameplayEvidence": [],
-          "publisherOccupied": false,
-          "publishers": [
-            "Limina Games",
-            "Shared Games"
-          ],
-          "qualityProofs": [],
-          "recommendationCount": 0,
-          "region": "海外",
-          "releaseDate": "2026-12-04",
-          "releaseTooSoon": true,
-          "reviewText": "",
-          "score": 35,
-          "screenshotCount": 8,
-          "shortDescription": "Not another farming game. Plant by night, then defend your crops from dawn to dusk in a first-person roguelite shooter, solo or in 3-player online co-op. Blast crop-hungry crows out of the sky with shotguns, turrets, air strikes and the occasional RPG. Miss the truck's order and the run is over.",
-          "source": "Steam CN Demo/Next Fest Window",
-          "steamDbUrl": "https://steamdb.info/app/4533230/",
-          "storeUrl": "https://store.steampowered.com/app/4533230/",
-          "strongData": false,
-          "strongGameplay": true,
-          "title": "Farmed & Dangerous",
-          "validatedPcHit": false,
-          "website": "https://liminagames.com/"
-        },
-        "expires_on": "2026-12-10"
-      }
-    },
-    {
       "decision": "candidate",
       "publication_tier": null,
       "source_type": "steam",
@@ -25933,155 +25766,6 @@
           "title": "Zoovivors",
           "validatedPcHit": false,
           "website": null
-        },
-        "expires_on": "2026-12-11"
-      }
-    },
-    {
-      "decision": "excluded",
-      "publication_tier": null,
-      "source_type": "steam",
-      "project": "Endless War: Defense",
-      "steam_app_id": "4559160",
-      "dedupe_key": "steam:4559160",
-      "sourcing_lane": "china_joint",
-      "sourcing_rule_version": "sourcing-rules-v7.2.3-official-gameplay-value",
-      "matched_rules": [
-        "steam_discovery",
-        "steam_evidence_reused",
-        "v7_indie/identity_and_dedupe",
-        "v7_indie/publisher_china_capacity_clear",
-        "v7_indie/non_narrative_product",
-        "v7_indie/non_india_team",
-        "v7_indie/official_demo_or_playtest",
-        "v7_indie/non_steam_business_entry",
-        "v7_indie/concrete_china_bilibili_value",
-        "v7_2_china_joint/identity_and_dedupe",
-        "v7_2_china_joint/mature_china_partner_clear"
-      ],
-      "missing_evidence": [
-        "steam_review_summary",
-        "current_china_opportunity"
-      ],
-      "exclusion_reasons": [
-        "project does not meet the locked Steam recommendation/rating threshold or verified-team current-event path"
-      ],
-      "source_links": [
-        "https://store.steampowered.com/app/4559160/",
-        "https://steamdb.info/app/4559160/",
-        "https://lionbyte.games/"
-      ],
-      "steam_review_summary": {
-        "status": "unknown",
-        "text": null,
-        "recommendation_count": null,
-        "positive_reviews": null,
-        "negative_reviews": null,
-        "total_reviews": null,
-        "positive_rate": null,
-        "language": null,
-        "purchase_type": null,
-        "source_status": "steam_appdetails"
-      },
-      "ea_state": "no",
-      "visual_state": {
-        "status": "available",
-        "screenshot_count": 8,
-        "movie_count": 3
-      },
-      "first_seen": "2026-12-04",
-      "last_seen": "2026-12-04",
-      "enrichment_status": "success",
-      "enrichment_attempts": 1,
-      "last_attempted_at": "2026-12-04T10:30:00+08:00",
-      "last_enriched_at": "2026-12-04T10:30:00+08:00",
-      "next_retry_date": null,
-      "scheduler_lane": "reuse",
-      "evidence_snapshot": {
-        "captured_at": "2026-12-04T10:30:00+08:00",
-        "contract_version": 1,
-        "dedupe_key": "steam:4559160",
-        "evidence": {
-          "alreadyReleased": true,
-          "appId": "4559160",
-          "categories": [
-            "Single-player",
-            "Steam Achievements",
-            "Steam Cloud",
-            "Family Sharing"
-          ],
-          "chinaBilibiliValue": "系统型玩法可形成机制讲解、效率挑战和长期栏目，并以简中本地化承接B站社区反馈。",
-          "chinaDemandEvidence": null,
-          "chinaPartnerOccupied": false,
-          "comingSoon": true,
-          "contactMethods": [
-            {
-              "note": "Steam support email",
-              "type": "Email",
-              "value": "contact@lionbyte.games"
-            },
-            {
-              "note": "Steam official website",
-              "type": "官网",
-              "value": "https://lionbyte.games/"
-            },
-            {
-              "note": "Found on official site",
-              "type": "Email",
-              "value": "contact@lionbyte.games\"]}]]],\"mobile\":[0,{\"top\":[0,209],\"left\":[0,0],\"width\":[0,158],\"height\":[0,24]}],\"desktop\":[0,{\"top\":[0,216],\"left\":[0,0],\"width\":[0,37],\"height\":[0,24]}],\"settings\":[0,{\"styles\":[0,{\"icon-size\":[0,\"24px\"],\"icon-color\":[0,\""
-            },
-            {
-              "note": "Found on official site",
-              "type": "Discord",
-              "value": "https://discord.gg/cTAqCZye6j&quot;]}],[0,{&quot;svg&quot;:[0,&quot;&lt;svg"
-            }
-          ],
-          "country": "海外",
-          "daysToRelease": -1,
-          "developers": [
-            "Lion Byte Games"
-          ],
-          "domesticQuery": false,
-          "earlyAccess": false,
-          "genres": [
-            "Strategy"
-          ],
-          "hasDemoSignal": true,
-          "hasDetails": true,
-          "highVisual": true,
-          "indiaTeam": false,
-          "mobileAdaptationPotential": true,
-          "movieCount": 3,
-          "narrativeHeavy": false,
-          "officialDemoEvidence": [
-            {
-              "type": "steam_demo",
-              "url": "https://store.steampowered.com/app/4776900/",
-              "value": "Steam official Demo"
-            }
-          ],
-          "officialGameplayEvidence": [],
-          "publisherOccupied": false,
-          "publishers": [
-            "Lion Byte Games"
-          ],
-          "qualityProofs": [],
-          "recommendationCount": 0,
-          "region": "海外",
-          "releaseDate": "2026-12-03",
-          "releaseTooSoon": false,
-          "reviewText": "",
-          "score": -5,
-          "screenshotCount": 8,
-          "shortDescription": "Endless War: Defense returns with new missions, improved UI and modern resolutions support. Take command of fortified positions across WWII’s most iconic battlefields. Build defenses, deploy reinforcements, and let your army do the job or take direct control of any unit to turn the tide.",
-          "source": "Steam CN Popular Upcoming",
-          "steamDbUrl": "https://steamdb.info/app/4559160/",
-          "storeUrl": "https://store.steampowered.com/app/4559160/",
-          "strongData": false,
-          "strongGameplay": true,
-          "title": "Endless War: Defense",
-          "validatedPcHit": false,
-          "website": "https://lionbyte.games/"
         },
         "expires_on": "2026-12-11"
       }
@@ -26535,7 +26219,9 @@
       "source_links": [
         "https://www.bilibili.com/video/BV1BAy6zBEJn/",
         "https://store.steampowered.com/app/4635350/",
-        "https://steamdb.info/app/4635350/"
+        "https://steamdb.info/app/4635350/",
+        "https://www.bilibili.com/video/BV1Qy8T6nExQ/",
+        "https://store.steampowered.com/app/4635350?utm_source=bwpv&utm_campaign=jhyzpt1"
       ],
       "steam_review_summary": {
         "status": "unknown",
@@ -28628,6 +28314,63 @@
       }
     },
     {
+      "decision": "candidate",
+      "publication_tier": null,
+      "source_type": "media",
+      "project": "Mancalero",
+      "steam_app_id": "481",
+      "dedupe_key": "steam:481",
+      "sourcing_lane": "indie_prelaunch",
+      "sourcing_rule_version": "sourcing-rules-v7.2.3-official-gameplay-value",
+      "matched_rules": [
+        "media_discovery",
+        "media_strict",
+        "steam_entity_matched",
+        "v7_indie/identity_and_dedupe",
+        "v7_indie/concrete_china_bilibili_value",
+        "v7_indie/overseas_china_demand",
+        "v7_2_china_joint/identity_and_dedupe"
+      ],
+      "missing_evidence": [
+        "steam_app_details",
+        "ea_status",
+        "visual_assets",
+        "steam_review_summary",
+        "prelaunch_window",
+        "publisher_china_capacity_clear",
+        "non_narrative_product",
+        "non_india_team",
+        "official_demo_or_playtest",
+        "official_gameplay",
+        "independent_quality_proof",
+        "non_steam_business_entry"
+      ],
+      "exclusion_reasons": [],
+      "source_links": [
+        "https://www.bilibili.com/video/BV1Tpsv6rEkV/",
+        "https://store.steampowered.com/app/481/",
+        "https://steamdb.info/app/481/"
+      ],
+      "steam_review_summary": {
+        "status": "unknown",
+        "text": null,
+        "recommendation_count": null,
+        "positive_reviews": null,
+        "negative_reviews": null,
+        "total_reviews": null,
+        "positive_rate": null,
+        "language": null,
+        "purchase_type": null,
+        "source_status": "not_fetched"
+      },
+      "ea_state": "unknown",
+      "visual_state": {
+        "status": "unknown",
+        "screenshot_count": null,
+        "movie_count": null
+      }
+    },
+    {
       "decision": "excluded",
       "publication_tier": null,
       "source_type": "steam",
@@ -29079,6 +28822,290 @@
           "title": "Meltdown Crew",
           "validatedPcHit": false,
           "website": "https://meltdowncrew.com/"
+        },
+        "expires_on": "2026-12-11"
+      }
+    },
+    {
+      "decision": "excluded",
+      "publication_tier": null,
+      "source_type": "steam",
+      "project": "Rogoz Fishing",
+      "steam_app_id": "4832370",
+      "dedupe_key": "steam:4832370",
+      "sourcing_lane": "china_joint",
+      "sourcing_rule_version": "sourcing-rules-v7.2.3-official-gameplay-value",
+      "matched_rules": [
+        "steam_discovery",
+        "steam_enriched",
+        "v7_indie/identity_and_dedupe",
+        "v7_indie/publisher_china_capacity_clear",
+        "v7_indie/non_narrative_product",
+        "v7_indie/non_india_team",
+        "v7_indie/official_demo_or_playtest",
+        "v7_indie/non_steam_business_entry",
+        "v7_indie/concrete_china_bilibili_value",
+        "v7_2_china_joint/identity_and_dedupe",
+        "v7_2_china_joint/mature_china_partner_clear"
+      ],
+      "missing_evidence": [
+        "steam_review_summary",
+        "current_china_opportunity"
+      ],
+      "exclusion_reasons": [
+        "project does not meet the locked Steam recommendation/rating threshold or verified-team current-event path"
+      ],
+      "source_links": [
+        "https://store.steampowered.com/app/4832370/",
+        "https://steamdb.info/app/4832370/"
+      ],
+      "steam_review_summary": {
+        "status": "unknown",
+        "text": null,
+        "recommendation_count": null,
+        "positive_reviews": null,
+        "negative_reviews": null,
+        "total_reviews": null,
+        "positive_rate": null,
+        "language": null,
+        "purchase_type": null,
+        "source_status": "steam_appdetails"
+      },
+      "ea_state": "no",
+      "visual_state": {
+        "status": "available",
+        "screenshot_count": 22,
+        "movie_count": 1
+      },
+      "first_seen": "2026-12-04",
+      "last_seen": "2026-12-04",
+      "enrichment_status": "success",
+      "enrichment_attempts": 1,
+      "last_attempted_at": "2026-12-04T22:57:58+08:00",
+      "last_enriched_at": "2026-12-04T22:57:58+08:00",
+      "next_retry_date": null,
+      "scheduler_lane": "new",
+      "evidence_snapshot": {
+        "captured_at": "2026-12-04T22:57:58+08:00",
+        "contract_version": 1,
+        "dedupe_key": "steam:4832370",
+        "evidence": {
+          "alreadyReleased": false,
+          "appId": "4832370",
+          "categories": [
+            "Single-player",
+            "Steam Achievements",
+            "Custom Volume Controls",
+            "#category_playable_at_your_own_pace",
+            "Playable without Timed Input",
+            "Save Anytime",
+            "Stereo Sound",
+            "Subtitle Options"
+          ],
+          "chinaBilibiliValue": "系统型玩法可形成机制讲解、效率挑战和长期栏目，并以简中本地化承接B站社区反馈。",
+          "chinaDemandEvidence": null,
+          "chinaPartnerOccupied": false,
+          "comingSoon": true,
+          "contactMethods": [
+            {
+              "note": "Steam support email",
+              "type": "Email",
+              "value": "rogozfishing@gmail.com"
+            },
+            {
+              "note": "Steam community backup",
+              "type": "Steam",
+              "value": "https://steamcommunity.com/app/4832370/discussions/"
+            }
+          ],
+          "country": "海外",
+          "daysToRelease": 0,
+          "developers": [
+            "Acipenser Games"
+          ],
+          "domesticQuery": false,
+          "earlyAccess": false,
+          "genres": [
+            "Simulation",
+            "Sports"
+          ],
+          "hasDemoSignal": true,
+          "hasDetails": true,
+          "highVisual": true,
+          "indiaTeam": false,
+          "mobileAdaptationPotential": true,
+          "movieCount": 1,
+          "narrativeHeavy": false,
+          "officialDemoEvidence": [
+            {
+              "type": "steam_demo",
+              "url": "https://store.steampowered.com/app/5140830/",
+              "value": "Steam official Demo"
+            }
+          ],
+          "officialGameplayEvidence": [],
+          "publisherOccupied": false,
+          "publishers": [
+            "Acipenser Games"
+          ],
+          "qualityProofs": [],
+          "recommendationCount": 0,
+          "region": "海外",
+          "releaseDate": "2026-12-04",
+          "releaseTooSoon": true,
+          "reviewText": "",
+          "score": 45,
+          "screenshotCount": 22,
+          "shortDescription": "A meditative fishing sim with deeply detailed fish behavior and habitats. Pick your spot on the depth map, choose how you fish — spinning, float or feeder — and land your trophies!",
+          "source": "Steam CN Popular Upcoming",
+          "steamDbUrl": "https://steamdb.info/app/4832370/",
+          "storeUrl": "https://store.steampowered.com/app/4832370/",
+          "strongData": false,
+          "strongGameplay": true,
+          "title": "Rogoz Fishing",
+          "validatedPcHit": false,
+          "website": null
+        },
+        "expires_on": "2026-12-11"
+      }
+    },
+    {
+      "decision": "excluded",
+      "publication_tier": null,
+      "source_type": "steam",
+      "project": "My Own Hero Party",
+      "steam_app_id": "4833220",
+      "dedupe_key": "steam:4833220",
+      "sourcing_lane": "china_joint",
+      "sourcing_rule_version": "sourcing-rules-v7.2.3-official-gameplay-value",
+      "matched_rules": [
+        "steam_discovery",
+        "steam_enriched",
+        "v7_indie/identity_and_dedupe",
+        "v7_indie/publisher_china_capacity_clear",
+        "v7_indie/non_narrative_product",
+        "v7_indie/non_india_team",
+        "v7_indie/official_demo_or_playtest",
+        "v7_indie/non_steam_business_entry",
+        "v7_2_china_joint/identity_and_dedupe",
+        "v7_2_china_joint/mature_china_partner_clear"
+      ],
+      "missing_evidence": [
+        "steam_review_summary",
+        "current_china_opportunity"
+      ],
+      "exclusion_reasons": [
+        "project does not meet the locked Steam recommendation/rating threshold or verified-team current-event path"
+      ],
+      "source_links": [
+        "https://store.steampowered.com/app/4833220/",
+        "https://steamdb.info/app/4833220/"
+      ],
+      "steam_review_summary": {
+        "status": "unknown",
+        "text": null,
+        "recommendation_count": null,
+        "positive_reviews": null,
+        "negative_reviews": null,
+        "total_reviews": null,
+        "positive_rate": null,
+        "language": null,
+        "purchase_type": null,
+        "source_status": "steam_appdetails"
+      },
+      "ea_state": "no",
+      "visual_state": {
+        "status": "available",
+        "screenshot_count": 5,
+        "movie_count": 2
+      },
+      "first_seen": "2026-12-04",
+      "last_seen": "2026-12-04",
+      "enrichment_status": "success",
+      "enrichment_attempts": 1,
+      "last_attempted_at": "2026-12-04T22:57:58+08:00",
+      "last_enriched_at": "2026-12-04T22:57:58+08:00",
+      "next_retry_date": null,
+      "scheduler_lane": "new",
+      "evidence_snapshot": {
+        "captured_at": "2026-12-04T22:57:58+08:00",
+        "contract_version": 1,
+        "dedupe_key": "steam:4833220",
+        "evidence": {
+          "alreadyReleased": false,
+          "appId": "4833220",
+          "categories": [
+            "Single-player",
+            "Steam Achievements",
+            "Camera Comfort",
+            "Custom Volume Controls",
+            "Mouse Only Option",
+            "#category_playable_at_your_own_pace",
+            "Playable without Timed Input",
+            "Save Anytime"
+          ],
+          "chinaBilibiliValue": null,
+          "chinaDemandEvidence": null,
+          "chinaPartnerOccupied": false,
+          "comingSoon": true,
+          "contactMethods": [
+            {
+              "note": "Steam support email",
+              "type": "Email",
+              "value": "contato@sekhmetgames.com"
+            },
+            {
+              "note": "Steam community backup",
+              "type": "Steam",
+              "value": "https://steamcommunity.com/app/4833220/discussions/"
+            }
+          ],
+          "country": "海外",
+          "daysToRelease": 0,
+          "developers": [
+            "Sekhmet Games"
+          ],
+          "domesticQuery": false,
+          "earlyAccess": false,
+          "genres": [
+            "Casual"
+          ],
+          "hasDemoSignal": true,
+          "hasDetails": true,
+          "highVisual": true,
+          "indiaTeam": false,
+          "mobileAdaptationPotential": true,
+          "movieCount": 2,
+          "narrativeHeavy": false,
+          "officialDemoEvidence": [
+            {
+              "type": "steam_demo",
+              "url": "https://store.steampowered.com/app/4991000/",
+              "value": "Steam official Demo"
+            }
+          ],
+          "officialGameplayEvidence": [],
+          "publisherOccupied": false,
+          "publishers": [
+            "Gamersky Games"
+          ],
+          "qualityProofs": [],
+          "recommendationCount": 0,
+          "region": "海外",
+          "releaseDate": "2026-12-04",
+          "releaseTooSoon": true,
+          "reviewText": "",
+          "score": 27,
+          "screenshotCount": 5,
+          "shortDescription": "My Own Hero Party is an incremental idle game. Build your own band of heroes, venture deep into dungeons and gather mountains of gold! Invest your earnings in a permanent talent tree, grow stronger with every expedition and fight your way to the boss.",
+          "source": "Steam CN Popular Upcoming",
+          "steamDbUrl": "https://steamdb.info/app/4833220/",
+          "storeUrl": "https://store.steampowered.com/app/4833220/",
+          "strongData": false,
+          "strongGameplay": false,
+          "title": "My Own Hero Party",
+          "validatedPcHit": false,
+          "website": null
         },
         "expires_on": "2026-12-11"
       }
@@ -30745,6 +30772,143 @@
       "decision": "candidate",
       "publication_tier": null,
       "source_type": "steam",
+      "project": "PROJECT ZIRCON -A Roguelike Card Game-",
+      "steam_app_id": "4965860",
+      "dedupe_key": "steam:4965860",
+      "sourcing_lane": "indie_prelaunch",
+      "sourcing_rule_version": "sourcing-rules-v7.2.3-official-gameplay-value",
+      "matched_rules": [
+        "steam_discovery",
+        "steam_enriched",
+        "v7_indie/identity_and_dedupe",
+        "v7_indie/prelaunch_window",
+        "v7_indie/publisher_china_capacity_clear",
+        "v7_indie/non_narrative_product",
+        "v7_indie/non_india_team",
+        "v7_indie/non_steam_business_entry",
+        "v7_indie/concrete_china_bilibili_value",
+        "v7_2_china_joint/identity_and_dedupe",
+        "v7_2_china_joint/mature_china_partner_clear"
+      ],
+      "missing_evidence": [
+        "steam_review_summary",
+        "official_demo_or_playtest",
+        "official_gameplay",
+        "independent_quality_proof",
+        "overseas_china_demand"
+      ],
+      "exclusion_reasons": [],
+      "source_links": [
+        "https://store.steampowered.com/app/4965860/",
+        "https://steamdb.info/app/4965860/",
+        "https://zircon.konami.net/"
+      ],
+      "steam_review_summary": {
+        "status": "unknown",
+        "text": null,
+        "recommendation_count": null,
+        "positive_reviews": null,
+        "negative_reviews": null,
+        "total_reviews": null,
+        "positive_rate": null,
+        "language": null,
+        "purchase_type": null,
+        "source_status": "steam_appdetails"
+      },
+      "ea_state": "no",
+      "visual_state": {
+        "status": "available",
+        "screenshot_count": 5,
+        "movie_count": 1
+      },
+      "first_seen": "2026-12-04",
+      "last_seen": "2026-12-04",
+      "enrichment_status": "success",
+      "enrichment_attempts": 1,
+      "last_attempted_at": "2026-12-04T22:57:58+08:00",
+      "last_enriched_at": "2026-12-04T22:57:58+08:00",
+      "next_retry_date": null,
+      "scheduler_lane": "new",
+      "evidence_snapshot": {
+        "captured_at": "2026-12-04T22:57:58+08:00",
+        "contract_version": 1,
+        "dedupe_key": "steam:4965860",
+        "evidence": {
+          "alreadyReleased": false,
+          "appId": "4965860",
+          "categories": [
+            "Single-player",
+            "Family Sharing"
+          ],
+          "chinaBilibiliValue": "系统型玩法可形成机制讲解、效率挑战和长期栏目，并以简中本地化承接B站社区反馈。",
+          "chinaDemandEvidence": null,
+          "chinaPartnerOccupied": false,
+          "comingSoon": true,
+          "contactMethods": [
+            {
+              "note": "Steam official website",
+              "type": "官网",
+              "value": "https://zircon.konami.net/"
+            },
+            {
+              "note": "Steam support URL",
+              "type": "官网",
+              "value": "https://www.konami.com/games/inquiry/global/"
+            },
+            {
+              "note": "Steam community backup",
+              "type": "Steam",
+              "value": "https://steamcommunity.com/app/4965860/discussions/"
+            }
+          ],
+          "country": "海外",
+          "daysToRelease": null,
+          "developers": [
+            "KONAMI"
+          ],
+          "domesticQuery": false,
+          "earlyAccess": false,
+          "genres": [
+            "Strategy"
+          ],
+          "hasDemoSignal": false,
+          "hasDetails": true,
+          "highVisual": true,
+          "indiaTeam": false,
+          "mobileAdaptationPotential": true,
+          "movieCount": 1,
+          "narrativeHeavy": false,
+          "officialDemoEvidence": [],
+          "officialGameplayEvidence": [],
+          "publisherOccupied": false,
+          "publishers": [
+            "KONAMI"
+          ],
+          "qualityProofs": [],
+          "recommendationCount": 0,
+          "region": "海外",
+          "releaseDate": "To be announced",
+          "releaseTooSoon": false,
+          "reviewText": "",
+          "score": 75,
+          "screenshotCount": 5,
+          "shortDescription": "PROJECT ZIRCON is a deckbuilding roguelike card game. As the ruler of a nation, recruit powerful Character Cards and construct Facilities to expand and strengthen your nation. Build a new strategy every run to save the world from the resurrected Calamity Dragon of the Abyss.",
+          "source": "Steam CN Deckbuilder Keyword Upcoming",
+          "steamDbUrl": "https://steamdb.info/app/4965860/",
+          "storeUrl": "https://store.steampowered.com/app/4965860/",
+          "strongData": false,
+          "strongGameplay": true,
+          "title": "PROJECT ZIRCON -A Roguelike Card Game-",
+          "validatedPcHit": false,
+          "website": "https://zircon.konami.net/"
+        },
+        "expires_on": "2026-12-11"
+      }
+    },
+    {
+      "decision": "candidate",
+      "publication_tier": null,
+      "source_type": "steam",
       "project": "流量时代",
       "steam_app_id": "4969010",
       "dedupe_key": "steam:4969010",
@@ -31627,6 +31791,149 @@
       }
     },
     {
+      "decision": "excluded",
+      "publication_tier": null,
+      "source_type": "steam",
+      "project": "Group Idlemen",
+      "steam_app_id": "5022900",
+      "dedupe_key": "steam:5022900",
+      "sourcing_lane": "china_joint",
+      "sourcing_rule_version": "sourcing-rules-v7.2.3-official-gameplay-value",
+      "matched_rules": [
+        "steam_discovery",
+        "steam_enriched",
+        "v7_indie/identity_and_dedupe",
+        "v7_indie/publisher_china_capacity_clear",
+        "v7_indie/non_narrative_product",
+        "v7_indie/non_india_team",
+        "v7_indie/official_demo_or_playtest",
+        "v7_indie/non_steam_business_entry",
+        "v7_indie/concrete_china_bilibili_value",
+        "v7_2_china_joint/identity_and_dedupe",
+        "v7_2_china_joint/mature_china_partner_clear"
+      ],
+      "missing_evidence": [
+        "steam_review_summary",
+        "current_china_opportunity"
+      ],
+      "exclusion_reasons": [
+        "project does not meet the locked Steam recommendation/rating threshold or verified-team current-event path"
+      ],
+      "source_links": [
+        "https://store.steampowered.com/app/5022900/",
+        "https://steamdb.info/app/5022900/"
+      ],
+      "steam_review_summary": {
+        "status": "unknown",
+        "text": null,
+        "recommendation_count": null,
+        "positive_reviews": null,
+        "negative_reviews": null,
+        "total_reviews": null,
+        "positive_rate": null,
+        "language": null,
+        "purchase_type": null,
+        "source_status": "steam_appdetails"
+      },
+      "ea_state": "no",
+      "visual_state": {
+        "status": "available",
+        "screenshot_count": 8,
+        "movie_count": 1
+      },
+      "first_seen": "2026-12-04",
+      "last_seen": "2026-12-04",
+      "enrichment_status": "success",
+      "enrichment_attempts": 1,
+      "last_attempted_at": "2026-12-04T22:57:58+08:00",
+      "last_enriched_at": "2026-12-04T22:57:58+08:00",
+      "next_retry_date": null,
+      "scheduler_lane": "new",
+      "evidence_snapshot": {
+        "captured_at": "2026-12-04T22:57:58+08:00",
+        "contract_version": 1,
+        "dedupe_key": "steam:5022900",
+        "evidence": {
+          "alreadyReleased": false,
+          "appId": "5022900",
+          "categories": [
+            "Single-player",
+            "#category_playable_at_your_own_pace",
+            "Playable without Timed Input",
+            "Save Anytime",
+            "Steam Cloud",
+            "Steam Leaderboards",
+            "Family Sharing"
+          ],
+          "chinaBilibiliValue": "系统型玩法可形成机制讲解、效率挑战和长期栏目，并以简中本地化承接B站社区反馈。",
+          "chinaDemandEvidence": null,
+          "chinaPartnerOccupied": false,
+          "comingSoon": true,
+          "contactMethods": [
+            {
+              "note": "Steam support email",
+              "type": "Email",
+              "value": "jpmonnin@live.com"
+            },
+            {
+              "note": "Steam community backup",
+              "type": "Steam",
+              "value": "https://steamcommunity.com/app/5022900/discussions/"
+            }
+          ],
+          "country": "海外",
+          "daysToRelease": 0,
+          "developers": [
+            "GroupIdlemen"
+          ],
+          "domesticQuery": false,
+          "earlyAccess": false,
+          "genres": [
+            "Adventure",
+            "RPG",
+            "Simulation"
+          ],
+          "hasDemoSignal": true,
+          "hasDetails": true,
+          "highVisual": true,
+          "indiaTeam": false,
+          "mobileAdaptationPotential": true,
+          "movieCount": 1,
+          "narrativeHeavy": false,
+          "officialDemoEvidence": [
+            {
+              "type": "steam_demo",
+              "url": "https://store.steampowered.com/app/5022970/",
+              "value": "Steam official Demo"
+            }
+          ],
+          "officialGameplayEvidence": [],
+          "publisherOccupied": false,
+          "publishers": [
+            "GroupIdlemen"
+          ],
+          "qualityProofs": [],
+          "recommendationCount": 0,
+          "region": "海外",
+          "releaseDate": "2026-12-04",
+          "releaseTooSoon": true,
+          "reviewText": "",
+          "score": 35,
+          "screenshotCount": 8,
+          "shortDescription": "Train Skills to 99, take on key bosses for RARE LOOT, Raids, &amp; Expeditions. Control all 5 people in your group and climb the leaderboards!",
+          "source": "Steam CN Demo/Next Fest Window",
+          "steamDbUrl": "https://steamdb.info/app/5022900/",
+          "storeUrl": "https://store.steampowered.com/app/5022900/",
+          "strongData": false,
+          "strongGameplay": true,
+          "title": "Group Idlemen",
+          "validatedPcHit": false,
+          "website": null
+        },
+        "expires_on": "2026-12-11"
+      }
+    },
+    {
       "decision": "candidate",
       "publication_tier": null,
       "source_type": "steam",
@@ -32485,6 +32792,157 @@
       "decision": "excluded",
       "publication_tier": null,
       "source_type": "steam",
+      "project": "LYSSA: Goddess of Rage",
+      "steam_app_id": "5096020",
+      "dedupe_key": "steam:5096020",
+      "sourcing_lane": "china_joint",
+      "sourcing_rule_version": "sourcing-rules-v7.2.3-official-gameplay-value",
+      "matched_rules": [
+        "steam_discovery",
+        "steam_enriched",
+        "v7_indie/identity_and_dedupe",
+        "v7_indie/publisher_china_capacity_clear",
+        "v7_indie/non_narrative_product",
+        "v7_indie/non_india_team",
+        "v7_indie/official_gameplay",
+        "v7_indie/non_steam_business_entry",
+        "v7_indie/concrete_china_bilibili_value",
+        "v7_2_china_joint/identity_and_dedupe",
+        "v7_2_china_joint/mature_china_partner_clear"
+      ],
+      "missing_evidence": [
+        "steam_review_summary",
+        "current_china_opportunity"
+      ],
+      "exclusion_reasons": [
+        "project does not meet the locked Steam recommendation/rating threshold or verified-team current-event path"
+      ],
+      "source_links": [
+        "https://store.steampowered.com/app/5096020/",
+        "https://steamdb.info/app/5096020/"
+      ],
+      "steam_review_summary": {
+        "status": "unknown",
+        "text": null,
+        "recommendation_count": null,
+        "positive_reviews": null,
+        "negative_reviews": null,
+        "total_reviews": null,
+        "positive_rate": null,
+        "language": null,
+        "purchase_type": null,
+        "source_status": "steam_appdetails"
+      },
+      "ea_state": "no",
+      "visual_state": {
+        "status": "available",
+        "screenshot_count": 9,
+        "movie_count": 2
+      },
+      "first_seen": "2026-12-04",
+      "last_seen": "2026-12-04",
+      "enrichment_status": "success",
+      "enrichment_attempts": 1,
+      "last_attempted_at": "2026-12-04T22:57:58+08:00",
+      "last_enriched_at": "2026-12-04T22:57:58+08:00",
+      "next_retry_date": null,
+      "scheduler_lane": "new",
+      "evidence_snapshot": {
+        "captured_at": "2026-12-04T22:57:58+08:00",
+        "contract_version": 1,
+        "dedupe_key": "steam:5096020",
+        "evidence": {
+          "alreadyReleased": false,
+          "appId": "5096020",
+          "categories": [
+            "Single-player",
+            "Multi-player",
+            "PvP",
+            "Online PvP",
+            "Steam Achievements",
+            "In-App Purchases",
+            "Family Sharing"
+          ],
+          "chinaBilibiliValue": "多人协作循环可形成主播组队、挑战局和高密度切片，并以简中社区运营承接B站反馈。",
+          "chinaDemandEvidence": null,
+          "chinaPartnerOccupied": false,
+          "comingSoon": true,
+          "contactMethods": [
+            {
+              "note": "Steam support email",
+              "type": "Email",
+              "value": "support@lyssagor.zendesk.com"
+            },
+            {
+              "note": "Steam community backup",
+              "type": "Steam",
+              "value": "https://steamcommunity.com/app/5096020/discussions/"
+            }
+          ],
+          "country": "海外",
+          "daysToRelease": 0,
+          "developers": [
+            "PANORAMIK GAMES LTD"
+          ],
+          "domesticQuery": false,
+          "earlyAccess": false,
+          "genres": [
+            "Action",
+            "Adventure",
+            "Massively Multiplayer",
+            "RPG",
+            "Strategy",
+            "Free To Play"
+          ],
+          "hasDemoSignal": true,
+          "hasDetails": true,
+          "highVisual": true,
+          "indiaTeam": false,
+          "mobileAdaptationPotential": true,
+          "movieCount": 2,
+          "narrativeHeavy": false,
+          "officialDemoEvidence": [],
+          "officialGameplayEvidence": [
+            {
+              "basis": "official_video_title",
+              "evidence_version": "official-gameplay-metadata-v1",
+              "source_url": "https://store.steampowered.com/app/5096020/",
+              "steam_app_id": "5096020",
+              "type": "steam_official_gameplay",
+              "url": "https://video.akamai.steamstatic.com/store_trailers/5096020/383605814/be5f71ef989bbc2d720d36cbddb835ef4005b422/1792673528/hls_264_master.m3u8?t=1792676221",
+              "value": "LYSSA Gameplay",
+              "video_id": "257474142"
+            }
+          ],
+          "publisherOccupied": false,
+          "publishers": [
+            "PANORAMIK GAMES LTD"
+          ],
+          "qualityProofs": [],
+          "recommendationCount": 0,
+          "region": "海外",
+          "releaseDate": "2026-12-04",
+          "releaseTooSoon": true,
+          "reviewText": "",
+          "score": 35,
+          "screenshotCount": 9,
+          "shortDescription": "A tactical PvP card RPG in a world run by mercenaries. Climb the rankings in short, brutal real-time battles, recruit legendary fighters, and build a deck around your Commander. Seize territory with your alliance and get to know your crew off the battlefield.",
+          "source": "Steam CN Demo/Next Fest Window",
+          "steamDbUrl": "https://steamdb.info/app/5096020/",
+          "storeUrl": "https://store.steampowered.com/app/5096020/",
+          "strongData": false,
+          "strongGameplay": true,
+          "title": "LYSSA: Goddess of Rage",
+          "validatedPcHit": false,
+          "website": null
+        },
+        "expires_on": "2026-12-11"
+      }
+    },
+    {
+      "decision": "excluded",
+      "publication_tier": null,
+      "source_type": "steam",
       "project": "Dicey Darlings",
       "steam_app_id": "5107070",
       "dedupe_key": "steam:5107070",
@@ -33272,144 +33730,6 @@
         "status": "available",
         "screenshot_count": 5,
         "movie_count": 1
-      }
-    },
-    {
-      "decision": "candidate",
-      "publication_tier": null,
-      "source_type": "steam",
-      "project": "Divine Draw",
-      "steam_app_id": "5153920",
-      "dedupe_key": "steam:5153920",
-      "sourcing_lane": "indie_prelaunch",
-      "sourcing_rule_version": "sourcing-rules-v7.2.3-official-gameplay-value",
-      "matched_rules": [
-        "steam_discovery",
-        "steam_evidence_reused",
-        "v7_indie/identity_and_dedupe",
-        "v7_indie/prelaunch_window",
-        "v7_indie/publisher_china_capacity_clear",
-        "v7_indie/non_narrative_product",
-        "v7_indie/non_india_team",
-        "v7_indie/non_steam_business_entry",
-        "v7_indie/concrete_china_bilibili_value",
-        "v7_2_china_joint/identity_and_dedupe",
-        "v7_2_china_joint/mature_china_partner_clear"
-      ],
-      "missing_evidence": [
-        "steam_review_summary",
-        "official_demo_or_playtest",
-        "official_gameplay",
-        "independent_quality_proof",
-        "overseas_china_demand"
-      ],
-      "exclusion_reasons": [],
-      "source_links": [
-        "https://store.steampowered.com/app/5153920/",
-        "https://steamdb.info/app/5153920/"
-      ],
-      "steam_review_summary": {
-        "status": "unknown",
-        "text": null,
-        "recommendation_count": null,
-        "positive_reviews": null,
-        "negative_reviews": null,
-        "total_reviews": null,
-        "positive_rate": null,
-        "language": null,
-        "purchase_type": null,
-        "source_status": "steam_appdetails"
-      },
-      "ea_state": "no",
-      "visual_state": {
-        "status": "available",
-        "screenshot_count": 8,
-        "movie_count": 1
-      },
-      "first_seen": "2026-11-17",
-      "last_seen": "2026-12-04",
-      "enrichment_status": "success",
-      "enrichment_attempts": 3,
-      "last_attempted_at": "2026-12-01T03:24:37+08:00",
-      "last_enriched_at": "2026-12-01T03:24:37+08:00",
-      "next_retry_date": null,
-      "scheduler_lane": "reuse",
-      "evidence_snapshot": {
-        "captured_at": "2026-12-01T03:24:37+08:00",
-        "contract_version": 1,
-        "dedupe_key": "steam:5153920",
-        "evidence": {
-          "alreadyReleased": false,
-          "appId": "5153920",
-          "categories": [
-            "Single-player",
-            "Steam Achievements",
-            "Custom Volume Controls",
-            "Adjustable Difficulty",
-            "#category_playable_at_your_own_pace",
-            "Playable without Timed Input",
-            "Save Anytime",
-            "Steam Cloud"
-          ],
-          "chinaBilibiliValue": "系统型玩法可形成机制讲解、效率挑战和长期栏目，并以简中本地化承接B站社区反馈。",
-          "chinaDemandEvidence": null,
-          "chinaPartnerOccupied": false,
-          "comingSoon": true,
-          "contactMethods": [
-            {
-              "note": "Steam support email",
-              "type": "Email",
-              "value": "contact@madmangogames.com"
-            },
-            {
-              "note": "Steam community backup",
-              "type": "Steam",
-              "value": "https://steamcommunity.com/app/5153920/discussions/"
-            }
-          ],
-          "country": "海外",
-          "daysToRelease": null,
-          "developers": [
-            "Mad Mango Games"
-          ],
-          "domesticQuery": false,
-          "earlyAccess": false,
-          "genres": [
-            "Indie",
-            "Strategy"
-          ],
-          "hasDemoSignal": false,
-          "hasDetails": true,
-          "highVisual": true,
-          "indiaTeam": false,
-          "mobileAdaptationPotential": true,
-          "movieCount": 1,
-          "narrativeHeavy": false,
-          "officialDemoEvidence": [],
-          "officialGameplayEvidence": [],
-          "publisherOccupied": false,
-          "publishers": [
-            "Goblinz Publishing"
-          ],
-          "qualityProofs": [],
-          "recommendationCount": 0,
-          "region": "海外",
-          "releaseDate": "To be announced",
-          "releaseTooSoon": false,
-          "reviewText": "",
-          "score": 75,
-          "screenshotCount": 8,
-          "shortDescription": "A roguelite card battler about bending the odds to create devastating combos. In Divine Draw, match cards on your grid to multiply your damage, manipulate your draws with Relics and Spells, and unleash powerful combos. Build your deck and push every run toward the perfect draw.",
-          "source": "Steam CN Deckbuilder Keyword Upcoming",
-          "steamDbUrl": "https://steamdb.info/app/5153920/",
-          "storeUrl": "https://store.steampowered.com/app/5153920/",
-          "strongData": false,
-          "strongGameplay": true,
-          "title": "Divine Draw",
-          "validatedPcHit": false,
-          "website": null
-        },
-        "expires_on": "2026-12-08"
       }
     },
     {
@@ -35141,154 +35461,6 @@
       "decision": "excluded",
       "publication_tier": null,
       "source_type": "steam",
-      "project": "Dirt Town",
-      "steam_app_id": "5275590",
-      "dedupe_key": "steam:5275590",
-      "sourcing_lane": "china_joint",
-      "sourcing_rule_version": "sourcing-rules-v7.2.3-official-gameplay-value",
-      "matched_rules": [
-        "steam_discovery",
-        "steam_evidence_reused",
-        "v7_indie/identity_and_dedupe",
-        "v7_indie/publisher_china_capacity_clear",
-        "v7_indie/non_narrative_product",
-        "v7_indie/non_india_team",
-        "v7_indie/official_demo_or_playtest",
-        "v7_indie/non_steam_business_entry",
-        "v7_indie/concrete_china_bilibili_value",
-        "v7_2_china_joint/identity_and_dedupe",
-        "v7_2_china_joint/mature_china_partner_clear"
-      ],
-      "missing_evidence": [
-        "steam_review_summary",
-        "current_china_opportunity"
-      ],
-      "exclusion_reasons": [
-        "project does not meet the locked Steam recommendation/rating threshold or verified-team current-event path"
-      ],
-      "source_links": [
-        "https://store.steampowered.com/app/5275590/",
-        "https://steamdb.info/app/5275590/"
-      ],
-      "steam_review_summary": {
-        "status": "unknown",
-        "text": null,
-        "recommendation_count": null,
-        "positive_reviews": null,
-        "negative_reviews": null,
-        "total_reviews": null,
-        "positive_rate": null,
-        "language": null,
-        "purchase_type": null,
-        "source_status": "steam_appdetails"
-      },
-      "ea_state": "yes",
-      "visual_state": {
-        "status": "available",
-        "screenshot_count": 12,
-        "movie_count": 1
-      },
-      "first_seen": "2026-11-15",
-      "last_seen": "2026-12-04",
-      "enrichment_status": "success",
-      "enrichment_attempts": 3,
-      "last_attempted_at": "2026-11-29T11:00:28+08:00",
-      "last_enriched_at": "2026-11-29T11:00:28+08:00",
-      "next_retry_date": null,
-      "scheduler_lane": "reuse",
-      "evidence_snapshot": {
-        "captured_at": "2026-11-29T11:00:28+08:00",
-        "contract_version": 1,
-        "dedupe_key": "steam:5275590",
-        "evidence": {
-          "alreadyReleased": false,
-          "appId": "5275590",
-          "categories": [
-            "Single-player",
-            "Multi-player",
-            "Co-op",
-            "Online Co-op",
-            "Partial Controller Support",
-            "Steam Cloud",
-            "Family Sharing"
-          ],
-          "chinaBilibiliValue": "多人协作循环可形成主播组队、挑战局和高密度切片，并以简中社区运营承接B站反馈。",
-          "chinaDemandEvidence": null,
-          "chinaPartnerOccupied": false,
-          "comingSoon": true,
-          "contactMethods": [
-            {
-              "note": "Steam support email",
-              "type": "Email",
-              "value": "support@skyturns.com"
-            },
-            {
-              "note": "Steam official website",
-              "type": "官网",
-              "value": "https://discord.gg/VQXkVbtYuW"
-            },
-            {
-              "note": "Steam community backup",
-              "type": "Steam",
-              "value": "https://steamcommunity.com/app/5275590/discussions/"
-            }
-          ],
-          "country": "海外",
-          "daysToRelease": 5,
-          "developers": [
-            "Skyturns"
-          ],
-          "domesticQuery": false,
-          "earlyAccess": true,
-          "genres": [
-            "Indie",
-            "Simulation",
-            "Early Access"
-          ],
-          "hasDemoSignal": true,
-          "hasDetails": true,
-          "highVisual": true,
-          "indiaTeam": false,
-          "mobileAdaptationPotential": true,
-          "movieCount": 1,
-          "narrativeHeavy": false,
-          "officialDemoEvidence": [
-            {
-              "type": "steam_demo",
-              "url": "https://store.steampowered.com/app/5471710/",
-              "value": "Steam official Demo"
-            }
-          ],
-          "officialGameplayEvidence": [],
-          "publisherOccupied": false,
-          "publishers": [
-            "Skyturns"
-          ],
-          "qualityProofs": [],
-          "recommendationCount": 0,
-          "region": "海外",
-          "releaseDate": "2026-12-04",
-          "releaseTooSoon": true,
-          "reviewText": "",
-          "score": -5,
-          "screenshotCount": 12,
-          "shortDescription": "Use incredible physics to create roads by pushing dirt, felling trees, moving rocks, hauling gravel. Dig a pit for resources, build a race track for the dirt bike! Get paid and buy more machines. Multiplayer for up to four players",
-          "source": "Steam CN Popular Upcoming",
-          "steamDbUrl": "https://steamdb.info/app/5275590/",
-          "storeUrl": "https://store.steampowered.com/app/5275590/",
-          "strongData": false,
-          "strongGameplay": true,
-          "title": "Dirt Town",
-          "validatedPcHit": false,
-          "website": null
-        },
-        "expires_on": "2026-12-06"
-      }
-    },
-    {
-      "decision": "excluded",
-      "publication_tier": null,
-      "source_type": "steam",
       "project": "国gal笑笑传",
       "steam_app_id": "5281140",
       "dedupe_key": "steam:5281140",
@@ -36439,174 +36611,21 @@
       }
     },
     {
-      "decision": "formal",
-      "publication_tier": "near_pass_review",
-      "source_type": "steam",
-      "project": "Indie Game Dev Handbook",
-      "steam_app_id": "5420420",
-      "dedupe_key": "steam:5420420",
-      "sourcing_lane": "indie_prelaunch",
-      "sourcing_rule_version": "sourcing-rules-v7.2.3-official-gameplay-value",
-      "matched_rules": [
-        "steam_discovery",
-        "steam_evidence_reused",
-        "pre_quarantine_push",
-        "v7_indie/identity_and_dedupe",
-        "v7_indie/prelaunch_window",
-        "v7_indie/publisher_china_capacity_clear",
-        "v7_indie/non_narrative_product",
-        "v7_indie/non_india_team",
-        "v7_indie/official_gameplay",
-        "v7_indie/non_steam_business_entry",
-        "v7_indie/concrete_china_bilibili_value",
-        "v7_indie/overseas_china_demand",
-        "v7_2_china_joint/identity_and_dedupe",
-        "v7_2_china_joint/current_china_opportunity",
-        "v7_2_china_joint/mature_china_partner_clear"
-      ],
-      "missing_evidence": [
-        "steam_review_summary",
-        "official_demo_or_playtest",
-        "independent_quality_proof"
-      ],
-      "exclusion_reasons": [],
-      "source_links": [
-        "https://store.steampowered.com/app/5420420/",
-        "https://steamdb.info/app/5420420/"
-      ],
-      "steam_review_summary": {
-        "status": "unknown",
-        "text": null,
-        "recommendation_count": null,
-        "positive_reviews": null,
-        "negative_reviews": null,
-        "total_reviews": null,
-        "positive_rate": null,
-        "language": null,
-        "purchase_type": null,
-        "source_status": "steam_appdetails"
-      },
-      "ea_state": "no",
-      "visual_state": {
-        "status": "available",
-        "screenshot_count": 8,
-        "movie_count": 1
-      },
-      "first_seen": "2026-11-20",
-      "last_seen": "2026-12-04",
-      "enrichment_status": "success",
-      "enrichment_attempts": 3,
-      "last_attempted_at": "2026-12-04T10:30:00+08:00",
-      "last_enriched_at": "2026-12-04T10:30:00+08:00",
-      "next_retry_date": null,
-      "scheduler_lane": "reuse",
-      "evidence_snapshot": {
-        "captured_at": "2026-12-04T10:30:00+08:00",
-        "contract_version": 1,
-        "dedupe_key": "steam:5420420",
-        "evidence": {
-          "alreadyReleased": false,
-          "appId": "5420420",
-          "categories": [
-            "Single-player",
-            "Family Sharing"
-          ],
-          "chinaBilibiliValue": "系统型玩法可形成机制讲解、效率挑战和长期栏目，并以简中本地化承接B站社区反馈。",
-          "chinaDemandEvidence": "Want to make games or join the industry? Indie Game Dev Handbook by IndieLoop tests your knowledge with 3,000+ practical questions across 7 subjects, from programming and design to publishing and production. Find your blind spots and see how close you are to becoming a well-rounded game producer. Have a great idea for an indie game and AI tools to help, but keep stumbling over schedules, game balance, and publishing? Looking for a job in games? You've read the interview guides, but how solid are your fundamentals? Already working in the industry, but ready to look beyond your specialty and become a well-rounded game producer? Before you invest serious time and money in development—or walk into your next interview—put your knowledge to the test. Indie Game Dev Handbook is a quiz-based learning game for game creators. It brings together knowledge from every stage of indie development—from pitching a concept and planning production to publishing and launch—across 7 subjects, 3 difficulty levels, and over 3,000 curated questions . Test what you know and uncover the gaps you didn't know you had. Explore five core subjects— Programming, Game Design, Art, Publishing, and Game Production —plus Audio and QA , covering the full journey from initial concept to release. The questions cover both professional fundamentals and common real-world pitfalls: code architecture, system and level design, art pipelines, store page conversion, reviewing outsourced deliverables, budgeting and scheduling, business and legal issues, and workplace communication. Test yourself in your own specialty or explore areas you rarely encounter. Practice freely to fill gaps in your knowledge, or choose a subject and difficulty level for a timed exam. After submitting, review your score report, examiner feedback, and skill radar chart to identify your strengths and areas for improvement. Missed questions are saved automatically, with detailed explanations you can revisit anytime. Look up unfamiliar terms in the built-in glossary, or import custom question sets via survey links for focused practice or team training. Earn XP as you answer questions and unlock 69 in-game achievements . Think you're a veteran producer who knows every side of game development? Take on Final Boss Mode and see whether your knowledge holds up! Indie Developers: Build a clearer picture of the entire process, from concept to release, and avoid common development pitfalls. Game Industry Job Seekers: Prepare for hiring tests and interviews while checking your fundamentals and industry knowledge. Game Industry Professionals: Expand your knowledge across disciplines and develop a producer's perspective. Experienced Players: Put your years of gaming experience to the test and see how you score on game development questions. ABOUT IndieLoop Indieloop is a panoramic platform serving game creators. We bring together game creators, investors, publishers, media partners, and service providers from all over the world, Building a platform for rigorous collaboration. We are creator-centric, Supporting developers in programming, art, design, narrative, music, and more to meet, connect, and co-create. Have a great idea for an indie game and AI tools to help, but keep stumbling over schedules, game balance, and publishing? Looking for a job in games? You've read the interview guides, but how solid are your fundamentals? Already working in the industry, but ready to look beyond your specialty and become a well-rounded game producer? Before you invest serious time and money in development—or walk into your next interview—put your knowledge to the test. Indie Game Dev Handbook is a quiz-based learning game for game creators. It brings together knowledge from every stage of indie development—from pitching a concept and planning production to publishing and launch—across 7 subjects, 3 difficulty levels, and over 3,000 curated questions . Test what you know and uncover the gaps you didn't know you had. Explore five core subjects— Programming, Game Design, Art, Publishing, and Game Production —plus Audio and QA , covering the full journey from initial concept to release. The questions cover both professional fundamentals and common real-world pitfalls: code architecture, system and level design, art pipelines, store page conversion, reviewing outsourced deliverables, budgeting and scheduling, business and legal issues, and workplace communication. Test yourself in your own specialty or explore areas you rarely encounter. Practice freely to fill gaps in your knowledge, or choose a subject and difficulty level for a timed exam. After submitting, review your score report, examiner feedback, and skill radar chart to identify your strengths and areas for improvement. Missed questions are saved automatically, with detailed explanations you can revisit anytime. Look up unfamiliar terms in the built-in glossary, or import custom question sets via survey links for focused practice or team training. Earn XP as you answer questions and unlock 69 in-game achievements . Think you're a veteran producer who knows every side of game development? Take on Final Boss Mode and see whether your knowledge holds up! Indie Developers: Build a clearer picture of the entire process, from concept to release, and avoid common development pitfalls. Game Industry Job Seekers: Prepare for hiring tests and interviews while checking your fundamentals and industry knowledge. Game Industry Professionals: Expand your knowledge across disciplines and develop a producer's perspective. Experienced Players: Put your years of gaming experience to the test and see how you score on game development questions. ABOUT IndieLoop Indieloop is a panoramic platform serving game creators. We bring together game creators, investors, publishers, media partners, and service providers from all over the world, Building a platform for rigorous collaboration. We are creator-centric, Supporting developers in programming, art, design, narrative, music, and more to meet, connect, and co-create. Simplified Chinese, English, Traditional Chinese",
-          "chinaPartnerOccupied": false,
-          "comingSoon": true,
-          "contactMethods": [
-            {
-              "note": "Steam support email",
-              "type": "Email",
-              "value": "hello@indieloop.com"
-            },
-            {
-              "note": "Steam community backup",
-              "type": "Steam",
-              "value": "https://steamcommunity.com/app/5420420/discussions/"
-            }
-          ],
-          "country": "中国（待确认）",
-          "daysToRelease": null,
-          "developers": [
-            "IndieLoop"
-          ],
-          "domesticQuery": true,
-          "earlyAccess": false,
-          "genres": [
-            "Simulation",
-            "Free To Play"
-          ],
-          "hasDemoSignal": false,
-          "hasDetails": true,
-          "highVisual": true,
-          "indiaTeam": false,
-          "mobileAdaptationPotential": true,
-          "movieCount": 1,
-          "narrativeHeavy": false,
-          "officialDemoEvidence": [],
-          "officialGameplayEvidence": [],
-          "publisherOccupied": false,
-          "publishers": [
-            "IndieLoop"
-          ],
-          "qualityProofs": [],
-          "recommendationCount": 0,
-          "region": "中国",
-          "releaseDate": "Coming soon",
-          "releaseTooSoon": false,
-          "reviewText": "",
-          "score": 123,
-          "screenshotCount": 8,
-          "shortDescription": "Want to make games or join the industry? Indie Game Dev Handbook by IndieLoop tests your knowledge with 3,000+ practical questions across 7 subjects, from programming and design to publishing and production. Find your blind spots and see how close you are to becoming a well-rounded game producer.",
-          "source": "Steam CN Indie Keyword Upcoming",
-          "steamDbUrl": "https://steamdb.info/app/5420420/",
-          "storeUrl": "https://store.steampowered.com/app/5420420/",
-          "strongData": false,
-          "strongGameplay": true,
-          "title": "Indie Game Dev Handbook",
-          "validatedPcHit": false,
-          "website": null
-        },
-        "expires_on": "2026-12-11"
-      },
-      "official_gameplay_lookup": {
-        "version": "official-gameplay-metadata-v1",
-        "steam_app_id": "5420420",
-        "checked_on": "2026-12-04",
-        "status": "confirmed",
-        "evidence": [
-          {
-            "type": "steam_official_gameplay",
-            "value": "Trailer",
-            "url": "https://video.fastly.steamstatic.com/store_trailers/5420420/391315453/9d2a9128b604311a684ea77fd09827af91d91180/1796185606/hls_264_master.m3u8?t=1796186486",
-            "source_url": "https://store.steampowered.com/app/5420420/",
-            "video_id": "391315453",
-            "steam_app_id": "5420420",
-            "basis": "steam_gameplay_category",
-            "evidence_version": "official-gameplay-metadata-v1"
-          }
-        ]
-      }
-    },
-    {
       "decision": "excluded",
       "publication_tier": null,
       "source_type": "steam",
-      "project": "Lost Bitcoin",
-      "steam_app_id": "5427110",
-      "dedupe_key": "steam:5427110",
+      "project": "Gemheart Valley",
+      "steam_app_id": "5390180",
+      "dedupe_key": "steam:5390180",
       "sourcing_lane": "china_joint",
       "sourcing_rule_version": "sourcing-rules-v7.2.3-official-gameplay-value",
       "matched_rules": [
         "steam_discovery",
-        "steam_evidence_reused",
+        "steam_enriched",
         "v7_indie/identity_and_dedupe",
         "v7_indie/publisher_china_capacity_clear",
         "v7_indie/non_narrative_product",
         "v7_indie/non_india_team",
-        "v7_indie/official_demo_or_playtest",
         "v7_indie/non_steam_business_entry",
         "v7_indie/concrete_china_bilibili_value",
         "v7_2_china_joint/identity_and_dedupe",
@@ -36620,8 +36639,9 @@
         "project does not meet the locked Steam recommendation/rating threshold or verified-team current-event path"
       ],
       "source_links": [
-        "https://store.steampowered.com/app/5427110/",
-        "https://steamdb.info/app/5427110/"
+        "https://store.steampowered.com/app/5390180/",
+        "https://steamdb.info/app/5390180/",
+        "https://isekai-games.pages.dev/"
       ],
       "steam_review_summary": {
         "status": "unknown",
@@ -36639,34 +36659,31 @@
       "visual_state": {
         "status": "available",
         "screenshot_count": 17,
-        "movie_count": 1
+        "movie_count": 2
       },
-      "first_seen": "2026-11-13",
+      "first_seen": "2026-12-04",
       "last_seen": "2026-12-04",
       "enrichment_status": "success",
-      "enrichment_attempts": 4,
-      "last_attempted_at": "2026-12-04T10:30:00+08:00",
-      "last_enriched_at": "2026-12-04T10:30:00+08:00",
+      "enrichment_attempts": 1,
+      "last_attempted_at": "2026-12-04T22:57:58+08:00",
+      "last_enriched_at": "2026-12-04T22:57:58+08:00",
       "next_retry_date": null,
-      "scheduler_lane": "reuse",
+      "scheduler_lane": "new",
       "evidence_snapshot": {
-        "captured_at": "2026-12-04T10:30:00+08:00",
+        "captured_at": "2026-12-04T22:57:58+08:00",
         "contract_version": 1,
-        "dedupe_key": "steam:5427110",
+        "dedupe_key": "steam:5390180",
         "evidence": {
           "alreadyReleased": false,
-          "appId": "5427110",
+          "appId": "5390180",
           "categories": [
             "Single-player",
-            "Multi-player",
-            "Co-op",
-            "Online Co-op",
-            "Steam Achievements",
-            "#category_playable_at_your_own_pace",
-            "Playable without Timed Input",
-            "Save Anytime"
+            "Full controller support",
+            "DualSense Controller Support",
+            "DualSense Controller Support",
+            "Family Sharing"
           ],
-          "chinaBilibiliValue": "多人协作循环可形成主播组队、挑战局和高密度切片，并以简中社区运营承接B站反馈。",
+          "chinaBilibiliValue": "系统型玩法可形成机制讲解、效率挑战和长期栏目，并以简中本地化承接B站社区反馈。",
           "chinaDemandEvidence": null,
           "chinaPartnerOccupied": false,
           "comingSoon": true,
@@ -36674,23 +36691,33 @@
             {
               "note": "Steam support email",
               "type": "Email",
-              "value": "velto.games.studio@gmail.com"
+              "value": "kingmapache@gmail.com"
+            },
+            {
+              "note": "Steam official website",
+              "type": "官网",
+              "value": "https://isekai-games.pages.dev/"
+            },
+            {
+              "note": "Found on official site",
+              "type": "X/Twitter",
+              "value": "https://x.com/isekaigamesdev"
             },
             {
               "note": "Steam community backup",
               "type": "Steam",
-              "value": "https://steamcommunity.com/app/5427110/discussions/"
+              "value": "https://steamcommunity.com/app/5390180/discussions/"
             }
           ],
           "country": "海外",
           "daysToRelease": 0,
           "developers": [
-            "Velto Games"
+            "ISEKAI Games"
           ],
           "domesticQuery": false,
           "earlyAccess": false,
           "genres": [
-            "Casual",
+            "Adventure",
             "Indie",
             "Simulation"
           ],
@@ -36699,19 +36726,13 @@
           "highVisual": true,
           "indiaTeam": false,
           "mobileAdaptationPotential": true,
-          "movieCount": 1,
+          "movieCount": 2,
           "narrativeHeavy": false,
-          "officialDemoEvidence": [
-            {
-              "type": "steam_demo",
-              "url": "https://store.steampowered.com/app/5533180/",
-              "value": "Steam official Demo"
-            }
-          ],
+          "officialDemoEvidence": [],
           "officialGameplayEvidence": [],
           "publisherOccupied": false,
           "publishers": [
-            "Velto Games"
+            "ISEKAI Games"
           ],
           "qualityProofs": [],
           "recommendationCount": 0,
@@ -36719,17 +36740,17 @@
           "releaseDate": "2026-12-04",
           "releaseTooSoon": true,
           "reviewText": "",
-          "score": 45,
+          "score": 35,
           "screenshotCount": 17,
-          "shortDescription": "Lost Bitcoin is a digging and automation game set in a gigantic junkyard. Collect scrap, burn it for coins, buy upgrades and build a factory that works for you. Crack crates and safes, and check every USB stick to find your lost Bitcoin wallet.",
-          "source": "Steam CN Popular Upcoming",
-          "steamDbUrl": "https://steamdb.info/app/5427110/",
-          "storeUrl": "https://store.steampowered.com/app/5427110/",
+          "shortDescription": "Grow crystals instead of crops. Crack geodes with the most satisfying tap in cozy games, fill a museum with one-of-a-kind gems, befriend a mountain village (and one very determined rival), and bring a sleeping valley back to life, season by season.",
+          "source": "Steam CN Demo/Next Fest Window",
+          "steamDbUrl": "https://steamdb.info/app/5390180/",
+          "storeUrl": "https://store.steampowered.com/app/5390180/",
           "strongData": false,
           "strongGameplay": true,
-          "title": "Lost Bitcoin",
+          "title": "Gemheart Valley",
           "validatedPcHit": false,
-          "website": null
+          "website": "https://isekai-games.pages.dev/"
         },
         "expires_on": "2026-12-11"
       }
@@ -37033,6 +37054,139 @@
     {
       "decision": "candidate",
       "publication_tier": null,
+      "source_type": "steam",
+      "project": "Single Idol",
+      "steam_app_id": "5452640",
+      "dedupe_key": "steam:5452640",
+      "sourcing_lane": "indie_prelaunch",
+      "sourcing_rule_version": "sourcing-rules-v7.2.3-official-gameplay-value",
+      "matched_rules": [
+        "steam_discovery",
+        "steam_enriched",
+        "v7_indie/identity_and_dedupe",
+        "v7_indie/prelaunch_window",
+        "v7_indie/publisher_china_capacity_clear",
+        "v7_indie/non_narrative_product",
+        "v7_indie/non_india_team",
+        "v7_indie/non_steam_business_entry",
+        "v7_2_china_joint/identity_and_dedupe",
+        "v7_2_china_joint/mature_china_partner_clear"
+      ],
+      "missing_evidence": [
+        "steam_review_summary",
+        "official_demo_or_playtest",
+        "official_gameplay",
+        "independent_quality_proof",
+        "concrete_china_bilibili_value",
+        "overseas_china_demand"
+      ],
+      "exclusion_reasons": [],
+      "source_links": [
+        "https://store.steampowered.com/app/5452640/",
+        "https://steamdb.info/app/5452640/",
+        "https://saikey.com"
+      ],
+      "steam_review_summary": {
+        "status": "unknown",
+        "text": null,
+        "recommendation_count": null,
+        "positive_reviews": null,
+        "negative_reviews": null,
+        "total_reviews": null,
+        "positive_rate": null,
+        "language": null,
+        "purchase_type": null,
+        "source_status": "steam_appdetails"
+      },
+      "ea_state": "no",
+      "visual_state": {
+        "status": "available",
+        "screenshot_count": 5,
+        "movie_count": 0
+      },
+      "first_seen": "2026-12-04",
+      "last_seen": "2026-12-04",
+      "enrichment_status": "success",
+      "enrichment_attempts": 1,
+      "last_attempted_at": "2026-12-04T22:57:58+08:00",
+      "last_enriched_at": "2026-12-04T22:57:58+08:00",
+      "next_retry_date": null,
+      "scheduler_lane": "new",
+      "evidence_snapshot": {
+        "captured_at": "2026-12-04T22:57:58+08:00",
+        "contract_version": 1,
+        "dedupe_key": "steam:5452640",
+        "evidence": {
+          "alreadyReleased": false,
+          "appId": "5452640",
+          "categories": [
+            "Single-player",
+            "Family Sharing"
+          ],
+          "chinaBilibiliValue": null,
+          "chinaDemandEvidence": null,
+          "chinaPartnerOccupied": false,
+          "comingSoon": true,
+          "contactMethods": [
+            {
+              "note": "Steam official website",
+              "type": "官网",
+              "value": "https://saikey.com"
+            },
+            {
+              "note": "Steam community backup",
+              "type": "Steam",
+              "value": "https://steamcommunity.com/app/5452640/discussions/"
+            }
+          ],
+          "country": "海外",
+          "daysToRelease": null,
+          "developers": [
+            "BBQ Daisuki"
+          ],
+          "domesticQuery": false,
+          "earlyAccess": false,
+          "genres": [
+            "Indie",
+            "RPG"
+          ],
+          "hasDemoSignal": false,
+          "hasDetails": true,
+          "highVisual": true,
+          "indiaTeam": false,
+          "mobileAdaptationPotential": true,
+          "movieCount": 0,
+          "narrativeHeavy": false,
+          "officialDemoEvidence": [],
+          "officialGameplayEvidence": [],
+          "publisherOccupied": false,
+          "publishers": [
+            "Saikey Studios"
+          ],
+          "qualityProofs": [],
+          "recommendationCount": 0,
+          "region": "海外",
+          "releaseDate": "Coming soon",
+          "releaseTooSoon": false,
+          "reviewText": "",
+          "score": 57,
+          "screenshotCount": 5,
+          "shortDescription": "A rougelite turn-based RPG in which you fight your way through a condemned building complex with Hinagu Ren, an aspiring idol under your care. Can you protect your cute idol from other survivors and escape together?",
+          "source": "Steam CN Roguelike Keyword Upcoming",
+          "steamDbUrl": "https://steamdb.info/app/5452640/",
+          "storeUrl": "https://store.steampowered.com/app/5452640/",
+          "strongData": false,
+          "strongGameplay": false,
+          "title": "Single Idol",
+          "validatedPcHit": false,
+          "website": "https://saikey.com"
+        },
+        "expires_on": "2026-12-11"
+      }
+    },
+    {
+      "decision": "candidate",
+      "publication_tier": null,
       "source_type": "media",
       "project": "装备大师",
       "steam_app_id": "5467120",
@@ -37083,6 +37237,149 @@
         "status": "available",
         "screenshot_count": 10,
         "movie_count": 2
+      }
+    },
+    {
+      "decision": "excluded",
+      "publication_tier": null,
+      "source_type": "steam",
+      "project": "University Architect",
+      "steam_app_id": "5467360",
+      "dedupe_key": "steam:5467360",
+      "sourcing_lane": "china_joint",
+      "sourcing_rule_version": "sourcing-rules-v7.2.3-official-gameplay-value",
+      "matched_rules": [
+        "steam_discovery",
+        "steam_enriched",
+        "v7_indie/identity_and_dedupe",
+        "v7_indie/publisher_china_capacity_clear",
+        "v7_indie/non_narrative_product",
+        "v7_indie/non_india_team",
+        "v7_indie/official_demo_or_playtest",
+        "v7_indie/non_steam_business_entry",
+        "v7_indie/concrete_china_bilibili_value",
+        "v7_2_china_joint/identity_and_dedupe",
+        "v7_2_china_joint/mature_china_partner_clear"
+      ],
+      "missing_evidence": [
+        "steam_review_summary",
+        "current_china_opportunity"
+      ],
+      "exclusion_reasons": [
+        "project does not meet the locked Steam recommendation/rating threshold or verified-team current-event path"
+      ],
+      "source_links": [
+        "https://store.steampowered.com/app/5467360/",
+        "https://steamdb.info/app/5467360/"
+      ],
+      "steam_review_summary": {
+        "status": "unknown",
+        "text": null,
+        "recommendation_count": null,
+        "positive_reviews": null,
+        "negative_reviews": null,
+        "total_reviews": null,
+        "positive_rate": null,
+        "language": null,
+        "purchase_type": null,
+        "source_status": "steam_appdetails"
+      },
+      "ea_state": "no",
+      "visual_state": {
+        "status": "available",
+        "screenshot_count": 9,
+        "movie_count": 1
+      },
+      "first_seen": "2026-12-04",
+      "last_seen": "2026-12-04",
+      "enrichment_status": "success",
+      "enrichment_attempts": 1,
+      "last_attempted_at": "2026-12-04T22:57:58+08:00",
+      "last_enriched_at": "2026-12-04T22:57:58+08:00",
+      "next_retry_date": null,
+      "scheduler_lane": "new",
+      "evidence_snapshot": {
+        "captured_at": "2026-12-04T22:57:58+08:00",
+        "contract_version": 1,
+        "dedupe_key": "steam:5467360",
+        "evidence": {
+          "alreadyReleased": false,
+          "appId": "5467360",
+          "categories": [
+            "Single-player",
+            "Multi-player",
+            "PvP",
+            "Online PvP",
+            "Co-op",
+            "Online Co-op",
+            "Steam Achievements",
+            "Steam Cloud"
+          ],
+          "chinaBilibiliValue": "多人协作循环可形成主播组队、挑战局和高密度切片，并以简中社区运营承接B站反馈。",
+          "chinaDemandEvidence": null,
+          "chinaPartnerOccupied": false,
+          "comingSoon": true,
+          "contactMethods": [
+            {
+              "note": "Steam support email",
+              "type": "Email",
+              "value": "support@tidefall.dev"
+            },
+            {
+              "note": "Steam community backup",
+              "type": "Steam",
+              "value": "https://steamcommunity.com/app/5467360/discussions/"
+            }
+          ],
+          "country": "海外",
+          "daysToRelease": 0,
+          "developers": [
+            "Tidefall Interactive"
+          ],
+          "domesticQuery": false,
+          "earlyAccess": false,
+          "genres": [
+            "Simulation",
+            "Strategy"
+          ],
+          "hasDemoSignal": true,
+          "hasDetails": true,
+          "highVisual": true,
+          "indiaTeam": false,
+          "mobileAdaptationPotential": true,
+          "movieCount": 1,
+          "narrativeHeavy": false,
+          "officialDemoEvidence": [
+            {
+              "type": "steam_demo",
+              "url": "https://store.steampowered.com/app/5505360/",
+              "value": "Steam official Demo"
+            }
+          ],
+          "officialGameplayEvidence": [],
+          "publisherOccupied": false,
+          "publishers": [
+            "Tidefall Interactive"
+          ],
+          "qualityProofs": [],
+          "recommendationCount": 0,
+          "region": "海外",
+          "releaseDate": "2026-12-04",
+          "releaseTooSoon": true,
+          "reviewText": "",
+          "score": 45,
+          "screenshotCount": 9,
+          "shortDescription": "University Architect is a management game where you build and run your own university. Build the campus, design the courses, manage the professors, and decide whether to prioritize profits or your reputation.",
+          "source": "Steam CN Popular Upcoming",
+          "steamDbUrl": "https://steamdb.info/app/5467360/",
+          "storeUrl": "https://store.steampowered.com/app/5467360/",
+          "strongData": false,
+          "strongGameplay": true,
+          "title": "University Architect",
+          "validatedPcHit": false,
+          "website": null
+        },
+        "expires_on": "2026-12-11"
       }
     },
     {
@@ -37381,6 +37678,149 @@
           "website": null
         },
         "expires_on": "2026-12-10"
+      }
+    },
+    {
+      "decision": "candidate",
+      "publication_tier": null,
+      "source_type": "steam",
+      "project": "地府模拟器",
+      "steam_app_id": "5477030",
+      "dedupe_key": "steam:5477030",
+      "sourcing_lane": "indie_prelaunch",
+      "sourcing_rule_version": "sourcing-rules-v7.2.3-official-gameplay-value",
+      "matched_rules": [
+        "steam_discovery",
+        "steam_evidence_reused",
+        "v7_indie/identity_and_dedupe",
+        "v7_indie/prelaunch_window",
+        "v7_indie/publisher_china_capacity_clear",
+        "v7_indie/non_narrative_product",
+        "v7_indie/non_india_team",
+        "v7_indie/non_steam_business_entry",
+        "v7_indie/concrete_china_bilibili_value",
+        "v7_indie/overseas_china_demand",
+        "v7_2_china_joint/identity_and_dedupe",
+        "v7_2_china_joint/mature_china_partner_clear"
+      ],
+      "missing_evidence": [
+        "steam_review_summary",
+        "official_demo_or_playtest",
+        "official_gameplay",
+        "independent_quality_proof"
+      ],
+      "exclusion_reasons": [],
+      "source_links": [
+        "https://store.steampowered.com/app/5477030/",
+        "https://steamdb.info/app/5477030/"
+      ],
+      "steam_review_summary": {
+        "status": "unknown",
+        "text": null,
+        "recommendation_count": null,
+        "positive_reviews": null,
+        "negative_reviews": null,
+        "total_reviews": null,
+        "positive_rate": null,
+        "language": null,
+        "purchase_type": null,
+        "source_status": "steam_appdetails"
+      },
+      "ea_state": "no",
+      "visual_state": {
+        "status": "available",
+        "screenshot_count": 5,
+        "movie_count": 0
+      },
+      "first_seen": "2026-11-13",
+      "last_seen": "2026-12-04",
+      "enrichment_status": "success",
+      "enrichment_attempts": 3,
+      "last_attempted_at": "2026-12-01T03:24:37+08:00",
+      "last_enriched_at": "2026-12-01T03:24:37+08:00",
+      "next_retry_date": null,
+      "scheduler_lane": "reuse",
+      "evidence_snapshot": {
+        "captured_at": "2026-12-01T03:24:37+08:00",
+        "contract_version": 1,
+        "dedupe_key": "steam:5477030",
+        "evidence": {
+          "alreadyReleased": false,
+          "appId": "5477030",
+          "categories": [
+            "Single-player",
+            "Family Sharing"
+          ],
+          "chinaBilibiliValue": "系统型玩法可形成机制讲解、效率挑战和长期栏目，并以简中本地化承接B站社区反馈。",
+          "chinaDemandEvidence": null,
+          "chinaPartnerOccupied": false,
+          "comingSoon": true,
+          "contactMethods": [
+            {
+              "note": "Steam support email",
+              "type": "Email",
+              "value": "2427747650@qq.com"
+            },
+            {
+              "note": "Steam community backup",
+              "type": "Steam",
+              "value": "https://steamcommunity.com/app/5477030/discussions/"
+            }
+          ],
+          "country": "中国（待确认）",
+          "daysToRelease": 243,
+          "developers": [
+            "星游互动"
+          ],
+          "domesticQuery": true,
+          "earlyAccess": false,
+          "genres": [
+            "Action",
+            "Adventure",
+            "Casual",
+            "Indie",
+            "RPG",
+            "Simulation"
+          ],
+          "hasDemoSignal": false,
+          "hasDetails": true,
+          "highVisual": true,
+          "indiaTeam": false,
+          "mobileAdaptationPotential": true,
+          "movieCount": 0,
+          "narrativeHeavy": false,
+          "officialDemoEvidence": [],
+          "officialGameplayEvidence": [],
+          "publisherOccupied": false,
+          "publishers": [
+            "星游互动"
+          ],
+          "qualityProofs": [],
+          "recommendationCount": 0,
+          "region": "中国",
+          "releaseDate": "2027-08-01",
+          "releaseTooSoon": false,
+          "reviewText": "",
+          "score": 123,
+          "screenshotCount": 5,
+          "shortDescription": "你死了，但真正的人生才刚刚开始。作为一名初入地府的孤魂野鬼，在酆都谋生、赚钱、修炼、置业、结交鬼神，也可以加入阴司，从普通阴兵一路晋升为判官、阎罗，甚至掌管整个地府。",
+          "source": "Steam CN Indie Keyword Upcoming",
+          "steamDbUrl": "https://steamdb.info/app/5477030/",
+          "storeUrl": "https://store.steampowered.com/app/5477030/",
+          "strongData": false,
+          "strongGameplay": true,
+          "title": "地府模拟器",
+          "validatedPcHit": false,
+          "website": null
+        },
+        "expires_on": "2026-12-08"
+      },
+      "official_gameplay_lookup": {
+        "version": "official-gameplay-metadata-v1",
+        "steam_app_id": "5477030",
+        "checked_on": "2026-12-04",
+        "status": "not_confirmed",
+        "evidence": []
       }
     },
     {
@@ -37791,6 +38231,154 @@
           "website": null
         },
         "expires_on": "2026-12-06"
+      }
+    },
+    {
+      "decision": "excluded",
+      "publication_tier": null,
+      "source_type": "steam",
+      "project": "Shellcrushers",
+      "steam_app_id": "5536190",
+      "dedupe_key": "steam:5536190",
+      "sourcing_lane": "china_joint",
+      "sourcing_rule_version": "sourcing-rules-v7.2.3-official-gameplay-value",
+      "matched_rules": [
+        "steam_discovery",
+        "steam_enriched",
+        "v7_indie/identity_and_dedupe",
+        "v7_indie/publisher_china_capacity_clear",
+        "v7_indie/non_narrative_product",
+        "v7_indie/non_india_team",
+        "v7_indie/non_steam_business_entry",
+        "v7_indie/concrete_china_bilibili_value",
+        "v7_2_china_joint/identity_and_dedupe",
+        "v7_2_china_joint/mature_china_partner_clear"
+      ],
+      "missing_evidence": [
+        "steam_review_summary",
+        "current_china_opportunity"
+      ],
+      "exclusion_reasons": [
+        "project does not meet the locked Steam recommendation/rating threshold or verified-team current-event path"
+      ],
+      "source_links": [
+        "https://store.steampowered.com/app/5536190/",
+        "https://steamdb.info/app/5536190/",
+        "https://shellcrushers.fun"
+      ],
+      "steam_review_summary": {
+        "status": "unknown",
+        "text": null,
+        "recommendation_count": null,
+        "positive_reviews": null,
+        "negative_reviews": null,
+        "total_reviews": null,
+        "positive_rate": null,
+        "language": null,
+        "purchase_type": null,
+        "source_status": "steam_appdetails"
+      },
+      "ea_state": "no",
+      "visual_state": {
+        "status": "available",
+        "screenshot_count": 5,
+        "movie_count": 1
+      },
+      "first_seen": "2026-12-04",
+      "last_seen": "2026-12-04",
+      "enrichment_status": "success",
+      "enrichment_attempts": 1,
+      "last_attempted_at": "2026-12-04T22:57:58+08:00",
+      "last_enriched_at": "2026-12-04T22:57:58+08:00",
+      "next_retry_date": null,
+      "scheduler_lane": "new",
+      "evidence_snapshot": {
+        "captured_at": "2026-12-04T22:57:58+08:00",
+        "contract_version": 1,
+        "dedupe_key": "steam:5536190",
+        "evidence": {
+          "alreadyReleased": false,
+          "appId": "5536190",
+          "categories": [
+            "Single-player",
+            "Steam Achievements",
+            "Adjustable Text Size",
+            "Camera Comfort",
+            "Color Alternatives",
+            "#category_contrast_controls",
+            "Custom Volume Controls",
+            "Mouse Only Option"
+          ],
+          "chinaBilibiliValue": "系统型玩法可形成机制讲解、效率挑战和长期栏目，并以简中本地化承接B站社区反馈。",
+          "chinaDemandEvidence": null,
+          "chinaPartnerOccupied": false,
+          "comingSoon": true,
+          "contactMethods": [
+            {
+              "note": "Steam support email",
+              "type": "Email",
+              "value": "shellcrushers.devgame@gmail.com"
+            },
+            {
+              "note": "Steam official website",
+              "type": "官网",
+              "value": "https://shellcrushers.fun"
+            },
+            {
+              "note": "Found on official site",
+              "type": "Discord",
+              "value": "https://discord.gg/tV8PfNqwcf"
+            },
+            {
+              "note": "Steam community backup",
+              "type": "Steam",
+              "value": "https://steamcommunity.com/app/5536190/discussions/"
+            }
+          ],
+          "country": "海外",
+          "daysToRelease": 0,
+          "developers": [
+            "SteefLab"
+          ],
+          "domesticQuery": false,
+          "earlyAccess": false,
+          "genres": [
+            "Indie",
+            "Simulation",
+            "Strategy"
+          ],
+          "hasDemoSignal": false,
+          "hasDetails": true,
+          "highVisual": true,
+          "indiaTeam": false,
+          "mobileAdaptationPotential": true,
+          "movieCount": 1,
+          "narrativeHeavy": false,
+          "officialDemoEvidence": [],
+          "officialGameplayEvidence": [],
+          "publisherOccupied": false,
+          "publishers": [
+            "SteefLab"
+          ],
+          "qualityProofs": [],
+          "recommendationCount": 0,
+          "region": "海外",
+          "releaseDate": "2026-12-04",
+          "releaseTooSoon": true,
+          "reviewText": "",
+          "score": 45,
+          "screenshotCount": 5,
+          "shortDescription": "Shellcrushers is a stylized horde tower defense game: tens of thousands of roaches pour in at once, and you meet them with six turrets, RPG-deep upgrade trees and procedurally generated maps, so no two fights play the same.",
+          "source": "Steam CN Popular Upcoming",
+          "steamDbUrl": "https://steamdb.info/app/5536190/",
+          "storeUrl": "https://store.steampowered.com/app/5536190/",
+          "strongData": false,
+          "strongGameplay": true,
+          "title": "Shellcrushers",
+          "validatedPcHit": false,
+          "website": "https://shellcrushers.fun"
+        },
+        "expires_on": "2026-12-11"
       }
     },
     {
@@ -38345,21 +38933,22 @@
     {
       "decision": "excluded",
       "publication_tier": null,
-      "source_type": "steam",
-      "project": "My Cat Cafe Simulator",
-      "steam_app_id": "5588570",
-      "dedupe_key": "steam:5588570",
+      "source_type": "media",
+      "project": "心屿",
+      "steam_app_id": "5599060",
+      "dedupe_key": "steam:5599060",
       "sourcing_lane": "china_joint",
       "sourcing_rule_version": "sourcing-rules-v7.2.3-official-gameplay-value",
       "matched_rules": [
-        "steam_discovery",
-        "steam_evidence_reused",
+        "media_discovery",
+        "media_strict",
+        "steam_entity_matched",
         "v7_indie/identity_and_dedupe",
+        "v7_indie/prelaunch_window",
         "v7_indie/publisher_china_capacity_clear",
-        "v7_indie/non_narrative_product",
         "v7_indie/non_india_team",
         "v7_indie/non_steam_business_entry",
-        "v7_indie/concrete_china_bilibili_value",
+        "v7_indie/overseas_china_demand",
         "v7_2_china_joint/identity_and_dedupe",
         "v7_2_china_joint/mature_china_partner_clear"
       ],
@@ -38371,8 +38960,10 @@
         "project does not meet the locked Steam recommendation/rating threshold or verified-team current-event path"
       ],
       "source_links": [
-        "https://store.steampowered.com/app/5588570/",
-        "https://steamdb.info/app/5588570/"
+        "https://www.bilibili.com/video/BV19ckyzBEgR/",
+        "https://store.steampowered.com/app/5599060/%E5%BF%83%E5%B1%BF_heartisle/",
+        "https://store.steampowered.com/app/5599060/",
+        "https://steamdb.info/app/5599060/"
       ],
       "steam_review_summary": {
         "status": "unknown",
@@ -38389,93 +38980,8 @@
       "ea_state": "no",
       "visual_state": {
         "status": "available",
-        "screenshot_count": 10,
+        "screenshot_count": 5,
         "movie_count": 1
-      },
-      "first_seen": "2026-12-04",
-      "last_seen": "2026-12-04",
-      "enrichment_status": "success",
-      "enrichment_attempts": 1,
-      "last_attempted_at": "2026-12-04T10:30:00+08:00",
-      "last_enriched_at": "2026-12-04T10:30:00+08:00",
-      "next_retry_date": null,
-      "scheduler_lane": "reuse",
-      "evidence_snapshot": {
-        "captured_at": "2026-12-04T10:30:00+08:00",
-        "contract_version": 1,
-        "dedupe_key": "steam:5588570",
-        "evidence": {
-          "alreadyReleased": false,
-          "appId": "5588570",
-          "categories": [
-            "Single-player",
-            "Steam Achievements",
-            "#category_playable_at_your_own_pace",
-            "Playable without Timed Input",
-            "Save Anytime",
-            "Steam Cloud",
-            "Family Sharing"
-          ],
-          "chinaBilibiliValue": "系统型玩法可形成机制讲解、效率挑战和长期栏目，并以简中本地化承接B站社区反馈。",
-          "chinaDemandEvidence": null,
-          "chinaPartnerOccupied": false,
-          "comingSoon": true,
-          "contactMethods": [
-            {
-              "note": "Steam support email",
-              "type": "Email",
-              "value": "aowimer3@gmail.com"
-            },
-            {
-              "note": "Steam community backup",
-              "type": "Steam",
-              "value": "https://steamcommunity.com/app/5588570/discussions/"
-            }
-          ],
-          "country": "海外",
-          "daysToRelease": 0,
-          "developers": [
-            "Little Paw Games"
-          ],
-          "domesticQuery": false,
-          "earlyAccess": false,
-          "genres": [
-            "Casual",
-            "Indie",
-            "Simulation"
-          ],
-          "hasDemoSignal": false,
-          "hasDetails": true,
-          "highVisual": true,
-          "indiaTeam": false,
-          "mobileAdaptationPotential": true,
-          "movieCount": 1,
-          "narrativeHeavy": false,
-          "officialDemoEvidence": [],
-          "officialGameplayEvidence": [],
-          "publisherOccupied": false,
-          "publishers": [
-            "Little Paw Games"
-          ],
-          "qualityProofs": [],
-          "recommendationCount": 0,
-          "region": "海外",
-          "releaseDate": "2026-12-04",
-          "releaseTooSoon": true,
-          "reviewText": "",
-          "score": 45,
-          "screenshotCount": 10,
-          "shortDescription": "Build your dream cat café! Adopt adorable cats, care for them, and fill your café with love. Decorate your space, collect unique cats, play with your furry friends, and welcome happy customers. Grow your business and create the ultimate cozy paradise for CAT !!!",
-          "source": "Steam CN Popular Upcoming",
-          "steamDbUrl": "https://steamdb.info/app/5588570/",
-          "storeUrl": "https://store.steampowered.com/app/5588570/",
-          "strongData": false,
-          "strongGameplay": true,
-          "title": "My Cat Cafe Simulator",
-          "validatedPcHit": false,
-          "website": null
-        },
-        "expires_on": "2026-12-11"
       }
     },
     {
