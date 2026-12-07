@@ -1,36 +1,91 @@
 {
   "schema_version": 2,
   "report_date": "2026-12-07",
-  "generated_at": "2026-12-07T11:01:11+08:00",
+  "generated_at": "2026-12-07T18:28:06+08:00",
   "sourcing_rule_version": "sourcing-rules-v7.2.3-official-gameplay-value",
   "scan_summary": {
     "steam_candidates_seen": 260,
-    "steam_candidates_enriched": 8,
-    "media_signals_seen": 281,
-    "media_candidates_seen": 33,
-    "records_total": 288,
-    "formal": 0,
-    "candidate": 165,
-    "excluded": 123,
-    "new_qualified_count": 0,
-    "push_pool_count": 0,
+    "steam_candidates_enriched": 3,
+    "media_signals_seen": 293,
+    "media_candidates_seen": 31,
+    "records_total": 285,
+    "formal": 1,
+    "candidate": 163,
+    "excluded": 121,
+    "new_qualified_count": 1,
+    "push_pool_count": 1,
     "strict_formal_count": 0,
-    "near_pass_review_count": 0,
-    "steam_candidates_scheduled": 8,
-    "steam_candidates_reused": 252,
-    "steam_candidates_fresh_success": 7,
-    "steam_candidates_failed": 1,
-    "steam_candidates_deferred": 0,
-    "steam_candidates_evaluated": 260,
+    "near_pass_review_count": 1,
+    "steam_candidates_scheduled": 3,
+    "steam_candidates_reused": 256,
+    "steam_candidates_fresh_success": 3,
+    "steam_candidates_failed": 0,
+    "steam_candidates_deferred": 1,
+    "steam_candidates_evaluated": 259,
     "backlog_unenriched_count": 1,
     "scheduler_lane_counts": {
-      "new": 2,
+      "new": 3,
       "backlog": 0,
-      "retry_refresh": 6
+      "retry_refresh": 0
     },
-    "evidence_snapshot_rejections": 5
+    "evidence_snapshot_rejections": 0
   },
   "candidates": [
+    {
+      "decision": "candidate",
+      "publication_tier": null,
+      "source_type": "media",
+      "project": "10月1日开放 Demo 试玩",
+      "steam_app_id": null,
+      "dedupe_key": "project:10月1日开放 demo 试玩",
+      "sourcing_lane": "indie_prelaunch",
+      "sourcing_rule_version": "sourcing-rules-v7.2.3-official-gameplay-value",
+      "matched_rules": [
+        "media_discovery",
+        "media_expanded",
+        "v7_indie/identity_and_dedupe",
+        "v7_indie/overseas_china_demand",
+        "v7_2_china_joint/identity_and_dedupe"
+      ],
+      "missing_evidence": [
+        "steam_app_id",
+        "steam_app_details",
+        "ea_status",
+        "visual_assets",
+        "steam_review_summary",
+        "prelaunch_window",
+        "publisher_china_capacity_clear",
+        "non_narrative_product",
+        "non_india_team",
+        "official_demo_or_playtest",
+        "official_gameplay",
+        "independent_quality_proof",
+        "non_steam_business_entry",
+        "concrete_china_bilibili_value"
+      ],
+      "exclusion_reasons": [],
+      "source_links": [
+        "https://www.bilibili.com/video/BV1AG8Z6LEow/"
+      ],
+      "steam_review_summary": {
+        "status": "unknown",
+        "text": null,
+        "recommendation_count": null,
+        "positive_reviews": null,
+        "negative_reviews": null,
+        "total_reviews": null,
+        "positive_rate": null,
+        "language": null,
+        "purchase_type": null,
+        "source_status": "not_fetched"
+      },
+      "ea_state": "unknown",
+      "visual_state": {
+        "status": "unknown",
+        "screenshot_count": null,
+        "movie_count": null
+      }
+    },
     {
       "decision": "candidate",
       "publication_tier": null,
@@ -90,15 +145,72 @@
       "decision": "candidate",
       "publication_tier": null,
       "source_type": "media",
-      "project": "Crazy Ant",
+      "project": "SEA U AGAIN",
       "steam_app_id": null,
-      "dedupe_key": "project:crazy ant",
+      "dedupe_key": "project:sea u again",
       "sourcing_lane": "indie_prelaunch",
       "sourcing_rule_version": "sourcing-rules-v7.2.3-official-gameplay-value",
       "matched_rules": [
         "media_discovery",
-        "media_expanded",
+        "media_strict",
         "v7_indie/identity_and_dedupe",
+        "v7_indie/non_steam_business_entry",
+        "v7_indie/concrete_china_bilibili_value",
+        "v7_indie/overseas_china_demand",
+        "v7_2_china_joint/identity_and_dedupe"
+      ],
+      "missing_evidence": [
+        "steam_app_id",
+        "steam_app_details",
+        "ea_status",
+        "visual_assets",
+        "steam_review_summary",
+        "prelaunch_window",
+        "publisher_china_capacity_clear",
+        "non_narrative_product",
+        "non_india_team",
+        "official_demo_or_playtest",
+        "official_gameplay",
+        "independent_quality_proof"
+      ],
+      "exclusion_reasons": [],
+      "source_links": [
+        "https://www.bilibili.com/video/BV1PFW26AEFf/",
+        "https://yuanyangstudioitchio.itch.io/sea-u-again"
+      ],
+      "steam_review_summary": {
+        "status": "unknown",
+        "text": null,
+        "recommendation_count": null,
+        "positive_reviews": null,
+        "negative_reviews": null,
+        "total_reviews": null,
+        "positive_rate": null,
+        "language": null,
+        "purchase_type": null,
+        "source_status": "not_fetched"
+      },
+      "ea_state": "unknown",
+      "visual_state": {
+        "status": "unknown",
+        "screenshot_count": null,
+        "movie_count": null
+      }
+    },
+    {
+      "decision": "candidate",
+      "publication_tier": null,
+      "source_type": "media",
+      "project": "万相棋局",
+      "steam_app_id": null,
+      "dedupe_key": "project:万相棋局",
+      "sourcing_lane": "indie_prelaunch",
+      "sourcing_rule_version": "sourcing-rules-v7.2.3-official-gameplay-value",
+      "matched_rules": [
+        "media_discovery",
+        "media_strict",
+        "v7_indie/identity_and_dedupe",
+        "v7_indie/concrete_china_bilibili_value",
         "v7_indie/overseas_china_demand",
         "v7_2_china_joint/identity_and_dedupe"
       ],
@@ -115,12 +227,66 @@
         "official_demo_or_playtest",
         "official_gameplay",
         "independent_quality_proof",
-        "non_steam_business_entry",
+        "non_steam_business_entry"
+      ],
+      "exclusion_reasons": [],
+      "source_links": [
+        "https://www.bilibili.com/video/BV1pEHk62ERY/"
+      ],
+      "steam_review_summary": {
+        "status": "unknown",
+        "text": null,
+        "recommendation_count": null,
+        "positive_reviews": null,
+        "negative_reviews": null,
+        "total_reviews": null,
+        "positive_rate": null,
+        "language": null,
+        "purchase_type": null,
+        "source_status": "not_fetched"
+      },
+      "ea_state": "unknown",
+      "visual_state": {
+        "status": "unknown",
+        "screenshot_count": null,
+        "movie_count": null
+      }
+    },
+    {
+      "decision": "candidate",
+      "publication_tier": null,
+      "source_type": "media",
+      "project": "不完全燃烧",
+      "steam_app_id": null,
+      "dedupe_key": "project:不完全燃烧",
+      "sourcing_lane": "indie_prelaunch",
+      "sourcing_rule_version": "sourcing-rules-v7.2.3-official-gameplay-value",
+      "matched_rules": [
+        "media_discovery",
+        "media_strict",
+        "v7_indie/identity_and_dedupe",
+        "v7_indie/non_steam_business_entry",
+        "v7_indie/overseas_china_demand",
+        "v7_2_china_joint/identity_and_dedupe"
+      ],
+      "missing_evidence": [
+        "steam_app_id",
+        "steam_app_details",
+        "ea_status",
+        "visual_assets",
+        "steam_review_summary",
+        "prelaunch_window",
+        "publisher_china_capacity_clear",
+        "non_narrative_product",
+        "non_india_team",
+        "official_demo_or_playtest",
+        "official_gameplay",
+        "independent_quality_proof",
         "concrete_china_bilibili_value"
       ],
       "exclusion_reasons": [],
       "source_links": [
-        "https://www.bilibili.com/video/BV1yQk4z6Ee2/"
+        "http://www.gamelook.com.cn/2026/12/607905/"
       ],
       "steam_review_summary": {
         "status": "unknown",
@@ -311,174 +477,9 @@
       "decision": "candidate",
       "publication_tier": null,
       "source_type": "media",
-      "project": "光穹骇斗",
+      "project": "傀纪元：悟道",
       "steam_app_id": null,
-      "dedupe_key": "project:光穹骇斗",
-      "sourcing_lane": "indie_prelaunch",
-      "sourcing_rule_version": "sourcing-rules-v7.2.3-official-gameplay-value",
-      "matched_rules": [
-        "media_discovery",
-        "media_expanded",
-        "v7_indie/identity_and_dedupe",
-        "v7_indie/overseas_china_demand",
-        "v7_2_china_joint/identity_and_dedupe"
-      ],
-      "missing_evidence": [
-        "steam_app_id",
-        "steam_app_details",
-        "ea_status",
-        "visual_assets",
-        "steam_review_summary",
-        "prelaunch_window",
-        "publisher_china_capacity_clear",
-        "non_narrative_product",
-        "non_india_team",
-        "official_demo_or_playtest",
-        "official_gameplay",
-        "independent_quality_proof",
-        "non_steam_business_entry",
-        "concrete_china_bilibili_value"
-      ],
-      "exclusion_reasons": [],
-      "source_links": [
-        "https://www.bilibili.com/video/BV1Bo1RzQEyk/"
-      ],
-      "steam_review_summary": {
-        "status": "unknown",
-        "text": null,
-        "recommendation_count": null,
-        "positive_reviews": null,
-        "negative_reviews": null,
-        "total_reviews": null,
-        "positive_rate": null,
-        "language": null,
-        "purchase_type": null,
-        "source_status": "not_fetched"
-      },
-      "ea_state": "unknown",
-      "visual_state": {
-        "status": "unknown",
-        "screenshot_count": null,
-        "movie_count": null
-      }
-    },
-    {
-      "decision": "candidate",
-      "publication_tier": null,
-      "source_type": "media",
-      "project": "夜园游记",
-      "steam_app_id": null,
-      "dedupe_key": "project:夜园游记",
-      "sourcing_lane": "indie_prelaunch",
-      "sourcing_rule_version": "sourcing-rules-v7.2.3-official-gameplay-value",
-      "matched_rules": [
-        "media_discovery",
-        "media_expanded",
-        "v7_indie/identity_and_dedupe",
-        "v7_indie/concrete_china_bilibili_value",
-        "v7_indie/overseas_china_demand",
-        "v7_2_china_joint/identity_and_dedupe"
-      ],
-      "missing_evidence": [
-        "steam_app_id",
-        "steam_app_details",
-        "ea_status",
-        "visual_assets",
-        "steam_review_summary",
-        "prelaunch_window",
-        "publisher_china_capacity_clear",
-        "non_narrative_product",
-        "non_india_team",
-        "official_demo_or_playtest",
-        "official_gameplay",
-        "independent_quality_proof",
-        "non_steam_business_entry"
-      ],
-      "exclusion_reasons": [],
-      "source_links": [
-        "https://www.bilibili.com/video/BV1oEe26LEeU/"
-      ],
-      "steam_review_summary": {
-        "status": "unknown",
-        "text": null,
-        "recommendation_count": null,
-        "positive_reviews": null,
-        "negative_reviews": null,
-        "total_reviews": null,
-        "positive_rate": null,
-        "language": null,
-        "purchase_type": null,
-        "source_status": "not_fetched"
-      },
-      "ea_state": "unknown",
-      "visual_state": {
-        "status": "unknown",
-        "screenshot_count": null,
-        "movie_count": null
-      }
-    },
-    {
-      "decision": "candidate",
-      "publication_tier": null,
-      "source_type": "media",
-      "project": "太吾绘卷",
-      "steam_app_id": null,
-      "dedupe_key": "project:太吾绘卷",
-      "sourcing_lane": "indie_prelaunch",
-      "sourcing_rule_version": "sourcing-rules-v7.2.3-official-gameplay-value",
-      "matched_rules": [
-        "media_discovery",
-        "media_strict",
-        "v7_indie/identity_and_dedupe",
-        "v7_indie/concrete_china_bilibili_value",
-        "v7_indie/overseas_china_demand",
-        "v7_2_china_joint/identity_and_dedupe"
-      ],
-      "missing_evidence": [
-        "steam_app_id",
-        "steam_app_details",
-        "ea_status",
-        "visual_assets",
-        "steam_review_summary",
-        "prelaunch_window",
-        "publisher_china_capacity_clear",
-        "non_narrative_product",
-        "non_india_team",
-        "official_demo_or_playtest",
-        "official_gameplay",
-        "independent_quality_proof",
-        "non_steam_business_entry"
-      ],
-      "exclusion_reasons": [],
-      "source_links": [
-        "https://www.bilibili.com/video/BV1DFnm6gEov/"
-      ],
-      "steam_review_summary": {
-        "status": "unknown",
-        "text": null,
-        "recommendation_count": null,
-        "positive_reviews": null,
-        "negative_reviews": null,
-        "total_reviews": null,
-        "positive_rate": null,
-        "language": null,
-        "purchase_type": null,
-        "source_status": "not_fetched"
-      },
-      "ea_state": "unknown",
-      "visual_state": {
-        "status": "unknown",
-        "screenshot_count": null,
-        "movie_count": null
-      }
-    },
-    {
-      "decision": "candidate",
-      "publication_tier": null,
-      "source_type": "media",
-      "project": "幻境迷宫",
-      "steam_app_id": null,
-      "dedupe_key": "project:幻境迷宫",
+      "dedupe_key": "project:傀纪元：悟道",
       "sourcing_lane": "indie_prelaunch",
       "sourcing_rule_version": "sourcing-rules-v7.2.3-official-gameplay-value",
       "matched_rules": [
@@ -506,7 +507,62 @@
       ],
       "exclusion_reasons": [],
       "source_links": [
-        "https://www.bilibili.com/video/BV1tqyUz7EC7/"
+        "https://www.bilibili.com/video/BV1Rpbs6vEKb/"
+      ],
+      "steam_review_summary": {
+        "status": "unknown",
+        "text": null,
+        "recommendation_count": null,
+        "positive_reviews": null,
+        "negative_reviews": null,
+        "total_reviews": null,
+        "positive_rate": null,
+        "language": null,
+        "purchase_type": null,
+        "source_status": "not_fetched"
+      },
+      "ea_state": "unknown",
+      "visual_state": {
+        "status": "unknown",
+        "screenshot_count": null,
+        "movie_count": null
+      }
+    },
+    {
+      "decision": "candidate",
+      "publication_tier": null,
+      "source_type": "media",
+      "project": "喵喵工厂",
+      "steam_app_id": null,
+      "dedupe_key": "project:喵喵工厂",
+      "sourcing_lane": "indie_prelaunch",
+      "sourcing_rule_version": "sourcing-rules-v7.2.3-official-gameplay-value",
+      "matched_rules": [
+        "media_discovery",
+        "media_rescue",
+        "v7_indie/identity_and_dedupe",
+        "v7_indie/non_steam_business_entry",
+        "v7_indie/concrete_china_bilibili_value",
+        "v7_indie/overseas_china_demand",
+        "v7_2_china_joint/identity_and_dedupe"
+      ],
+      "missing_evidence": [
+        "steam_app_id",
+        "steam_app_details",
+        "ea_status",
+        "visual_assets",
+        "steam_review_summary",
+        "prelaunch_window",
+        "publisher_china_capacity_clear",
+        "non_narrative_product",
+        "non_india_team",
+        "official_demo_or_playtest",
+        "official_gameplay",
+        "independent_quality_proof"
+      ],
+      "exclusion_reasons": [],
+      "source_links": [
+        "https://www.3dmgame.com/news/202612/3962509.html"
       ],
       "steam_review_summary": {
         "status": "unknown",
@@ -562,7 +618,8 @@
       "exclusion_reasons": [],
       "source_links": [
         "https://www.bilibili.com/video/BV1kJ4X6WEzi/",
-        "https://chzzk.naver.com/video/14882225"
+        "https://chzzk.naver.com/video/14882225",
+        "http://www.gamelook.com.cn/2026/12/608018/"
       ],
       "steam_review_summary": {
         "status": "unknown",
@@ -643,15 +700,16 @@
       "decision": "candidate",
       "publication_tier": null,
       "source_type": "media",
-      "project": "更名",
+      "project": "极境：垂钓者",
       "steam_app_id": null,
-      "dedupe_key": "project:更名",
+      "dedupe_key": "project:极境：垂钓者",
       "sourcing_lane": "indie_prelaunch",
       "sourcing_rule_version": "sourcing-rules-v7.2.3-official-gameplay-value",
       "matched_rules": [
         "media_discovery",
-        "media_expanded",
+        "media_strict",
         "v7_indie/identity_and_dedupe",
+        "v7_indie/concrete_china_bilibili_value",
         "v7_indie/overseas_china_demand",
         "v7_2_china_joint/identity_and_dedupe"
       ],
@@ -668,12 +726,11 @@
         "official_demo_or_playtest",
         "official_gameplay",
         "independent_quality_proof",
-        "non_steam_business_entry",
-        "concrete_china_bilibili_value"
+        "non_steam_business_entry"
       ],
       "exclusion_reasons": [],
       "source_links": [
-        "https://www.bilibili.com/video/BV1ic1gzHE9j/"
+        "https://www.bilibili.com/video/BV1ubpb6xES5/"
       ],
       "steam_review_summary": {
         "status": "unknown",
@@ -785,7 +842,7 @@
       ],
       "exclusion_reasons": [],
       "source_links": [
-        "https://www.yystv.cn/n/1016002"
+        "http://www.gamelook.com.cn/2026/12/607976/"
       ],
       "steam_review_summary": {
         "status": "unknown",
@@ -818,10 +875,7 @@
       "matched_rules": [
         "media_discovery",
         "media_strict",
-        "official_source_matched",
         "v7_indie/identity_and_dedupe",
-        "v7_indie/official_gameplay",
-        "v7_indie/non_steam_business_entry",
         "v7_indie/overseas_china_demand",
         "v7_2_china_joint/identity_and_dedupe"
       ],
@@ -836,12 +890,13 @@
         "non_narrative_product",
         "non_india_team",
         "official_demo_or_playtest",
+        "official_gameplay",
         "independent_quality_proof",
+        "non_steam_business_entry",
         "concrete_china_bilibili_value"
       ],
       "exclusion_reasons": [],
       "source_links": [
-        "https://www.bilibili.com/video/BV19RnY6TEVP/",
         "https://www.bilibili.com/video/BV1FbaM6MEFa/"
       ],
       "steam_review_summary": {
@@ -898,61 +953,6 @@
       "exclusion_reasons": [],
       "source_links": [
         "https://www.bilibili.com/video/BV1MEHx6kEhk/"
-      ],
-      "steam_review_summary": {
-        "status": "unknown",
-        "text": null,
-        "recommendation_count": null,
-        "positive_reviews": null,
-        "negative_reviews": null,
-        "total_reviews": null,
-        "positive_rate": null,
-        "language": null,
-        "purchase_type": null,
-        "source_status": "not_fetched"
-      },
-      "ea_state": "unknown",
-      "visual_state": {
-        "status": "unknown",
-        "screenshot_count": null,
-        "movie_count": null
-      }
-    },
-    {
-      "decision": "candidate",
-      "publication_tier": null,
-      "source_type": "media",
-      "project": "给我的像素游戏搓了套火系连招：铺火、续杯、原地引爆",
-      "steam_app_id": null,
-      "dedupe_key": "project:给我的像素游戏搓了套火系连招：铺火、续杯、原地引爆",
-      "sourcing_lane": "indie_prelaunch",
-      "sourcing_rule_version": "sourcing-rules-v7.2.3-official-gameplay-value",
-      "matched_rules": [
-        "media_discovery",
-        "media_expanded",
-        "v7_indie/identity_and_dedupe",
-        "v7_indie/overseas_china_demand",
-        "v7_2_china_joint/identity_and_dedupe"
-      ],
-      "missing_evidence": [
-        "steam_app_id",
-        "steam_app_details",
-        "ea_status",
-        "visual_assets",
-        "steam_review_summary",
-        "prelaunch_window",
-        "publisher_china_capacity_clear",
-        "non_narrative_product",
-        "non_india_team",
-        "official_demo_or_playtest",
-        "official_gameplay",
-        "independent_quality_proof",
-        "non_steam_business_entry",
-        "concrete_china_bilibili_value"
-      ],
-      "exclusion_reasons": [],
-      "source_links": [
-        "https://www.bilibili.com/video/BV1Cr1zz2EPh/"
       ],
       "steam_review_summary": {
         "status": "unknown",
@@ -1165,7 +1165,7 @@
       "official_gameplay_lookup": {
         "version": "official-gameplay-metadata-v1",
         "steam_app_id": "1009190",
-        "checked_on": "2026-12-04",
+        "checked_on": "2026-12-07",
         "status": "not_confirmed",
         "evidence": []
       }
@@ -1441,7 +1441,7 @@
       "official_gameplay_lookup": {
         "version": "official-gameplay-metadata-v1",
         "steam_app_id": "1186200",
-        "checked_on": "2026-12-04",
+        "checked_on": "2026-12-07",
         "status": "not_confirmed",
         "evidence": []
       }
@@ -11472,6 +11472,145 @@
       "decision": "candidate",
       "publication_tier": null,
       "source_type": "steam",
+      "project": "Neon City",
+      "steam_app_id": "3017640",
+      "dedupe_key": "steam:3017640",
+      "sourcing_lane": "indie_prelaunch",
+      "sourcing_rule_version": "sourcing-rules-v7.2.3-official-gameplay-value",
+      "matched_rules": [
+        "steam_discovery",
+        "steam_enriched",
+        "v7_indie/identity_and_dedupe",
+        "v7_indie/prelaunch_window",
+        "v7_indie/publisher_china_capacity_clear",
+        "v7_indie/non_narrative_product",
+        "v7_indie/non_india_team",
+        "v7_indie/non_steam_business_entry",
+        "v7_indie/concrete_china_bilibili_value",
+        "v7_indie/overseas_china_demand",
+        "v7_2_china_joint/identity_and_dedupe",
+        "v7_2_china_joint/mature_china_partner_clear"
+      ],
+      "missing_evidence": [
+        "steam_review_summary",
+        "official_demo_or_playtest",
+        "official_gameplay",
+        "independent_quality_proof"
+      ],
+      "exclusion_reasons": [],
+      "source_links": [
+        "https://store.steampowered.com/app/3017640/",
+        "https://steamdb.info/app/3017640/"
+      ],
+      "steam_review_summary": {
+        "status": "unknown",
+        "text": null,
+        "recommendation_count": null,
+        "positive_reviews": null,
+        "negative_reviews": null,
+        "total_reviews": null,
+        "positive_rate": null,
+        "language": null,
+        "purchase_type": null,
+        "source_status": "steam_appdetails"
+      },
+      "ea_state": "no",
+      "visual_state": {
+        "status": "available",
+        "screenshot_count": 5,
+        "movie_count": 0
+      },
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07",
+      "enrichment_status": "success",
+      "enrichment_attempts": 1,
+      "last_attempted_at": "2026-12-07T18:28:06+08:00",
+      "last_enriched_at": "2026-12-07T18:28:06+08:00",
+      "next_retry_date": null,
+      "scheduler_lane": "new",
+      "evidence_snapshot": {
+        "captured_at": "2026-12-07T18:28:06+08:00",
+        "contract_version": 1,
+        "dedupe_key": "steam:3017640",
+        "evidence": {
+          "alreadyReleased": false,
+          "appId": "3017640",
+          "categories": [
+            "Single-player",
+            "Family Sharing"
+          ],
+          "chinaBilibiliValue": "系统型玩法可形成机制讲解、效率挑战和长期栏目，并以简中本地化承接B站社区反馈。",
+          "chinaDemandEvidence": null,
+          "chinaPartnerOccupied": false,
+          "comingSoon": true,
+          "contactMethods": [
+            {
+              "note": "Steam support email",
+              "type": "Email",
+              "value": "lgh@leimongtrading.com"
+            },
+            {
+              "note": "Steam official website",
+              "type": "官网",
+              "value": "https://leimongtrading.com"
+            },
+            {
+              "note": "Steam community backup",
+              "type": "Steam",
+              "value": "https://steamcommunity.com/app/3017640/discussions/"
+            }
+          ],
+          "country": "中国（待确认）",
+          "daysToRelease": null,
+          "developers": [
+            "Guangzhou Leimeng Trading Co., Ltd."
+          ],
+          "domesticQuery": true,
+          "earlyAccess": false,
+          "genres": [
+            "Casual",
+            "Indie",
+            "Simulation",
+            "Strategy"
+          ],
+          "hasDemoSignal": false,
+          "hasDetails": true,
+          "highVisual": true,
+          "indiaTeam": false,
+          "mobileAdaptationPotential": true,
+          "movieCount": 0,
+          "narrativeHeavy": false,
+          "officialDemoEvidence": [],
+          "officialGameplayEvidence": [],
+          "publisherOccupied": false,
+          "publishers": [
+            "Guangzhou Leimeng Trading Co., Ltd."
+          ],
+          "qualityProofs": [],
+          "recommendationCount": 0,
+          "region": "中国",
+          "releaseDate": "Coming soon",
+          "releaseTooSoon": false,
+          "reviewText": "",
+          "score": 123,
+          "screenshotCount": 5,
+          "shortDescription": "Build your empire in the futuristic city where light and shadow intertwine - &quot;Neon City&quot; will bring you an unprecedented strategic management experience. As an independent game that combines cyberpunk style with gorgeous pixels, the realistic light and shadow effects will immerse you in it.",
+          "source": "Steam CN Indie Keyword Upcoming",
+          "steamDbUrl": "https://steamdb.info/app/3017640/",
+          "storeUrl": "https://store.steampowered.com/app/3017640/",
+          "strongData": false,
+          "strongGameplay": true,
+          "title": "Neon City",
+          "validatedPcHit": false,
+          "website": null
+        },
+        "expires_on": "2026-12-14"
+      }
+    },
+    {
+      "decision": "candidate",
+      "publication_tier": null,
+      "source_type": "steam",
       "project": "Annihilation: Sola Fide 湮灭圣礼",
       "steam_app_id": "3020630",
       "dedupe_key": "steam:3020630",
@@ -12733,7 +12872,7 @@
       "official_gameplay_lookup": {
         "version": "official-gameplay-metadata-v1",
         "steam_app_id": "3142280",
-        "checked_on": "2026-12-03",
+        "checked_on": "2026-12-07",
         "status": "not_confirmed",
         "evidence": []
       }
@@ -13454,7 +13593,7 @@
     {
       "decision": "candidate",
       "publication_tier": null,
-      "source_type": "steam",
+      "source_type": "multi_source",
       "project": "SUPERIOT",
       "steam_app_id": "3196640",
       "dedupe_key": "steam:3196640",
@@ -13470,20 +13609,24 @@
         "v7_indie/non_steam_business_entry",
         "v7_indie/concrete_china_bilibili_value",
         "v7_2_china_joint/identity_and_dedupe",
-        "v7_2_china_joint/mature_china_partner_clear"
+        "v7_2_china_joint/mature_china_partner_clear",
+        "media_discovery",
+        "media_strict",
+        "steam_entity_matched",
+        "v7_indie/prelaunch_window",
+        "v7_indie/overseas_china_demand"
       ],
       "missing_evidence": [
         "steam_review_summary",
-        "prelaunch_window",
         "official_demo_or_playtest",
         "official_gameplay",
-        "independent_quality_proof",
-        "overseas_china_demand"
+        "independent_quality_proof"
       ],
       "exclusion_reasons": [],
       "source_links": [
         "https://store.steampowered.com/app/3196640/",
-        "https://steamdb.info/app/3196640/"
+        "https://steamdb.info/app/3196640/",
+        "https://www.bilibili.com/video/BV1K2kszTEVX/"
       ],
       "steam_review_summary": {
         "status": "unknown",
@@ -18068,158 +18211,6 @@
       "decision": "excluded",
       "publication_tier": null,
       "source_type": "steam",
-      "project": "Sushi On Wheels",
-      "steam_app_id": "3749760",
-      "dedupe_key": "steam:3749760",
-      "sourcing_lane": "china_joint",
-      "sourcing_rule_version": "sourcing-rules-v7.2.3-official-gameplay-value",
-      "matched_rules": [
-        "steam_discovery",
-        "steam_evidence_reused",
-        "v7_indie/identity_and_dedupe",
-        "v7_indie/publisher_china_capacity_clear",
-        "v7_indie/non_narrative_product",
-        "v7_indie/non_india_team",
-        "v7_indie/official_demo_or_playtest",
-        "v7_indie/non_steam_business_entry",
-        "v7_indie/concrete_china_bilibili_value",
-        "v7_2_china_joint/identity_and_dedupe",
-        "v7_2_china_joint/mature_china_partner_clear"
-      ],
-      "missing_evidence": [
-        "steam_review_summary",
-        "current_china_opportunity"
-      ],
-      "exclusion_reasons": [
-        "project does not meet the locked Steam recommendation/rating threshold or verified-team current-event path"
-      ],
-      "source_links": [
-        "https://store.steampowered.com/app/3749760/",
-        "https://steamdb.info/app/3749760/",
-        "https://rogueduck.net"
-      ],
-      "steam_review_summary": {
-        "status": "unknown",
-        "text": null,
-        "recommendation_count": null,
-        "positive_reviews": null,
-        "negative_reviews": null,
-        "total_reviews": null,
-        "positive_rate": null,
-        "language": null,
-        "purchase_type": null,
-        "source_status": "steam_appdetails"
-      },
-      "ea_state": "no",
-      "visual_state": {
-        "status": "available",
-        "screenshot_count": 13,
-        "movie_count": 1
-      },
-      "first_seen": "2026-12-05",
-      "last_seen": "2026-12-07",
-      "enrichment_status": "success",
-      "enrichment_attempts": 1,
-      "last_attempted_at": "2026-12-05T11:00:28+08:00",
-      "last_enriched_at": "2026-12-05T11:00:28+08:00",
-      "next_retry_date": null,
-      "scheduler_lane": "reuse",
-      "evidence_snapshot": {
-        "captured_at": "2026-12-05T11:00:28+08:00",
-        "contract_version": 1,
-        "dedupe_key": "steam:3749760",
-        "evidence": {
-          "alreadyReleased": false,
-          "appId": "3749760",
-          "categories": [
-            "Single-player",
-            "Steam Achievements",
-            "Full controller support",
-            "Family Sharing"
-          ],
-          "chinaBilibiliValue": "系统型玩法可形成机制讲解、效率挑战和长期栏目，并以简中本地化承接B站社区反馈。",
-          "chinaDemandEvidence": null,
-          "chinaPartnerOccupied": false,
-          "comingSoon": true,
-          "contactMethods": [
-            {
-              "note": "Steam official website",
-              "type": "官网",
-              "value": "https://rogueduck.net"
-            },
-            {
-              "note": "Steam support URL",
-              "type": "官网",
-              "value": "https://greenerapture.com/"
-            },
-            {
-              "note": "Found on official site",
-              "type": "Discord",
-              "value": "https://discord.gg/yE8hraPUt6&quot;}]}"
-            },
-            {
-              "note": "Steam community backup",
-              "type": "Steam",
-              "value": "https://steamcommunity.com/app/3749760/discussions/"
-            }
-          ],
-          "country": "海外",
-          "daysToRelease": 2,
-          "developers": [
-            "Greene Rapture"
-          ],
-          "domesticQuery": false,
-          "earlyAccess": false,
-          "genres": [
-            "Casual",
-            "Indie",
-            "Simulation"
-          ],
-          "hasDemoSignal": true,
-          "hasDetails": true,
-          "highVisual": true,
-          "indiaTeam": false,
-          "mobileAdaptationPotential": true,
-          "movieCount": 1,
-          "narrativeHeavy": false,
-          "officialDemoEvidence": [
-            {
-              "type": "steam_demo",
-              "url": "https://store.steampowered.com/app/4665500/",
-              "value": "Steam official Demo"
-            }
-          ],
-          "officialGameplayEvidence": [],
-          "publisherOccupied": false,
-          "publishers": [
-            "Rogue Duck Interactive",
-            "Gamersky Games"
-          ],
-          "qualityProofs": [],
-          "recommendationCount": 0,
-          "region": "海外",
-          "releaseDate": "2026-12-07",
-          "releaseTooSoon": true,
-          "reviewText": "",
-          "score": 45,
-          "screenshotCount": 13,
-          "shortDescription": "Sushi On Wheels is a cozy management game where you run your dream sushi truck business in a Japanese setting inspired by the real life Izu Peninsula. Prep ingredients, customize your truck, and serve handmade sushi to hungry locals as you travel around Japan and complete your grandmother’s dream!",
-          "source": "Steam CN Popular Upcoming",
-          "steamDbUrl": "https://steamdb.info/app/3749760/",
-          "storeUrl": "https://store.steampowered.com/app/3749760/",
-          "strongData": false,
-          "strongGameplay": true,
-          "title": "Sushi On Wheels",
-          "validatedPcHit": false,
-          "website": "https://rogueduck.net"
-        },
-        "expires_on": "2026-12-12"
-      }
-    },
-    {
-      "decision": "excluded",
-      "publication_tier": null,
-      "source_type": "steam",
       "project": "Winter Resort Simulator 3",
       "steam_app_id": "3764730",
       "dedupe_key": "steam:3764730",
@@ -18379,7 +18370,7 @@
       "sourcing_rule_version": "sourcing-rules-v7.2.3-official-gameplay-value",
       "matched_rules": [
         "steam_discovery",
-        "steam_enriched",
+        "steam_evidence_reused",
         "v7_indie/identity_and_dedupe",
         "v7_indie/prelaunch_window",
         "v7_indie/publisher_china_capacity_clear",
@@ -18427,7 +18418,7 @@
       "last_attempted_at": "2026-12-07T11:01:11+08:00",
       "last_enriched_at": "2026-12-07T11:01:11+08:00",
       "next_retry_date": null,
-      "scheduler_lane": "retry_refresh",
+      "scheduler_lane": "reuse",
       "evidence_snapshot": {
         "captured_at": "2026-12-07T11:01:11+08:00",
         "contract_version": 1,
@@ -18814,201 +18805,6 @@
           "website": null
         },
         "expires_on": "2026-12-11"
-      }
-    },
-    {
-      "decision": "excluded",
-      "publication_tier": null,
-      "source_type": "steam",
-      "project": "シェオルの森　- 黄昏の魔獣使い -",
-      "steam_app_id": "3826630",
-      "dedupe_key": "steam:3826630",
-      "sourcing_lane": "china_joint",
-      "sourcing_rule_version": "sourcing-rules-v7.2.3-official-gameplay-value",
-      "matched_rules": [
-        "steam_discovery",
-        "steam_evidence_reused",
-        "v7_indie/identity_and_dedupe",
-        "v7_indie/publisher_china_capacity_clear",
-        "v7_indie/non_narrative_product",
-        "v7_indie/non_india_team",
-        "v7_indie/official_demo_or_playtest",
-        "v7_indie/non_steam_business_entry",
-        "v7_indie/overseas_china_demand",
-        "v7_2_china_joint/identity_and_dedupe",
-        "v7_2_china_joint/mature_china_partner_clear"
-      ],
-      "missing_evidence": [
-        "steam_review_summary",
-        "current_china_opportunity"
-      ],
-      "exclusion_reasons": [
-        "project does not meet the locked Steam recommendation/rating threshold or verified-team current-event path"
-      ],
-      "source_links": [
-        "https://store.steampowered.com/app/3826630/",
-        "https://steamdb.info/app/3826630/"
-      ],
-      "steam_review_summary": {
-        "status": "unknown",
-        "text": null,
-        "recommendation_count": null,
-        "positive_reviews": null,
-        "negative_reviews": null,
-        "total_reviews": null,
-        "positive_rate": null,
-        "language": null,
-        "purchase_type": null,
-        "source_status": "steam_appdetails"
-      },
-      "ea_state": "no",
-      "visual_state": {
-        "status": "available",
-        "screenshot_count": 5,
-        "movie_count": 1
-      },
-      "first_seen": "2026-12-01",
-      "last_seen": "2026-12-07",
-      "enrichment_status": "success",
-      "enrichment_attempts": 1,
-      "last_attempted_at": "2026-12-01T11:00:58+08:00",
-      "last_enriched_at": "2026-12-01T11:00:58+08:00",
-      "next_retry_date": null,
-      "scheduler_lane": "reuse",
-      "evidence_snapshot": {
-        "captured_at": "2026-12-01T11:00:58+08:00",
-        "contract_version": 1,
-        "dedupe_key": "steam:3826630",
-        "evidence": {
-          "alreadyReleased": true,
-          "appId": "3826630",
-          "categories": [
-            "Single-player",
-            "Full controller support",
-            "DualShock Controller Support",
-            "DualShock Controller Support",
-            "Family Sharing"
-          ],
-          "chinaBilibiliValue": null,
-          "chinaDemandEvidence": null,
-          "chinaPartnerOccupied": false,
-          "comingSoon": true,
-          "contactMethods": [
-            {
-              "note": "Steam official website",
-              "type": "官网",
-              "value": "https://x.com/mugimeshi_001"
-            },
-            {
-              "note": "Steam community backup",
-              "type": "Steam",
-              "value": "https://steamcommunity.com/app/3826630/discussions/"
-            }
-          ],
-          "country": "中国（待确认）",
-          "daysToRelease": -334,
-          "developers": [
-            "PepperBomb"
-          ],
-          "domesticQuery": true,
-          "earlyAccess": false,
-          "genres": [
-            "Indie"
-          ],
-          "hasDemoSignal": true,
-          "hasDetails": true,
-          "highVisual": true,
-          "indiaTeam": false,
-          "mobileAdaptationPotential": false,
-          "movieCount": 1,
-          "narrativeHeavy": false,
-          "officialDemoEvidence": [
-            {
-              "type": "steam_demo",
-              "url": "https://store.steampowered.com/app/3956850/",
-              "value": "Steam official Demo"
-            }
-          ],
-          "officialGameplayEvidence": [],
-          "publisherOccupied": false,
-          "publishers": [
-            "PepperBomb"
-          ],
-          "qualityProofs": [],
-          "recommendationCount": 0,
-          "region": "中国",
-          "releaseDate": "2026-01-01",
-          "releaseTooSoon": false,
-          "reviewText": "",
-          "score": 47,
-          "screenshotCount": 5,
-          "shortDescription": "古代中国から伝わる呪術「蟲毒」に着想を得た、「蟲毒×魔獣錬成×落ちものパズル」それが、「シェオルの森-黄昏の魔獣使い-」です。魔獣を使い魔にし、魔獣と戦わせ、使い魔同士を融合し巨大な魔獣を錬成しましょう！",
-          "source": "Steam CN China Keyword Upcoming",
-          "steamDbUrl": "https://steamdb.info/app/3826630/",
-          "storeUrl": "https://store.steampowered.com/app/3826630/",
-          "strongData": false,
-          "strongGameplay": false,
-          "title": "シェオルの森　- 黄昏の魔獣使い -",
-          "validatedPcHit": false,
-          "website": null
-        },
-        "expires_on": "2026-12-08"
-      }
-    },
-    {
-      "decision": "excluded",
-      "publication_tier": null,
-      "source_type": "media",
-      "project": "渎神牌局",
-      "steam_app_id": "3840430",
-      "dedupe_key": "steam:3840430",
-      "sourcing_lane": "china_joint",
-      "sourcing_rule_version": "sourcing-rules-v7.2.3-official-gameplay-value",
-      "matched_rules": [
-        "media_discovery",
-        "media_strict",
-        "steam_entity_matched",
-        "v7_indie/identity_and_dedupe",
-        "v7_indie/publisher_china_capacity_clear",
-        "v7_indie/non_narrative_product",
-        "v7_indie/non_india_team",
-        "v7_indie/official_demo_or_playtest",
-        "v7_indie/non_steam_business_entry",
-        "v7_indie/concrete_china_bilibili_value",
-        "v7_indie/overseas_china_demand",
-        "v7_2_china_joint/identity_and_dedupe",
-        "v7_2_china_joint/mature_china_partner_clear"
-      ],
-      "missing_evidence": [
-        "steam_review_summary",
-        "current_china_opportunity"
-      ],
-      "exclusion_reasons": [
-        "project does not meet the locked Steam recommendation/rating threshold or verified-team current-event path"
-      ],
-      "source_links": [
-        "https://www.bilibili.com/video/BV1C2nt6TETP/",
-        "https://store.steampowered.com/app/3840430/",
-        "https://steamdb.info/app/3840430/",
-        "https://www.bilibili.com/video/BV1Ks4P6oEXM/"
-      ],
-      "steam_review_summary": {
-        "status": "unknown",
-        "text": null,
-        "recommendation_count": null,
-        "positive_reviews": null,
-        "negative_reviews": null,
-        "total_reviews": null,
-        "positive_rate": null,
-        "language": null,
-        "purchase_type": null,
-        "source_status": "steam_appdetails"
-      },
-      "ea_state": "no",
-      "visual_state": {
-        "status": "available",
-        "screenshot_count": 5,
-        "movie_count": 1
       }
     },
     {
@@ -20210,7 +20006,7 @@
       "sourcing_rule_version": "sourcing-rules-v7.2.3-official-gameplay-value",
       "matched_rules": [
         "steam_discovery",
-        "steam_enriched",
+        "steam_evidence_reused",
         "v7_indie/identity_and_dedupe",
         "v7_indie/prelaunch_window",
         "v7_indie/non_narrative_product",
@@ -20256,7 +20052,7 @@
       "last_attempted_at": "2026-12-07T11:01:11+08:00",
       "last_enriched_at": "2026-12-07T11:01:11+08:00",
       "next_retry_date": null,
-      "scheduler_lane": "new",
+      "scheduler_lane": "reuse",
       "evidence_snapshot": {
         "captured_at": "2026-12-07T11:01:11+08:00",
         "contract_version": 1,
@@ -20678,7 +20474,7 @@
       "official_gameplay_lookup": {
         "version": "official-gameplay-metadata-v1",
         "steam_app_id": "3988530",
-        "checked_on": "2026-12-03",
+        "checked_on": "2026-12-07",
         "status": "not_confirmed",
         "evidence": []
       }
@@ -21887,6 +21683,159 @@
       }
     },
     {
+      "decision": "excluded",
+      "publication_tier": null,
+      "source_type": "steam",
+      "project": "Mermaids are Seafood",
+      "steam_app_id": "4163520",
+      "dedupe_key": "steam:4163520",
+      "sourcing_lane": "china_joint",
+      "sourcing_rule_version": "sourcing-rules-v7.2.3-official-gameplay-value",
+      "matched_rules": [
+        "steam_discovery",
+        "steam_evidence_reused",
+        "v7_indie/identity_and_dedupe",
+        "v7_indie/publisher_china_capacity_clear",
+        "v7_indie/non_narrative_product",
+        "v7_indie/non_india_team",
+        "v7_indie/official_demo_or_playtest",
+        "v7_indie/non_steam_business_entry",
+        "v7_2_china_joint/identity_and_dedupe",
+        "v7_2_china_joint/mature_china_partner_clear"
+      ],
+      "missing_evidence": [
+        "steam_review_summary",
+        "current_china_opportunity"
+      ],
+      "exclusion_reasons": [
+        "project does not meet the locked Steam recommendation/rating threshold or verified-team current-event path"
+      ],
+      "source_links": [
+        "https://store.steampowered.com/app/4163520/",
+        "https://steamdb.info/app/4163520/",
+        "https://lyyycaena.carrd.co/"
+      ],
+      "steam_review_summary": {
+        "status": "unknown",
+        "text": null,
+        "recommendation_count": null,
+        "positive_reviews": null,
+        "negative_reviews": null,
+        "total_reviews": null,
+        "positive_rate": null,
+        "language": null,
+        "purchase_type": null,
+        "source_status": "steam_appdetails"
+      },
+      "ea_state": "no",
+      "visual_state": {
+        "status": "available",
+        "screenshot_count": 16,
+        "movie_count": 1
+      },
+      "first_seen": "2026-12-05",
+      "last_seen": "2026-12-07",
+      "enrichment_status": "success",
+      "enrichment_attempts": 1,
+      "last_attempted_at": "2026-12-05T11:00:28+08:00",
+      "last_enriched_at": "2026-12-05T11:00:28+08:00",
+      "next_retry_date": null,
+      "scheduler_lane": "reuse",
+      "evidence_snapshot": {
+        "captured_at": "2026-12-05T11:00:28+08:00",
+        "contract_version": 1,
+        "dedupe_key": "steam:4163520",
+        "evidence": {
+          "alreadyReleased": false,
+          "appId": "4163520",
+          "categories": [
+            "Single-player",
+            "Steam Achievements",
+            "Custom Volume Controls",
+            "Mouse Only Option",
+            "Playable without Timed Input",
+            "Partial Controller Support",
+            "Family Sharing"
+          ],
+          "chinaBilibiliValue": null,
+          "chinaDemandEvidence": null,
+          "chinaPartnerOccupied": false,
+          "comingSoon": true,
+          "contactMethods": [
+            {
+              "note": "Steam support email",
+              "type": "Email",
+              "value": "lyyycaena@gmail.com"
+            },
+            {
+              "note": "Steam official website",
+              "type": "官网",
+              "value": "https://lyyycaena.carrd.co/"
+            },
+            {
+              "note": "Found on official site",
+              "type": "Discord",
+              "value": "https://discord.gg/yac8rkcSnN"
+            },
+            {
+              "note": "Found on official site",
+              "type": "X/Twitter",
+              "value": "https://x.com/lyyycaena"
+            }
+          ],
+          "country": "海外",
+          "daysToRelease": 2,
+          "developers": [
+            "Lyyycaena"
+          ],
+          "domesticQuery": false,
+          "earlyAccess": false,
+          "genres": [
+            "Adventure",
+            "Casual",
+            "Indie"
+          ],
+          "hasDemoSignal": true,
+          "hasDetails": true,
+          "highVisual": true,
+          "indiaTeam": false,
+          "mobileAdaptationPotential": false,
+          "movieCount": 1,
+          "narrativeHeavy": false,
+          "officialDemoEvidence": [
+            {
+              "type": "steam_demo",
+              "url": "https://store.steampowered.com/app/4572670/",
+              "value": "Steam official Demo"
+            }
+          ],
+          "officialGameplayEvidence": [],
+          "publisherOccupied": false,
+          "publishers": [
+            "Lyyycaena"
+          ],
+          "qualityProofs": [],
+          "recommendationCount": 0,
+          "region": "海外",
+          "releaseDate": "2026-12-07",
+          "releaseTooSoon": true,
+          "reviewText": "",
+          "score": 7,
+          "screenshotCount": 16,
+          "shortDescription": "You're a new hire at a company that sells mermaids as seafood. Bet your blood, navigate conspiracies, and cook for customers in this psychological horror game with 11 endings. Are mermaids more like fish, people, or monsters?",
+          "source": "Steam CN Demo/Next Fest Window",
+          "steamDbUrl": "https://steamdb.info/app/4163520/",
+          "storeUrl": "https://store.steampowered.com/app/4163520/",
+          "strongData": false,
+          "strongGameplay": false,
+          "title": "Mermaids are Seafood",
+          "validatedPcHit": false,
+          "website": "https://lyyycaena.carrd.co/"
+        },
+        "expires_on": "2026-12-12"
+      }
+    },
+    {
       "decision": "candidate",
       "publication_tier": null,
       "source_type": "steam",
@@ -21897,11 +21846,8 @@
       "sourcing_rule_version": "sourcing-rules-v7.2.3-official-gameplay-value",
       "matched_rules": [
         "steam_discovery",
-        "steam_enriched",
         "v7_indie/identity_and_dedupe",
-        "v7_indie/overseas_china_demand",
-        "v7_2_china_joint/identity_and_dedupe",
-        "v7_2_china_joint/mature_china_partner_clear"
+        "v7_2_china_joint/identity_and_dedupe"
       ],
       "missing_evidence": [
         "steam_app_details",
@@ -21916,7 +21862,8 @@
         "official_gameplay",
         "independent_quality_proof",
         "non_steam_business_entry",
-        "concrete_china_bilibili_value"
+        "concrete_china_bilibili_value",
+        "overseas_china_demand"
       ],
       "exclusion_reasons": [],
       "source_links": [
@@ -23101,6 +23048,81 @@
       }
     },
     {
+      "decision": "formal",
+      "publication_tier": "near_pass_review",
+      "source_type": "media",
+      "project": "失焦",
+      "steam_app_id": "4293200",
+      "dedupe_key": "steam:4293200",
+      "sourcing_lane": "indie_prelaunch",
+      "sourcing_rule_version": "sourcing-rules-v7.2.3-official-gameplay-value",
+      "matched_rules": [
+        "media_discovery",
+        "media_strict",
+        "steam_entity_matched",
+        "pre_quarantine_push",
+        "v7_indie/identity_and_dedupe",
+        "v7_indie/prelaunch_window",
+        "v7_indie/publisher_china_capacity_clear",
+        "v7_indie/non_narrative_product",
+        "v7_indie/non_india_team",
+        "v7_indie/official_demo_or_playtest",
+        "v7_indie/official_gameplay",
+        "v7_indie/non_steam_business_entry",
+        "v7_indie/concrete_china_bilibili_value",
+        "v7_indie/overseas_china_demand",
+        "v7_2_china_joint/identity_and_dedupe",
+        "v7_2_china_joint/mature_china_partner_clear"
+      ],
+      "missing_evidence": [
+        "steam_review_summary",
+        "independent_quality_proof"
+      ],
+      "exclusion_reasons": [],
+      "source_links": [
+        "https://www.bilibili.com/video/BV1knC5zTEvo/",
+        "https://store.steampowered.com/app/4293200/",
+        "https://steamdb.info/app/4293200/",
+        "https://www.bilibili.com/video/BV1TokYzaEB2/"
+      ],
+      "steam_review_summary": {
+        "status": "unknown",
+        "text": null,
+        "recommendation_count": null,
+        "positive_reviews": null,
+        "negative_reviews": null,
+        "total_reviews": null,
+        "positive_rate": null,
+        "language": null,
+        "purchase_type": null,
+        "source_status": "steam_appdetails"
+      },
+      "ea_state": "no",
+      "visual_state": {
+        "status": "available",
+        "screenshot_count": 5,
+        "movie_count": 1
+      },
+      "official_gameplay_lookup": {
+        "version": "official-gameplay-metadata-v1",
+        "steam_app_id": "4293200",
+        "checked_on": "2026-12-07",
+        "status": "confirmed",
+        "evidence": [
+          {
+            "type": "steam_official_gameplay",
+            "value": "首曝宣传片",
+            "url": "https://video.fastly.steamstatic.com/store_trailers/4293200/1986053231/f4d3dce13593553942df20469bcad09f893352c5/1795154189/hls_264_master.m3u8?t=1795160835",
+            "source_url": "https://store.steampowered.com/app/4293200/",
+            "video_id": "1986053231",
+            "steam_app_id": "4293200",
+            "basis": "steam_gameplay_category",
+            "evidence_version": "official-gameplay-metadata-v1"
+          }
+        ]
+      }
+    },
+    {
       "decision": "candidate",
       "publication_tier": null,
       "source_type": "steam",
@@ -23672,7 +23694,7 @@
       "sourcing_rule_version": "sourcing-rules-v7.2.3-official-gameplay-value",
       "matched_rules": [
         "steam_discovery",
-        "steam_enriched",
+        "steam_evidence_reused",
         "v7_indie/identity_and_dedupe",
         "v7_indie/prelaunch_window",
         "v7_indie/publisher_china_capacity_clear",
@@ -23720,7 +23742,7 @@
       "last_attempted_at": "2026-12-07T11:01:11+08:00",
       "last_enriched_at": "2026-12-07T11:01:11+08:00",
       "next_retry_date": null,
-      "scheduler_lane": "retry_refresh",
+      "scheduler_lane": "reuse",
       "evidence_snapshot": {
         "captured_at": "2026-12-07T11:01:11+08:00",
         "contract_version": 1,
@@ -26230,70 +26252,6 @@
       }
     },
     {
-      "decision": "candidate",
-      "publication_tier": null,
-      "source_type": "media",
-      "project": "江湖一掷",
-      "steam_app_id": "4635350",
-      "dedupe_key": "steam:4635350",
-      "sourcing_lane": "indie_prelaunch",
-      "sourcing_rule_version": "sourcing-rules-v7.2.3-official-gameplay-value",
-      "matched_rules": [
-        "media_discovery",
-        "media_strict",
-        "steam_entity_matched",
-        "v7_indie/identity_and_dedupe",
-        "v7_indie/prelaunch_window",
-        "v7_indie/publisher_china_capacity_clear",
-        "v7_indie/non_narrative_product",
-        "v7_indie/non_india_team",
-        "v7_indie/non_steam_business_entry",
-        "v7_indie/concrete_china_bilibili_value",
-        "v7_indie/overseas_china_demand",
-        "v7_2_china_joint/identity_and_dedupe",
-        "v7_2_china_joint/mature_china_partner_clear"
-      ],
-      "missing_evidence": [
-        "steam_review_summary",
-        "official_demo_or_playtest",
-        "official_gameplay",
-        "independent_quality_proof"
-      ],
-      "exclusion_reasons": [],
-      "source_links": [
-        "https://www.bilibili.com/video/BV1BAy6zBEJn/",
-        "https://store.steampowered.com/app/4635350/",
-        "https://steamdb.info/app/4635350/",
-        "https://www.bilibili.com/video/BV1Qy8T6nExQ/",
-        "https://store.steampowered.com/app/4635350?utm_source=bwpv&utm_campaign=jhyzpt1"
-      ],
-      "steam_review_summary": {
-        "status": "unknown",
-        "text": null,
-        "recommendation_count": null,
-        "positive_reviews": null,
-        "negative_reviews": null,
-        "total_reviews": null,
-        "positive_rate": null,
-        "language": null,
-        "purchase_type": null,
-        "source_status": "steam_appdetails"
-      },
-      "ea_state": "no",
-      "visual_state": {
-        "status": "available",
-        "screenshot_count": 7,
-        "movie_count": 1
-      },
-      "official_gameplay_lookup": {
-        "version": "official-gameplay-metadata-v1",
-        "steam_app_id": "4635350",
-        "checked_on": "2026-12-05",
-        "status": "not_confirmed",
-        "evidence": []
-      }
-    },
-    {
       "decision": "excluded",
       "publication_tier": null,
       "source_type": "steam",
@@ -27038,7 +26996,7 @@
       "sourcing_rule_version": "sourcing-rules-v7.2.3-official-gameplay-value",
       "matched_rules": [
         "steam_discovery",
-        "steam_enriched",
+        "steam_evidence_reused",
         "v7_indie/identity_and_dedupe",
         "v7_indie/prelaunch_window",
         "v7_indie/publisher_china_capacity_clear",
@@ -27087,7 +27045,7 @@
       "last_attempted_at": "2026-12-07T11:01:11+08:00",
       "last_enriched_at": "2026-12-07T11:01:11+08:00",
       "next_retry_date": null,
-      "scheduler_lane": "retry_refresh",
+      "scheduler_lane": "reuse",
       "evidence_snapshot": {
         "captured_at": "2026-12-07T11:01:11+08:00",
         "contract_version": 1,
@@ -28056,63 +28014,6 @@
       }
     },
     {
-      "decision": "candidate",
-      "publication_tier": null,
-      "source_type": "media",
-      "project": "Mancalero",
-      "steam_app_id": "481",
-      "dedupe_key": "steam:481",
-      "sourcing_lane": "indie_prelaunch",
-      "sourcing_rule_version": "sourcing-rules-v7.2.3-official-gameplay-value",
-      "matched_rules": [
-        "media_discovery",
-        "media_strict",
-        "steam_entity_matched",
-        "v7_indie/identity_and_dedupe",
-        "v7_indie/concrete_china_bilibili_value",
-        "v7_indie/overseas_china_demand",
-        "v7_2_china_joint/identity_and_dedupe"
-      ],
-      "missing_evidence": [
-        "steam_app_details",
-        "ea_status",
-        "visual_assets",
-        "steam_review_summary",
-        "prelaunch_window",
-        "publisher_china_capacity_clear",
-        "non_narrative_product",
-        "non_india_team",
-        "official_demo_or_playtest",
-        "official_gameplay",
-        "independent_quality_proof",
-        "non_steam_business_entry"
-      ],
-      "exclusion_reasons": [],
-      "source_links": [
-        "https://www.bilibili.com/video/BV1Tpsv6rEkV/",
-        "https://store.steampowered.com/app/481/",
-        "https://steamdb.info/app/481/"
-      ],
-      "steam_review_summary": {
-        "status": "unknown",
-        "text": null,
-        "recommendation_count": null,
-        "positive_reviews": null,
-        "negative_reviews": null,
-        "total_reviews": null,
-        "positive_rate": null,
-        "language": null,
-        "purchase_type": null,
-        "source_status": "not_fetched"
-      },
-      "ea_state": "unknown",
-      "visual_state": {
-        "status": "unknown",
-        "screenshot_count": null,
-        "movie_count": null
-      }
-    },
-    {
       "decision": "excluded",
       "publication_tier": null,
       "source_type": "steam",
@@ -28983,7 +28884,7 @@
       "official_gameplay_lookup": {
         "version": "official-gameplay-metadata-v1",
         "steam_app_id": "4894730",
-        "checked_on": "2026-12-03",
+        "checked_on": "2026-12-07",
         "status": "not_confirmed",
         "evidence": []
       }
@@ -29549,161 +29450,6 @@
           "website": null
         },
         "expires_on": "2026-12-10"
-      }
-    },
-    {
-      "decision": "excluded",
-      "publication_tier": null,
-      "source_type": "steam",
-      "project": "Tin Coffins",
-      "steam_app_id": "4943260",
-      "dedupe_key": "steam:4943260",
-      "sourcing_lane": "china_joint",
-      "sourcing_rule_version": "sourcing-rules-v7.2.3-official-gameplay-value",
-      "matched_rules": [
-        "steam_discovery",
-        "steam_evidence_reused",
-        "v7_indie/identity_and_dedupe",
-        "v7_indie/publisher_china_capacity_clear",
-        "v7_indie/non_narrative_product",
-        "v7_indie/non_india_team",
-        "v7_indie/official_demo_or_playtest",
-        "v7_indie/non_steam_business_entry",
-        "v7_indie/concrete_china_bilibili_value",
-        "v7_indie/overseas_china_demand",
-        "v7_2_china_joint/identity_and_dedupe",
-        "v7_2_china_joint/mature_china_partner_clear"
-      ],
-      "missing_evidence": [
-        "steam_review_summary",
-        "current_china_opportunity"
-      ],
-      "exclusion_reasons": [
-        "project does not meet the locked Steam recommendation/rating threshold or verified-team current-event path"
-      ],
-      "source_links": [
-        "https://store.steampowered.com/app/4943260/",
-        "https://steamdb.info/app/4943260/",
-        "https://hexmonger.com/tin-coffins/"
-      ],
-      "steam_review_summary": {
-        "status": "unknown",
-        "text": null,
-        "recommendation_count": null,
-        "positive_reviews": null,
-        "negative_reviews": null,
-        "total_reviews": null,
-        "positive_rate": null,
-        "language": null,
-        "purchase_type": null,
-        "source_status": "steam_appdetails"
-      },
-      "ea_state": "no",
-      "visual_state": {
-        "status": "available",
-        "screenshot_count": 7,
-        "movie_count": 1
-      },
-      "first_seen": "2026-12-05",
-      "last_seen": "2026-12-07",
-      "enrichment_status": "success",
-      "enrichment_attempts": 1,
-      "last_attempted_at": "2026-12-05T11:00:28+08:00",
-      "last_enriched_at": "2026-12-05T11:00:28+08:00",
-      "next_retry_date": null,
-      "scheduler_lane": "reuse",
-      "evidence_snapshot": {
-        "captured_at": "2026-12-05T11:00:28+08:00",
-        "contract_version": 1,
-        "dedupe_key": "steam:4943260",
-        "evidence": {
-          "alreadyReleased": false,
-          "appId": "4943260",
-          "categories": [
-            "Single-player",
-            "Multi-player",
-            "Co-op",
-            "Online Co-op",
-            "LAN Co-op",
-            "Cross-Platform Multiplayer",
-            "Steam Achievements",
-            "Full controller support"
-          ],
-          "chinaBilibiliValue": "多人协作循环可形成主播组队、挑战局和高密度切片，并以简中社区运营承接B站反馈。",
-          "chinaDemandEvidence": "You are Talon-22, a combat clone printed this shift, and twenty-one of you didn't come home. A cel-shaded mech roguelite shooter: short, lethal squad battles through procedurally generated war-torn cities, against enemy squads that flank, suppress and hold the line. Die, and the next you deploys. WAKE PROTOCOL — LINE TALON, ITERATION 22. You are a combat clone. Your body was printed this shift. The number on your hull is not a callsign. It is a version. Tin Coffins is a cel-shaded third-person mech roguelite. You pilot a four-meter armored mech, infantry in someone else's war, through short, lethal missions in procedurally generated, war-torn cities, with three wingmates at your back. When you die, the war doesn't rewind. The front line keeps what you won and lost, the casualty board takes your name, and the next iteration of you wakes up to keep fighting. A soldier in a suit, not a god Cover, sightlines and reload windows decide fights. Peek, fire, displace. Mechs die in seconds under sustained fire, and so do you. Grounded movement: walk, sprint, crouch, lean and a committed dive-roll, all on one stamina pool. No boost, no flight. Per-limb damage. Lose an arm or your head and keep fighting; lose your torso or your legs and you go down. Friendly fire is real. Your wingmates check their line of fire before they shoot. Do the same. Enemies that fight as squads Every enemy squad has a commander handing out roles (anchor, flank, suppress, overwatch, retreat) to pilots who decide for themselves when to peek, push, reload and fall back. They only shoot at you when they can see you. Pop smoke and they lose you; break line of sight and they search where you were. Rookies lose their nerve under fire and drop off comms. Veterans hold the order. After every sortie, open the Tactical Replay: scrub through the fight and see what each enemy pilot knew about you against where you really were, and what their commander ordered. Command a squad Three wingmates fly with you. Ping a target or a position, or open the comms radial to tag, flank left or right, set overwatch, call them to follow or pull them out. They answer on the radio and move. A war in motion Purge, sabotage, extraction, seize and defense missions, and multi-stage operations that chain them, with dropship insertions, reinforcement drops and a tank that has to be taken from behind. Every operation is fought in its own procedurally generated city: dense blocks, boulevards and ruins, by day, at dusk, at night or under a toxic haze. The AI reads cover from the same geometry you do. A three-act campaign front that your sorties push forward or lose, with a finale operation for each act, and a last stand when the line collapses. Roguelite runs: four sorties, one life, no respawns. The salvage you bank buys weapons that outlast you, nine in all, from autocannons and a marksman rifle to guided missiles, siege rockets and smoke walls, on one primary and two shoulder hardpoints. Eleven citations to earn, for flying well enough that Command takes notes. Listen to yourself The iterations before you learned to leave things in the world, off the route, where the scrub can't reach: dead drops where earlier clones fell, and transmissions on a channel Command doesn't log. The messages in your journal are from you. Follow them if you want to know why you keep waking up. The look Hard-outlined cel shading over weathered military hardware: humanoid mechs at infantry scale, in a gritty near-future war. Full controller support, or keyboard and mouse. English and Japanese. Colorblind modes, radio subtitles, scalable UI. Plays fully offline. WAKE PROTOCOL — LINE TALON, ITERATION 22. You are a combat clone. Your body was printed this shift. The number on your hull is not a callsign. It is a version. Tin Coffins is a cel-shaded third-person mech roguelite. You pilot a four-meter armored mech, infantry in someone else's war, through short, lethal missions in procedurally generated, war-torn cities, with three wingmates at your back. When you die, the war doesn't rewind. The front line keeps what you won and lost, the casualty board takes your name, and the next iteration of you wakes up to keep fighting. A soldier in a suit, not a god Cover, sightlines and reload windows decide fights. Peek, fire, displace. Mechs die in seconds under sustained fire, and so do you. Grounded movement: walk, sprint, crouch, lean and a committed dive-roll, all on one stamina pool. No boost, no flight. Per-limb damage. Lose an arm or your head and keep fighting; lose your torso or your legs and you go down. Friendly fire is real. Your wingmates check their line of fire before they shoot. Do the same. Enemies that fight as squads Every enemy squad has a commander handing out roles (anchor, flank, suppress, overwatch, retreat) to pilots who decide for themselves when to peek, push, reload and fall back. They only shoot at you when they can see you. Pop smoke and they lose you; break line of sight and they search where you were. Rookies lose their nerve under fire and drop off comms. Veterans hold the order. After every sortie, open the Tactical Replay: scrub through the fight and see what each enemy pilot knew about you against where you really were, and what their commander ordered. Command a squad Three wingmates fly with you. Ping a target or a position, or open the comms radial to tag, flank left or right, set overwatch, call them to follow or pull them out. They answer on the radio and move. A war in motion Purge, sabotage, extraction, seize and defense missions, and multi-stage operations that chain them, with dropship insertions, reinforcement drops and a tank that has to be taken from behind. Every operation is fought in its own procedurally generated city: dense blocks, boulevards and ruins, by day, at dusk, at night or under a toxic haze. The AI reads cover from the same geometry you do. A three-act campaign front that your sorties push forward or lose, with a finale operation for each act, and a last stand when the line collapses. Roguelite runs: four sorties, one life, no respawns. The salvage you bank buys weapons that outlast you, nine in all, from autocannons and a marksman rifle to guided missiles, siege rockets and smoke walls, on one primary and two shoulder hardpoints. Eleven citations to earn, for flying well enough that Command takes notes. Listen to yourself The iterations before you learned to leave things in the world, off the route, where the scrub can't reach: dead drops where earlier clones fell, and transmissions on a channel Command doesn't log. The messages in your journal are from you. Follow them if you want to know why you keep waking up. The look Hard-outlined cel shading over weathered military hardware: humanoid mechs at infantry scale, in a gritty near-future war. Full controller support, or keyboard and mouse. English and Japanese. Colorblind modes, radio subtitles, scalable UI. Plays fully offline. English * , Japanese, French, Italian, German, Spanish - Spain, Korean, Polish, Portuguese - Brazil, Russian, Simplified Chinese, Spanish - Latin America, Traditional Chinese, Turkish, Ukrainian * languages with full audio support",
-          "chinaPartnerOccupied": false,
-          "comingSoon": true,
-          "contactMethods": [
-            {
-              "note": "Steam support email",
-              "type": "Email",
-              "value": "support@hexmonger.com"
-            },
-            {
-              "note": "Steam official website",
-              "type": "官网",
-              "value": "https://hexmonger.com/tin-coffins/"
-            },
-            {
-              "note": "Steam support URL",
-              "type": "官网",
-              "value": "https://policies.hexmonger.com/tin-coffins/support.html"
-            },
-            {
-              "note": "Steam community backup",
-              "type": "Steam",
-              "value": "https://steamcommunity.com/app/4943260/discussions/"
-            }
-          ],
-          "country": "海外",
-          "daysToRelease": 2,
-          "developers": [
-            "Hexmonger"
-          ],
-          "domesticQuery": false,
-          "earlyAccess": false,
-          "genres": [
-            "Action",
-            "Indie"
-          ],
-          "hasDemoSignal": true,
-          "hasDetails": true,
-          "highVisual": true,
-          "indiaTeam": false,
-          "mobileAdaptationPotential": false,
-          "movieCount": 1,
-          "narrativeHeavy": false,
-          "officialDemoEvidence": [
-            {
-              "type": "steam_demo",
-              "url": "https://store.steampowered.com/app/5380780/",
-              "value": "Steam official Demo"
-            }
-          ],
-          "officialGameplayEvidence": [],
-          "publisherOccupied": false,
-          "publishers": [
-            "Hexmonger"
-          ],
-          "qualityProofs": [],
-          "recommendationCount": 0,
-          "region": "海外",
-          "releaseDate": "2026-12-07",
-          "releaseTooSoon": true,
-          "reviewText": "",
-          "score": 35,
-          "screenshotCount": 7,
-          "shortDescription": "You are Talon-22, a combat clone printed this shift, and twenty-one of you didn't come home. A cel-shaded mech roguelite shooter: short, lethal squad battles through procedurally generated war-torn cities, against enemy squads that flank, suppress and hold the line. Die, and the next you deploys.",
-          "source": "Steam CN Popular Upcoming",
-          "steamDbUrl": "https://steamdb.info/app/4943260/",
-          "storeUrl": "https://store.steampowered.com/app/4943260/",
-          "strongData": false,
-          "strongGameplay": true,
-          "title": "Tin Coffins",
-          "validatedPcHit": false,
-          "website": "https://hexmonger.com/tin-coffins/"
-        },
-        "expires_on": "2026-12-12"
       }
     },
     {
@@ -30672,7 +30418,7 @@
       "sourcing_rule_version": "sourcing-rules-v7.2.3-official-gameplay-value",
       "matched_rules": [
         "steam_discovery",
-        "steam_enriched",
+        "steam_evidence_reused",
         "v7_indie/identity_and_dedupe",
         "v7_indie/publisher_china_capacity_clear",
         "v7_indie/non_narrative_product",
@@ -30719,7 +30465,7 @@
       "last_attempted_at": "2026-12-07T11:01:11+08:00",
       "last_enriched_at": "2026-12-07T11:01:11+08:00",
       "next_retry_date": null,
-      "scheduler_lane": "retry_refresh",
+      "scheduler_lane": "reuse",
       "evidence_snapshot": {
         "captured_at": "2026-12-07T11:01:11+08:00",
         "contract_version": 1,
@@ -31536,7 +31282,7 @@
       "sourcing_rule_version": "sourcing-rules-v7.2.3-official-gameplay-value",
       "matched_rules": [
         "steam_discovery",
-        "steam_enriched",
+        "steam_evidence_reused",
         "v7_indie/identity_and_dedupe",
         "v7_indie/publisher_china_capacity_clear",
         "v7_indie/non_narrative_product",
@@ -31585,7 +31331,7 @@
       "last_attempted_at": "2026-12-07T11:01:11+08:00",
       "last_enriched_at": "2026-12-07T11:01:11+08:00",
       "next_retry_date": null,
-      "scheduler_lane": "new",
+      "scheduler_lane": "reuse",
       "evidence_snapshot": {
         "captured_at": "2026-12-07T11:01:11+08:00",
         "contract_version": 1,
@@ -32841,61 +32587,6 @@
     {
       "decision": "candidate",
       "publication_tier": null,
-      "source_type": "media",
-      "project": "傀纪元：悟道",
-      "steam_app_id": "5151660",
-      "dedupe_key": "steam:5151660",
-      "sourcing_lane": "indie_prelaunch",
-      "sourcing_rule_version": "sourcing-rules-v7.2.3-official-gameplay-value",
-      "matched_rules": [
-        "media_discovery",
-        "media_strict",
-        "steam_entity_matched",
-        "v7_indie/identity_and_dedupe",
-        "v7_indie/prelaunch_window",
-        "v7_indie/publisher_china_capacity_clear",
-        "v7_indie/non_narrative_product",
-        "v7_indie/non_india_team",
-        "v7_indie/official_gameplay",
-        "v7_indie/non_steam_business_entry",
-        "v7_indie/overseas_china_demand",
-        "v7_2_china_joint/identity_and_dedupe",
-        "v7_2_china_joint/mature_china_partner_clear"
-      ],
-      "missing_evidence": [
-        "steam_review_summary",
-        "official_demo_or_playtest",
-        "independent_quality_proof",
-        "concrete_china_bilibili_value"
-      ],
-      "exclusion_reasons": [],
-      "source_links": [
-        "https://www.bilibili.com/video/BV1Rpbs6vEKb/",
-        "https://store.steampowered.com/app/5151660/",
-        "https://steamdb.info/app/5151660/"
-      ],
-      "steam_review_summary": {
-        "status": "unknown",
-        "text": null,
-        "recommendation_count": null,
-        "positive_reviews": null,
-        "negative_reviews": null,
-        "total_reviews": null,
-        "positive_rate": null,
-        "language": null,
-        "purchase_type": null,
-        "source_status": "steam_appdetails"
-      },
-      "ea_state": "no",
-      "visual_state": {
-        "status": "available",
-        "screenshot_count": 5,
-        "movie_count": 1
-      }
-    },
-    {
-      "decision": "candidate",
-      "publication_tier": null,
       "source_type": "steam",
       "project": "Loong And Fox",
       "steam_app_id": "5156850",
@@ -33331,7 +33022,7 @@
       "sourcing_rule_version": "sourcing-rules-v7.2.3-official-gameplay-value",
       "matched_rules": [
         "steam_discovery",
-        "steam_enriched",
+        "steam_evidence_reused",
         "v7_indie/identity_and_dedupe",
         "v7_indie/publisher_china_capacity_clear",
         "v7_indie/non_narrative_product",
@@ -33379,7 +33070,7 @@
       "last_attempted_at": "2026-12-07T11:01:11+08:00",
       "last_enriched_at": "2026-12-07T11:01:11+08:00",
       "next_retry_date": null,
-      "scheduler_lane": "retry_refresh",
+      "scheduler_lane": "reuse",
       "evidence_snapshot": {
         "captured_at": "2026-12-07T11:01:11+08:00",
         "contract_version": 1,
@@ -33464,20 +33155,19 @@
       "decision": "excluded",
       "publication_tier": null,
       "source_type": "steam",
-      "project": "Tidy Up The Christmas Shop",
-      "steam_app_id": "5191240",
-      "dedupe_key": "steam:5191240",
+      "project": "PROJECT SENA",
+      "steam_app_id": "5172630",
+      "dedupe_key": "steam:5172630",
       "sourcing_lane": "china_joint",
       "sourcing_rule_version": "sourcing-rules-v7.2.3-official-gameplay-value",
       "matched_rules": [
         "steam_discovery",
-        "steam_evidence_reused",
+        "steam_enriched",
         "v7_indie/identity_and_dedupe",
+        "v7_indie/publisher_china_capacity_clear",
         "v7_indie/non_narrative_product",
         "v7_indie/non_india_team",
-        "v7_indie/official_demo_or_playtest",
         "v7_indie/non_steam_business_entry",
-        "v7_indie/concrete_china_bilibili_value",
         "v7_2_china_joint/identity_and_dedupe",
         "v7_2_china_joint/mature_china_partner_clear"
       ],
@@ -33489,8 +33179,9 @@
         "project does not meet the locked Steam recommendation/rating threshold or verified-team current-event path"
       ],
       "source_links": [
-        "https://store.steampowered.com/app/5191240/",
-        "https://steamdb.info/app/5191240/"
+        "https://store.steampowered.com/app/5172630/",
+        "https://steamdb.info/app/5172630/",
+        "https://otaku-plan.net/"
       ],
       "steam_review_summary": {
         "status": "unknown",
@@ -33507,35 +33198,34 @@
       "ea_state": "no",
       "visual_state": {
         "status": "available",
-        "screenshot_count": 5,
-        "movie_count": 1
+        "screenshot_count": 7,
+        "movie_count": 0
       },
-      "first_seen": "2026-12-05",
+      "first_seen": "2026-12-07",
       "last_seen": "2026-12-07",
       "enrichment_status": "success",
       "enrichment_attempts": 1,
-      "last_attempted_at": "2026-12-05T11:00:28+08:00",
-      "last_enriched_at": "2026-12-05T11:00:28+08:00",
+      "last_attempted_at": "2026-12-07T18:28:06+08:00",
+      "last_enriched_at": "2026-12-07T18:28:06+08:00",
       "next_retry_date": null,
-      "scheduler_lane": "reuse",
+      "scheduler_lane": "new",
       "evidence_snapshot": {
-        "captured_at": "2026-12-05T11:00:28+08:00",
+        "captured_at": "2026-12-07T18:28:06+08:00",
         "contract_version": 1,
-        "dedupe_key": "steam:5191240",
+        "dedupe_key": "steam:5172630",
         "evidence": {
           "alreadyReleased": false,
-          "appId": "5191240",
+          "appId": "5172630",
           "categories": [
             "Single-player",
-            "Multi-player",
-            "Co-op",
-            "Online Co-op",
-            "Steam Achievements",
             "Full controller support",
             "DualShock Controller Support",
-            "DualShock Controller Support"
+            "DualShock Controller Support",
+            "DualSense Controller Support",
+            "DualSense Controller Support",
+            "Family Sharing"
           ],
-          "chinaBilibiliValue": "多人协作循环可形成主播组队、挑战局和高密度切片，并以简中社区运营承接B站反馈。",
+          "chinaBilibiliValue": null,
           "chinaDemandEvidence": null,
           "chinaPartnerOccupied": false,
           "comingSoon": true,
@@ -33543,64 +33233,68 @@
             {
               "note": "Steam support email",
               "type": "Email",
-              "value": "ahmet@piqfocus.com"
+              "value": "otakuplan.staff@gmail.com"
             },
             {
-              "note": "Steam community backup",
-              "type": "Steam",
-              "value": "https://steamcommunity.com/app/5191240/discussions/"
+              "note": "Steam official website",
+              "type": "官网",
+              "value": "https://otaku-plan.net/"
+            },
+            {
+              "note": "Found on official site",
+              "type": "Discord",
+              "value": "https://discord.gg/yW54Vr6Q8Q"
+            },
+            {
+              "note": "Found on official site",
+              "type": "X/Twitter",
+              "value": "https://x.com/intent/follow?screen_name=otaku_plan"
             }
           ],
           "country": "海外",
-          "daysToRelease": 2,
+          "daysToRelease": 4,
           "developers": [
-            "Mr. Santa"
+            "HUuuUGe"
           ],
           "domesticQuery": false,
           "earlyAccess": false,
           "genres": [
-            "Casual",
+            "Action",
             "Indie",
-            "Simulation"
+            "RPG"
           ],
-          "hasDemoSignal": true,
+          "hasDemoSignal": false,
           "hasDetails": true,
           "highVisual": true,
           "indiaTeam": false,
-          "mobileAdaptationPotential": true,
-          "movieCount": 1,
+          "mobileAdaptationPotential": false,
+          "movieCount": 0,
           "narrativeHeavy": false,
-          "officialDemoEvidence": [
-            {
-              "type": "steam_demo",
-              "url": "https://store.steampowered.com/app/5558450/",
-              "value": "Steam official Demo"
-            }
-          ],
+          "officialDemoEvidence": [],
           "officialGameplayEvidence": [],
-          "publisherOccupied": true,
+          "publisherOccupied": false,
           "publishers": [
-            " PiqFocus Interactive"
+            "OTAKU Plan"
           ],
           "qualityProofs": [],
           "recommendationCount": 0,
           "region": "海外",
-          "releaseDate": "2026-12-07",
+          "releaseDate": "2026-12-11",
           "releaseTooSoon": true,
           "reviewText": "",
-          "score": 21,
-          "screenshotCount": 5,
-          "shortDescription": "Tidy up a cozy Christmas shop solo or with up to 3 friends in online co-op! Find, carry and sort thousands of festive objects across 765 item types. Upgrade your gift sack, unlock a little Christmas magic, and bring order to the holiday chaos, one shelf at a time.",
+          "score": 17,
+          "screenshotCount": 7,
+          "shortDescription": "Survivors build the underground “Ark” as their last refuge, manufacturing weapons and researching the virus while establishing surface outposts. The player becomes the android “Sena” and must reclaim the surface from the mutated lifeforms.",
           "source": "Steam CN Popular Upcoming",
-          "steamDbUrl": "https://steamdb.info/app/5191240/",
-          "storeUrl": "https://store.steampowered.com/app/5191240/",
+          "steamDbUrl": "https://steamdb.info/app/5172630/",
+          "storeUrl": "https://store.steampowered.com/app/5172630/",
           "strongData": false,
-          "strongGameplay": true,
-          "title": "Tidy Up The Christmas Shop",
+          "strongGameplay": false,
+          "title": "PROJECT SENA",
           "validatedPcHit": false,
-          "website": null
+          "website": "https://otaku-plan.net/"
         },
-        "expires_on": "2026-12-12"
+        "expires_on": "2026-12-14"
       }
     },
     {
@@ -34338,63 +34032,6 @@
           "website": null
         },
         "expires_on": "2026-12-09"
-      }
-    },
-    {
-      "decision": "candidate",
-      "publication_tier": null,
-      "source_type": "media",
-      "project": "极境：垂钓者",
-      "steam_app_id": "5224350",
-      "dedupe_key": "steam:5224350",
-      "sourcing_lane": "indie_prelaunch",
-      "sourcing_rule_version": "sourcing-rules-v7.2.3-official-gameplay-value",
-      "matched_rules": [
-        "media_discovery",
-        "media_strict",
-        "steam_entity_matched",
-        "v7_indie/identity_and_dedupe",
-        "v7_indie/concrete_china_bilibili_value",
-        "v7_indie/overseas_china_demand",
-        "v7_2_china_joint/identity_and_dedupe"
-      ],
-      "missing_evidence": [
-        "steam_app_details",
-        "ea_status",
-        "visual_assets",
-        "steam_review_summary",
-        "prelaunch_window",
-        "publisher_china_capacity_clear",
-        "non_narrative_product",
-        "non_india_team",
-        "official_demo_or_playtest",
-        "official_gameplay",
-        "independent_quality_proof",
-        "non_steam_business_entry"
-      ],
-      "exclusion_reasons": [],
-      "source_links": [
-        "https://www.bilibili.com/video/BV1ubpb6xES5/",
-        "https://store.steampowered.com/app/5224350/",
-        "https://steamdb.info/app/5224350/"
-      ],
-      "steam_review_summary": {
-        "status": "unknown",
-        "text": null,
-        "recommendation_count": null,
-        "positive_reviews": null,
-        "negative_reviews": null,
-        "total_reviews": null,
-        "positive_rate": null,
-        "language": null,
-        "purchase_type": null,
-        "source_status": "not_fetched"
-      },
-      "ea_state": "unknown",
-      "visual_state": {
-        "status": "unknown",
-        "screenshot_count": null,
-        "movie_count": null
       }
     },
     {
@@ -36559,6 +36196,207 @@
           "website": "https://saikey.com"
         },
         "expires_on": "2026-12-11"
+      }
+    },
+    {
+      "decision": "excluded",
+      "publication_tier": null,
+      "source_type": "steam",
+      "project": "DataCenter Tycoon",
+      "steam_app_id": "5458740",
+      "dedupe_key": "steam:5458740",
+      "sourcing_lane": "china_joint",
+      "sourcing_rule_version": "sourcing-rules-v7.2.3-official-gameplay-value",
+      "matched_rules": [
+        "steam_discovery",
+        "steam_enriched",
+        "v7_indie/identity_and_dedupe",
+        "v7_indie/publisher_china_capacity_clear",
+        "v7_indie/non_narrative_product",
+        "v7_indie/non_india_team",
+        "v7_indie/official_demo_or_playtest",
+        "v7_indie/non_steam_business_entry",
+        "v7_indie/concrete_china_bilibili_value",
+        "v7_indie/overseas_china_demand",
+        "v7_2_china_joint/identity_and_dedupe",
+        "v7_2_china_joint/mature_china_partner_clear"
+      ],
+      "missing_evidence": [
+        "steam_review_summary",
+        "current_china_opportunity"
+      ],
+      "exclusion_reasons": [
+        "project does not meet the locked Steam recommendation/rating threshold or verified-team current-event path"
+      ],
+      "source_links": [
+        "https://store.steampowered.com/app/5458740/",
+        "https://steamdb.info/app/5458740/"
+      ],
+      "steam_review_summary": {
+        "status": "unknown",
+        "text": null,
+        "recommendation_count": null,
+        "positive_reviews": null,
+        "negative_reviews": null,
+        "total_reviews": null,
+        "positive_rate": null,
+        "language": null,
+        "purchase_type": null,
+        "source_status": "steam_appdetails"
+      },
+      "ea_state": "no",
+      "visual_state": {
+        "status": "available",
+        "screenshot_count": 23,
+        "movie_count": 1
+      },
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07",
+      "enrichment_status": "success",
+      "enrichment_attempts": 1,
+      "last_attempted_at": "2026-12-07T18:28:06+08:00",
+      "last_enriched_at": "2026-12-07T18:28:06+08:00",
+      "next_retry_date": null,
+      "scheduler_lane": "new",
+      "evidence_snapshot": {
+        "captured_at": "2026-12-07T18:28:06+08:00",
+        "contract_version": 1,
+        "dedupe_key": "steam:5458740",
+        "evidence": {
+          "alreadyReleased": false,
+          "appId": "5458740",
+          "categories": [
+            "Single-player",
+            "Multi-player",
+            "Co-op",
+            "Online Co-op",
+            "Steam Achievements",
+            "Adjustable Text Size",
+            "Camera Comfort",
+            "Custom Volume Controls"
+          ],
+          "chinaBilibiliValue": "多人协作循环可形成主播组队、挑战局和高密度切片，并以简中社区运营承接B站反馈。",
+          "chinaDemandEvidence": "Build your own data center, from a single garage rack to a hall full of cutting-edge hardware. Wire power, cooling and network by hand, keep machines running, develop products, mine crypto, launch your own AI platform or rent out computing power. Solo or in online co-op with up to three friends. From a single rack in a garage to a hall full of the latest hardware DataCenter Tycoon is a first-person tycoon game about running your own data center. You start with a single server rack in a garage. Every rack you place, every GPU you install and every cable you lay is your own work, and each one earns the money for the next. Grow the operation until you're making millions and everything runs on its own. Build it by hand Place your server racks. Fit them with CPUs, GPUs, memory and power supplies. Power everything and keep it cool. Run power cables, coolant hoses and network lines yourself, using distributors and junctions to keep the aisles tidy. Run an AI company Plan AI products in Agent Ops, put your racks to work on them and take them live. Train your own model generations and launch your own AI platform, mine crypto or rent out your computing power. Grow your business: more racks, better hardware, bigger locations. Keep it running Generators break down and networks drop out, and it's up to you to get everything back online. Hire staff and automate maintenance. Better with friends Play solo or invite up to three friends in online co-op. Split the work: one manages the hardware, another keeps an eye on the money, and in between there's coffee. Join the development journey on Discord! DataCenter Tycoon is in active development, and we want to build it together with you. Join our Discord to sign up for playtests, share feedback and bug reports, and pitch your own ideas for new hardware, features and mechanics. Every suggestion gets read, and the best ones end up in the game. From a single rack in a garage to a hall full of the latest hardware DataCenter Tycoon is a first-person tycoon game about running your own data center. You start with a single server rack in a garage. Every rack you place, every GPU you install and every cable you lay is your own work, and each one earns the money for the next. Grow the operation until you're making millions and everything runs on its own. Build it by hand Place your server racks. Fit them with CPUs, GPUs, memory and power supplies. Power everything and keep it cool. Run power cables, coolant hoses and network lines yourself, using distributors and junctions to keep the aisles tidy. Run an AI company Plan AI products in Agent Ops, put your racks to work on them and take them live. Train your own model generations and launch your own AI platform, mine crypto or rent out your computing power. Grow your business: more racks, better hardware, bigger locations. Keep it running Generators break down and networks drop out, and it's up to you to get everything back online. Hire staff and automate maintenance. Better with friends Play solo or invite up to three friends in online co-op. Split the work: one manages the hardware, another keeps an eye on the money, and in between there's coffee. Join the development journey on Discord! DataCenter Tycoon is in active development, and we want to build it together with you. Join our Discord to sign up for playtests, share feedback and bug reports, and pitch your own ideas for new hardware, features and mechanics. Every suggestion gets read, and the best ones end up in the game. English * , French, Italian, German, Spanish - Spain, Japanese, Korean, Polish, Portuguese - Brazil, Russian, Simplified Chinese, Spanish - Latin America, Traditional Chinese, Turkish * languages with full audio support",
+          "chinaPartnerOccupied": false,
+          "comingSoon": true,
+          "contactMethods": [
+            {
+              "note": "Steam support email",
+              "type": "Email",
+              "value": "datacentertycoon@baqu.dev"
+            },
+            {
+              "note": "Steam community backup",
+              "type": "Steam",
+              "value": "https://steamcommunity.com/app/5458740/discussions/"
+            }
+          ],
+          "country": "海外",
+          "daysToRelease": 3,
+          "developers": [
+            "BaquDev"
+          ],
+          "domesticQuery": false,
+          "earlyAccess": false,
+          "genres": [
+            "Casual",
+            "Indie",
+            "Simulation",
+            "Strategy"
+          ],
+          "hasDemoSignal": true,
+          "hasDetails": true,
+          "highVisual": true,
+          "indiaTeam": false,
+          "mobileAdaptationPotential": true,
+          "movieCount": 1,
+          "narrativeHeavy": false,
+          "officialDemoEvidence": [
+            {
+              "type": "steam_demo",
+              "url": "https://store.steampowered.com/app/5458960/",
+              "value": "Steam official Demo"
+            }
+          ],
+          "officialGameplayEvidence": [],
+          "publisherOccupied": false,
+          "publishers": [
+            "BaquDev"
+          ],
+          "qualityProofs": [],
+          "recommendationCount": 0,
+          "region": "海外",
+          "releaseDate": "2026-12-10",
+          "releaseTooSoon": true,
+          "reviewText": "",
+          "score": 45,
+          "screenshotCount": 23,
+          "shortDescription": "Build your own data center, from a single garage rack to a hall full of cutting-edge hardware. Wire power, cooling and network by hand, keep machines running, develop products, mine crypto, launch your own AI platform or rent out computing power. Solo or in online co-op with up to three friends.",
+          "source": "Steam CN Popular Upcoming",
+          "steamDbUrl": "https://steamdb.info/app/5458740/",
+          "storeUrl": "https://store.steampowered.com/app/5458740/",
+          "strongData": false,
+          "strongGameplay": true,
+          "title": "DataCenter Tycoon",
+          "validatedPcHit": false,
+          "website": null
+        },
+        "expires_on": "2026-12-14"
+      }
+    },
+    {
+      "decision": "candidate",
+      "publication_tier": null,
+      "source_type": "media",
+      "project": "装备大师",
+      "steam_app_id": "5467120",
+      "dedupe_key": "steam:5467120",
+      "sourcing_lane": "indie_prelaunch",
+      "sourcing_rule_version": "sourcing-rules-v7.2.3-official-gameplay-value",
+      "matched_rules": [
+        "media_discovery",
+        "media_strict",
+        "steam_entity_matched",
+        "v7_indie/identity_and_dedupe",
+        "v7_indie/prelaunch_window",
+        "v7_indie/publisher_china_capacity_clear",
+        "v7_indie/non_narrative_product",
+        "v7_indie/non_india_team",
+        "v7_indie/official_demo_or_playtest",
+        "v7_indie/concrete_china_bilibili_value",
+        "v7_indie/overseas_china_demand",
+        "v7_2_china_joint/identity_and_dedupe",
+        "v7_2_china_joint/mature_china_partner_clear"
+      ],
+      "missing_evidence": [
+        "steam_review_summary",
+        "official_gameplay",
+        "independent_quality_proof",
+        "non_steam_business_entry"
+      ],
+      "exclusion_reasons": [],
+      "source_links": [
+        "https://www.bilibili.com/video/BV1Wb1yzcETW/",
+        "https://store.steampowered.com/app/5467120/",
+        "https://steamdb.info/app/5467120/"
+      ],
+      "steam_review_summary": {
+        "status": "unknown",
+        "text": null,
+        "recommendation_count": null,
+        "positive_reviews": null,
+        "negative_reviews": null,
+        "total_reviews": null,
+        "positive_rate": null,
+        "language": null,
+        "purchase_type": null,
+        "source_status": "steam_appdetails"
+      },
+      "ea_state": "no",
+      "visual_state": {
+        "status": "available",
+        "screenshot_count": 10,
+        "movie_count": 2
       }
     },
     {
