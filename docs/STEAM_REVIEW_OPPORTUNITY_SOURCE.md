@@ -25,11 +25,11 @@ The artifact is an evidence and decision audit. It is not a Daily report, sourci
 4. Prefilter either:
    - a catalog Early Access-tagged project with at least 1,000 summarized reviews; or
    - any project with at least 10,000 summarized reviews.
-5. Confirm every prefilter hit through the official public review endpoint with `filter=all`, `language=schinese`, `purchase_type=all`, and `review_type=all`.
+5. Confirm every prefilter hit through `https://api.steampowered.com/IUserReviewsService/GetAppReviews/v1/` with `input_json`: `appid`, `filter=0`, `languages=["schinese"]`, `day_range=365`, `cursor="*"`, `review_type=0`, `purchase_type=1`, and `num_per_page=1`. These numeric enums preserve helpful/all-review/all-purchase semantics; no API key is required.
 6. Store the official `total_positive`, `total_negative`, and `total_reviews` facts and calculate positive rate as `total_positive / total_reviews * 100`.
 7. Fetch official AppDetails/store metadata separately. Current Early Access requires both the catalog EA tag and official store/AppDetails EA state.
 
-The official review response contract is documented by [Steamworks User Reviews - Get List](https://partner.steamgames.com/doc/store/getreviews?language=english).
+The official review response contract is documented by [Steamworks IUserReviewsService](https://partner.steamgames.com/doc/webAPI/IUserReviewsService). The retired store `/appreviews` endpoint is no longer used. Read `response.query_summary` after HTTP success; there is no `success` field. Counts must be non-negative safe integers and positive plus negative must equal total; missing or invalid counts remain unknown. New evidence records `source_status=steam_user_reviews_service_v1`; historical `steam_appreviews` artifacts remain valid without rewriting them. The `steam-schinese-reviews-v1` qualification contract and thresholds are unchanged. Migration checkpoint: [Steam review API repair](checkpoints/fix-steam-reviews-service-20261209.md).
 
 ## Pure Qualification Contract
 

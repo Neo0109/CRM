@@ -151,11 +151,12 @@ async function fetchSteamOpportunityAppDetails(appId, context = {}) {
 }
 
 export function normalizeSteamReviewSummary(payload) {
-  const summary = payload?.success === 1 ? payload.query_summary : null;
-  const positiveReviews = nonNegativeInteger(summary?.total_positive);
-  const negativeReviews = nonNegativeInteger(summary?.total_negative);
-  const totalReviews = nonNegativeInteger(summary?.total_reviews);
-  if (positiveReviews === null || negativeReviews === null || totalReviews === null) {
+  const summary = payload?.response?.query_summary;
+  const positiveReviews = summary?.total_positive;
+  const negativeReviews = summary?.total_negative;
+  const totalReviews = summary?.total_reviews;
+  if (![positiveReviews, negativeReviews, totalReviews].every((count) => Number.isSafeInteger(count) && count >= 0)
+    || positiveReviews + negativeReviews !== totalReviews) {
     return unknownReviewSummary();
   }
 
@@ -168,7 +169,7 @@ export function normalizeSteamReviewSummary(payload) {
     positiveRate: totalReviews === 0 ? 0 : roundRate((positiveReviews / totalReviews) * 100),
     language: STEAM_REVIEW_LANGUAGE,
     purchaseType: STEAM_REVIEW_PURCHASE_TYPE,
-    sourceStatus: "steam_appreviews"
+    sourceStatus: "steam_user_reviews_service_v1"
   };
 }
 
@@ -402,15 +403,18 @@ function buildSteamCatalogUrl({ start, count }) {
 }
 
 function buildSteamReviewUrl(appId) {
-  const url = new URL(`https://store.steampowered.com/appreviews/${encodeURIComponent(String(appId))}`);
-  url.searchParams.set("json", "1");
-  url.searchParams.set("filter", "all");
-  url.searchParams.set("language", STEAM_REVIEW_LANGUAGE);
-  url.searchParams.set("day_range", "365");
-  url.searchParams.set("cursor", "*");
-  url.searchParams.set("review_type", "all");
-  url.searchParams.set("purchase_type", STEAM_REVIEW_PURCHASE_TYPE);
-  url.searchParams.set("num_per_page", "1");
+  const url = new URL("https://api.steampowered.com/IUserReviewsService/GetAppReviews/v1/");
+  // Service parameters are numeric enums, not the retired appreviews strings.
+  url.searchParams.set("input_json", JSON.stringify({
+    appid: Number(appId),
+    filter: 0,
+    languages: [STEAM_REVIEW_LANGUAGE],
+    day_range: 365,
+    cursor: "*",
+    review_type: 0,
+    purchase_type: 1,
+    num_per_page: 1
+  }));
   return url.toString();
 }
 
