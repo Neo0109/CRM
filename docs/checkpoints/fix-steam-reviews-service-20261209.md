@@ -9,13 +9,17 @@ Restore independent Steam review collection and verified create-only delivery wi
 - Official migration documentation: https://partner.steamgames.com/doc/webAPI/IUserReviewsService
 - Old endpoint redirects to Steam homepage; new endpoint returned JSON for 570 and 1174180 with schinese/all-purchase counts.
 
+- Red phase: migration regressions 3 failed / 1 passed on ce77d42b.
+- Green phase: source plus migration regressions 16/16 passed after adapter/provenance migration.
+- New service provenance accepted by artifact validator/schema; legacy artifacts remain valid.
+
 ## Remaining
-- Red/green migration tests, source adapter and provenance compatibility.
+- Full focused and repository verification.
 - Focused and full verification, exact-head review, PR/merge/deployment.
 - Independent workflow full scan and strict successful receipt.
 
 ## Next Action
-Commit migration regressions and confirm they fail against the current source.
+Run the full Steam/Daily/verification suites on the remote branch snapshot.
 
 ## Git Status
 Remote API branch codex/fix-steam-reviews-service-20261209. No main writes or local business checkout edits.
