@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
+import Ajv2020 from "ajv/dist/2020.js";
+import addFormats from "ajv-formats";
 import { collectSteamReviewOpportunities, fetchSteamReviewSummary, normalizeSteamReviewSummary, parseSteamCatalogPage } from "../jobs/steam_review_opportunity_source.mjs";
 import { buildSteamReviewOpportunityArtifact, validateSteamReviewOpportunityArtifact } from "../jobs/steam_review_opportunity_artifact.mjs";
 
@@ -65,12 +67,22 @@ describe("Steam GetAppReviews migration", () => {
       ["1002", null], ["1003", "ea_mobile_high_traction"], ["1004", "china_heat_ops"], ["1005", "china_heat_ops"]
     ]);
     const artifact = buildSteamReviewOpportunityArtifact({ reportDate: "2026-12-09", generatedAt: "2026-12-09T21:00:00+08:00", collection });
+    const ajv = new Ajv2020({ allErrors: true, strict: false });
+    addFormats(ajv);
+    const schema = JSON.parse(readFileSync(new URL("../../schemas/steam_review_opportunities.schema.json", import.meta.url), "utf8"));
+    const validateSchema = ajv.compile(schema);
+    assert.equal(validateSchema(artifact), true, JSON.stringify(validateSchema.errors));
     const validation = validateSteamReviewOpportunityArtifact(artifact);
     assert.equal(validation.ok, true, JSON.stringify(validation));
     assert.equal(artifact.opportunities[0].steam_review_summary.source_status, "steam_user_reviews_service_v1");
     const historical = structuredClone(artifact);
     for (const item of historical.opportunities) item.steam_review_summary.source_status = "steam_appreviews";
     assert.equal(validateSteamReviewOpportunityArtifact(historical).ok, true);
+    assert.equal(validateSchema(historical), true, JSON.stringify(validateSchema.errors));
+    const unsupported = structuredClone(artifact);
+    unsupported.opportunities[0].steam_review_summary.source_status = "catalog_prefilter";
+    assert.equal(validateSchema(unsupported), false);
+    assert.throws(() => validateSteamReviewOpportunityArtifact(unsupported), /official Steam review source_status/);
   });
 
   it("keeps collection incomplete when the service returns missing evidence", async () => {
