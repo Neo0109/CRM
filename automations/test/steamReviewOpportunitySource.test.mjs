@@ -100,16 +100,18 @@ describe("Steam simplified-Chinese review opportunity source", () => {
     const summary = await fetchSteamReviewSummary("1003", {
       fetchJsonImpl: async (url) => {
         requestedUrl = new URL(url);
-        return fixture.review_responses["1003"];
+        return { response: { query_summary: fixture.review_responses["1003"].query_summary } };
       }
     });
 
-    assert.equal(requestedUrl.pathname, "/appreviews/1003");
-    assert.equal(requestedUrl.searchParams.get("json"), "1");
-    assert.equal(requestedUrl.searchParams.get("filter"), "all");
-    assert.equal(requestedUrl.searchParams.get("language"), "schinese");
-    assert.equal(requestedUrl.searchParams.get("purchase_type"), "all");
-    assert.equal(requestedUrl.searchParams.get("review_type"), "all");
+    assert.equal(requestedUrl.origin, "https://api.steampowered.com");
+    assert.equal(requestedUrl.pathname, "/IUserReviewsService/GetAppReviews/v1/");
+    const params = JSON.parse(requestedUrl.searchParams.get("input_json"));
+    assert.equal(params.appid, 1003);
+    assert.equal(params.filter, 0);
+    assert.deepEqual(params.languages, ["schinese"]);
+    assert.equal(params.purchase_type, 1);
+    assert.equal(params.review_type, 0);
     assert.equal(summary.positiveReviews, 800);
     assert.equal(summary.negativeReviews, 200);
     assert.equal(summary.totalReviews, 1000);
@@ -135,7 +137,7 @@ describe("Steam simplified-Chinese review opportunity source", () => {
           if (calls === 1) error.retryAfterMs = 500;
           throw error;
         }
-        return fixture.review_responses["1003"];
+        return { response: { query_summary: fixture.review_responses["1003"].query_summary } };
       }
     });
 
