@@ -176,7 +176,9 @@ function validateOpportunity(opportunity, errors) {
     }
     if (review.language !== "schinese") errors.push(`${label}: available review language must be schinese`);
     if (review.purchase_type !== "all") errors.push(`${label}: available review purchase_type must be all`);
-    if (review.source_status !== "steam_appreviews") errors.push(`${label}: available reviews must use steam_appreviews source_status`);
+    if (!["steam_appreviews", "steam_user_reviews_service_v1"].includes(review.source_status)) {
+      errors.push(`${label}: available reviews must use an official Steam review source_status`);
+    }
   } else if (["positive_reviews", "negative_reviews", "total_reviews", "positive_rate"].some((key) => review[key] !== null)) {
     errors.push(`${label}: unknown review metrics must remain null`);
   }
