@@ -253,7 +253,7 @@ V6.8 was the temporary publication boundary before V7.0 activation. It remains d
 
 - Page through public Steam PC/Windows catalog results in the simplified-Chinese China storefront context; dedupe by AppID and record whether the reported catalog end was reached.
 - Use the localized catalog review summary only to prefilter official lookups. It is never qualification evidence.
-- Confirm positive, negative, and total review counts through the official `appreviews/<appid>` summary with `language=schinese` and `purchase_type=all`; calculate positive rate from the raw counts.
+- Confirm positive, negative, and total review counts through the official `IUserReviewsService/GetAppReviews/v1` summary (`response.query_summary`) with `input_json.languages=["schinese"]` and `input_json.purchase_type=1` (all purchases); calculate positive rate from the raw counts.
 - Treat current Early Access as confirmed only when both the catalog EA tag and official AppDetails/store state say EA.
 - Preserve every prefilter decision in `data/steam_review_opportunities/YYYY-MM-DD.json` under `schemas/steam_review_opportunities.schema.json` with no cap or truncation.
 - Keep unknown official evidence `null`, mark bounded or failed collection `scan_complete=false`, and never synchronize this artifact to CRM.
