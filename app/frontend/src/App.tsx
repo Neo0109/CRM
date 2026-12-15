@@ -1,4 +1,4 @@
-import { Activity, ArrowDownToLine, Bot, FileJson, FileSpreadsheet, ListChecks, LogOut, Menu, MessageSquareText, Newspaper, RefreshCw, TableProperties, TrendingUp } from "lucide-react";
+import { Activity, ArrowDownToLine, Bot, LayoutGrid, FileJson, FileSpreadsheet, ListChecks, LogOut, Menu, MessageSquareText, Newspaper, RefreshCw, TableProperties, TrendingUp } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { clearAccessToken, excelExportUrl, fetchAutomationDiagnostics, fetchLeads, fetchRadar, fetchSourcingLearning, fetchSteamTrends, getAccessDisplayName, hasSavedCredentials, loginToCrm, syncLatestReport, updateLead } from "./api";
 import { AssistantPage } from "./AssistantPage";
@@ -6,6 +6,7 @@ import type { AssistantResultReviewTarget } from "./assistantQuality";
 import { AutomationDiagnosticsPage } from "./AutomationDiagnosticsPage";
 import { CalendarLauncher } from "./CalendarLauncher";
 import { CommunicationFollowUpPage } from "./CommunicationFollowUpPage";
+import { BoardPage } from "./features/board";
 import { LeadsView } from "./features/leads";
 import type { LeadReviewTarget } from "./features/leads/leadReviewTarget";
 import { RadarPage } from "./features/radar";
@@ -20,9 +21,10 @@ import { getDailyPhilosophyQuote } from "./dailyPhilosophyQuote";
 import { productVersionLabel } from "./productVersion";
 import type { AutomationDiagnostics, Lead, RadarReport, SourcingLearningReport, SteamTrendReport } from "./types";
 
-type View = "leads" | "follow-up" | "vision" | "assistant" | "radar" | "steam" | "diagnostics" | "settings";
+type View = "board" | "leads" | "follow-up" | "vision" | "assistant" | "radar" | "steam" | "diagnostics" | "settings";
 
 const viewLabels: Record<View, string> = {
+  board: "看板",
   leads: "Leads Review",
   "follow-up": "沟通跟进",
   vision: "月度视野表",
@@ -34,7 +36,7 @@ const viewLabels: Record<View, string> = {
 };
 
 export default function App() {
-  const [view, setView] = useState<View>("leads");
+  const [view, setView] = useState<View>("board");
   const reviewTargetRequestId = useRef(0);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [leads, setLeads] = useState<Lead[]>([]);
@@ -187,7 +189,7 @@ export default function App() {
   }
 
   function refreshCurrentView() {
-    if (view === "leads") void reload("force");
+    if (view === "leads" || view === "board") void reload("force");
     if (view === "follow-up") void reload(false);
     if (view === "assistant") void reload(false);
     if (view === "radar") void loadRadar();
@@ -218,7 +220,7 @@ export default function App() {
     setRadarLoading(false);
     setSteamLoading(false);
     setDiagnosticsLoading(false);
-    setView("leads");
+    setView("board");
     setMobileNavOpen(false);
     setError(null);
   }
@@ -249,6 +251,7 @@ export default function App() {
         </button>
         <div className="actions" id="mobile-nav-panel" data-mobile-open={mobileNavOpen}>
           <div className="nav-group">
+            <button className={`tab-button ${view === "board" ? "active" : ""}`} onClick={() => switchView("board")}><LayoutGrid size={16} />看板</button>
             <button className={`tab-button ${view === "leads" ? "active" : ""}`} onClick={() => switchView("leads")}><ListChecks size={16} />Leads Review</button>
             <button className={`tab-button ${view === "follow-up" ? "active" : ""}`} onClick={() => switchView("follow-up")}><MessageSquareText size={16} />沟通跟进</button>
             <button className={`tab-button ${view === "vision" ? "active" : ""}`} onClick={() => switchView("vision")}><TableProperties size={16} />月度视野表</button>
@@ -276,7 +279,7 @@ export default function App() {
       {status && <div className="notice">{status}</div>}
       {error && <div className="notice error">{error}</div>}
 
-      {view === "leads" ? <LeadsView
+      {view === "board" ? <BoardPage leads={leads} loading={loading} onLeadPatch={handleLeadPatch} /> : view === "leads" ? <LeadsView
         leads={leads}
         loading={loading}
         displayName={displayName}

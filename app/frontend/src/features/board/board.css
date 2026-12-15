@@ -1,0 +1,61 @@
+/* 项目看板（PR-D2）。只用 design-tokens.css 里的变量。 */
+.board-page { display: flex; flex-direction: column; gap: 14px; }
+.board-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.board-chip { border: 1px solid var(--border-default); background: var(--surface-card); color: var(--text-secondary); border-radius: var(--radius-pill); padding: 6px 14px; font: inherit; cursor: pointer; }
+.board-chip b { color: var(--text-primary); margin-left: 6px; font-weight: 600; }
+.board-chip.active { background: var(--text-primary); border-color: var(--text-primary); color: var(--text-inverse); }
+.board-chip.active b { color: var(--text-inverse); }
+.board-cover-toggle { display: inline-flex; align-items: center; gap: 6px; color: var(--text-secondary); font-size: 13px; margin-left: 4px; }
+.board-search { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--border-default); background: var(--surface-card); border-radius: var(--radius-control); padding: 6px 10px; color: var(--text-tertiary); }
+.board-search input { border: 0; outline: 0; background: transparent; font: inherit; color: var(--text-primary); width: 220px; }
+.board-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 18px; }
+.board-card { background: var(--surface-card); border: 1px solid var(--border-default); border-radius: var(--radius-panel); overflow: hidden; display: flex; flex-direction: column; cursor: pointer; transition: box-shadow .15s, transform .15s; }
+.board-card:hover, .board-card:focus-visible { box-shadow: var(--shadow-elevated); transform: translateY(-2px); outline: none; }
+.board-card-cover { position: relative; aspect-ratio: 460 / 215; background: var(--surface-muted); }
+.board-cover { width: 100%; height: 100%; object-fit: cover; display: block; }
+.board-cover-placeholder { display: grid; place-items: center; font-size: 34px; font-weight: 700; color: var(--text-tertiary); background: var(--surface-muted); width: 100%; height: 100%; }
+.board-bucket, .board-priority { position: absolute; top: 10px; padding: 3px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; }
+.board-bucket { left: 10px; background: var(--surface-card-strong); color: var(--text-primary); }
+.board-bucket.bucket-推进池 { background: var(--bucket-push-bg); color: var(--bucket-push-text); }
+.board-bucket.bucket-跟进中, .board-bucket.bucket-测试中 { background: var(--bucket-follow-bg); color: var(--bucket-follow-text); }
+.board-bucket.bucket-观察池 { background: var(--bucket-watch-bg); color: var(--bucket-watch-text); }
+.board-priority { right: 10px; background: var(--accent-pink); color: var(--text-inverse); }
+.board-card-body { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 7px; flex: 1; }
+.board-card-title { margin: 0; font-size: 15px; font-weight: 700; color: var(--text-primary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.board-card-team { margin: 0; font-size: 12px; color: var(--text-secondary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.board-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+.board-tags span { font-size: 11px; padding: 2px 7px; border-radius: 4px; background: var(--surface-muted); color: var(--text-slate); }
+.board-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.board-facts div { background: var(--surface-muted); border-radius: 6px; padding: 6px 8px; min-width: 0; }
+.board-facts small { display: block; font-size: 11px; color: var(--text-secondary); }
+.board-facts b { font-size: 13px; color: var(--text-primary); display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.board-facts b.good { color: var(--status-success-text); }
+.board-facts b.muted { color: var(--text-tertiary); }
+.board-checks { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12px; }
+.board-checks .yes { color: var(--status-success-text); }
+.board-checks .no { color: var(--status-danger-text); }
+.board-checks .unknown { color: var(--text-tertiary); }
+.board-card-foot { margin-top: auto; padding-top: 7px; border-top: 1px dashed var(--border-default); display: flex; gap: 10px; font-size: 12px; color: var(--text-secondary); min-width: 0; }
+.board-next { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-primary); }
+.board-empty { color: var(--text-secondary); padding: 40px 0; text-align: center; }
+.board-more { display: flex; justify-content: center; padding: 8px 0 24px; }
+.board-drawer-mask { position: fixed; inset: 0; background: var(--overlay-backdrop); z-index: 60; }
+.board-drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(560px, 100%); background: var(--surface-card); z-index: 61; overflow-y: auto; display: flex; flex-direction: column; box-shadow: var(--shadow-overlay); }
+.board-drawer-close { position: absolute; right: 12px; top: 12px; width: 32px; height: 32px; border-radius: 50%; border: 0; background: var(--overlay-backdrop); color: var(--text-inverse); display: grid; place-items: center; cursor: pointer; z-index: 1; }
+.board-drawer-cover { width: 100%; aspect-ratio: 460 / 215; object-fit: cover; display: block; }
+.board-drawer-body { padding: 18px 22px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+.board-drawer-body h2 { margin: 0; font-size: 20px; }
+.board-shots { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.board-shots img { width: 100%; border-radius: 6px; display: block; }
+.board-kv { width: 100%; border-collapse: collapse; font-size: 13px; }
+.board-kv td { padding: 6px 0; border-bottom: 1px solid var(--border-default); vertical-align: top; }
+.board-kv td:first-child { color: var(--text-secondary); width: 110px; }
+.board-drawer-section h4 { margin: 0 0 8px; font-size: 13px; color: var(--text-secondary); }
+.board-store-link { display: inline-flex; align-items: center; gap: 4px; margin-top: 8px; font-size: 13px; color: var(--action-primary); }
+.board-drawer-actions { position: sticky; bottom: 0; background: var(--surface-card); border-top: 1px solid var(--border-default); padding: 12px 22px; }
+@media (max-width: 720px) {
+  .board-search { margin-left: 0; width: 100%; }
+  .board-search input { width: 100%; }
+  .board-grid { grid-template-columns: 1fr; }
+  .board-drawer-body { padding: 14px 16px; }
+}
