@@ -59,3 +59,15 @@
   .board-grid { grid-template-columns: 1fr; }
   .board-drawer-body { padding: 14px 16px; }
 }
+
+/* 顶部「新增」菜单与「数据」二级切换（PR-D3） */
+.plus-menu { position: relative; margin-left: auto; }
+.plus-menu-panel { position: absolute; right: 0; top: calc(100% + 6px); min-width: 160px; display: flex; flex-direction: column; gap: 2px; padding: 6px; background: var(--surface-card); border: 1px solid var(--border-default); border-radius: var(--radius-control); box-shadow: var(--shadow-elevated); z-index: 40; }
+.plus-menu-panel[data-open="false"] { display: none; }
+.plus-menu-panel .ghost-button { justify-content: flex-start; width: 100%; }
+.data-subnav { display: flex; flex-wrap: wrap; gap: 5px; padding: 4px 0; }
+@media (max-width: 720px) {
+  .plus-menu { margin-left: 0; width: 100%; }
+  .plus-menu-trigger { width: 100%; justify-content: center; }
+  .plus-menu-panel { position: static; box-shadow: none; margin-top: 6px; }
+}

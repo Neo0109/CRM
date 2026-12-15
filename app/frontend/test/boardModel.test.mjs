@@ -61,3 +61,19 @@ describe("board model", () => {
     assert.match(readFileSync(new URL("../src/main.tsx", import.meta.url), "utf8"), /features\/board\/board\.css/);
   });
 });
+
+describe("app shell navigation (PR-D3)", () => {
+  const app = readFileSync(new URL("../src/App.tsx", import.meta.url), "utf8");
+  it("shows four primary tabs plus a 新增 menu", () => {
+    for (const label of ["看板", "沟通跟进", "月度视野表", "数据"]) assert.match(app, new RegExp(`/>${label}</button>`));
+    assert.match(app, /className="plus-menu"/);
+    assert.match(app, /<ManualLeadLauncher\s+visible\s+variant="menu"/);
+  });
+  it("groups Steam trends, radar, diagnostics and the old list under 数据", () => {
+    assert.match(app, /const dataViews: View\[\] = \["steam", "radar", "diagnostics", "leads"\]/);
+    assert.match(app, /className="data-subnav"/);
+  });
+  it("drops the daily quote from the header", () => {
+    assert.doesNotMatch(app, /getDailyPhilosophyQuote|hero-subtitle/);
+  });
+});

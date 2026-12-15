@@ -1,4 +1,4 @@
-import { Activity, ArrowDownToLine, Bot, LayoutGrid, FileJson, FileSpreadsheet, ListChecks, LogOut, Menu, MessageSquareText, Newspaper, RefreshCw, TableProperties, TrendingUp } from "lucide-react";
+import { Activity, ArrowDownToLine, BarChart3, Bot, LayoutGrid, Plus, FileJson, FileSpreadsheet, ListChecks, LogOut, Menu, MessageSquareText, Newspaper, RefreshCw, TableProperties, TrendingUp } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { clearAccessToken, excelExportUrl, fetchAutomationDiagnostics, fetchLeads, fetchRadar, fetchSourcingLearning, fetchSteamTrends, getAccessDisplayName, hasSavedCredentials, loginToCrm, syncLatestReport, updateLead } from "./api";
 import { AssistantPage } from "./AssistantPage";
@@ -17,15 +17,16 @@ import { SettingsPage } from "./SettingsPage";
 import { SteamTrendsPage } from "./SteamTrendsPage";
 import { WeeklyReportLauncher } from "./WeeklyReportLauncher";
 import bilibiliLogo from "./assets/bilibili-game-logo.png";
-import { getDailyPhilosophyQuote } from "./dailyPhilosophyQuote";
 import { productVersionLabel } from "./productVersion";
 import type { AutomationDiagnostics, Lead, RadarReport, SourcingLearningReport, SteamTrendReport } from "./types";
 
 type View = "board" | "leads" | "follow-up" | "vision" | "assistant" | "radar" | "steam" | "diagnostics" | "settings";
 
+const dataViews: View[] = ["steam", "radar", "diagnostics", "leads"];
+
 const viewLabels: Record<View, string> = {
   board: "看板",
-  leads: "Leads Review",
+  leads: "旧列表",
   "follow-up": "沟通跟进",
   vision: "月度视野表",
   assistant: "线索助手",
@@ -58,6 +59,7 @@ export default function App() {
   const [diagnosticsLoading, setDiagnosticsLoading] = useState(false);
   const [leadReviewTarget, setLeadReviewTarget] = useState<LeadReviewTarget | null>(null);
   const [visionRefreshKey, setVisionRefreshKey] = useState(0);
+  const [plusOpen, setPlusOpen] = useState(false);
 
   useEffect(() => {
     if (!isAuthenticated) {
@@ -180,6 +182,7 @@ export default function App() {
   function switchView(nextView: View) {
     setView(nextView);
     setMobileNavOpen(false);
+    setPlusOpen(false);
   }
 
   function handleAssistantReviewLead(target: AssistantResultReviewTarget) {
@@ -229,16 +232,15 @@ export default function App() {
     return <LoginPage error={loginError} loading={loginPending} onLogin={handleLogin} />;
   }
 
-  const dailyQuote = getDailyPhilosophyQuote();
+  const inDataGroup = dataViews.includes(view);
 
   return (
-    <main className={`app-shell ${view === "leads" || view === "assistant" ? "has-manual-floating-action" : ""}`}>
+    <main className="app-shell">
       <header className="topbar">
         <div className="hero-copy">
           <span className="brand-mark"><img src={bilibiliLogo} alt="bilibili" /></span>
           <p className="eyebrow" data-brand-label={productVersionLabel}>{productVersionLabel}</p>
           <h1>BD 决策工作台</h1>
-          <p className="hero-subtitle">{dailyQuote}</p>
         </div>
         <button
           className="mobile-menu-button"
@@ -252,13 +254,16 @@ export default function App() {
         <div className="actions" id="mobile-nav-panel" data-mobile-open={mobileNavOpen}>
           <div className="nav-group">
             <button className={`tab-button ${view === "board" ? "active" : ""}`} onClick={() => switchView("board")}><LayoutGrid size={16} />看板</button>
-            <button className={`tab-button ${view === "leads" ? "active" : ""}`} onClick={() => switchView("leads")}><ListChecks size={16} />Leads Review</button>
             <button className={`tab-button ${view === "follow-up" ? "active" : ""}`} onClick={() => switchView("follow-up")}><MessageSquareText size={16} />沟通跟进</button>
             <button className={`tab-button ${view === "vision" ? "active" : ""}`} onClick={() => switchView("vision")}><TableProperties size={16} />月度视野表</button>
-            <button className={`tab-button ${view === "assistant" ? "active" : ""}`} onClick={() => switchView("assistant")}><Bot size={16} />线索助手</button>
-            <button className={`tab-button ${view === "radar" ? "active" : ""}`} onClick={() => switchView("radar")}><Newspaper size={16} />行业雷达</button>
-            <button className={`tab-button ${view === "steam" ? "active" : ""}`} onClick={() => switchView("steam")}><TrendingUp size={16} />Steam 趋势</button>
-            <button className={`tab-button ${view === "diagnostics" ? "active" : ""}`} onClick={() => switchView("diagnostics")}><Activity size={16} />自动化诊断</button>
+            <button className={`tab-button ${inDataGroup ? "active" : ""}`} onClick={() => switchView(inDataGroup ? view : "steam")}><BarChart3 size={16} />数据</button>
+            <div className="plus-menu">
+              <button className="primary-button plus-menu-trigger" type="button" aria-expanded={plusOpen} onClick={() => setPlusOpen((open) => !open)}><Plus size={16} />新增</button>
+              <div className="plus-menu-panel" role="menu" data-open={plusOpen}>
+                <ManualLeadLauncher visible variant="menu" onOpened={() => setPlusOpen(false)} />
+                <button className="ghost-button" type="button" role="menuitem" onClick={() => switchView("assistant")}><Bot size={16} />线索助手</button>
+              </div>
+            </div>
           </div>
           <div className="nav-section-label">数据操作</div>
           <div className="nav-group nav-tools">
@@ -276,6 +281,13 @@ export default function App() {
         </div>
       </header>
 
+      {inDataGroup && <nav className="data-subnav" aria-label="数据">
+        <button className={`tab-button ${view === "steam" ? "active" : ""}`} onClick={() => switchView("steam")}><TrendingUp size={16} />Steam 趋势</button>
+        <button className={`tab-button ${view === "radar" ? "active" : ""}`} onClick={() => switchView("radar")}><Newspaper size={16} />行业雷达</button>
+        <button className={`tab-button ${view === "diagnostics" ? "active" : ""}`} onClick={() => switchView("diagnostics")}><Activity size={16} />自动化诊断</button>
+        <button className={`tab-button ${view === "leads" ? "active" : ""}`} onClick={() => switchView("leads")}><ListChecks size={16} />旧列表</button>
+      </nav>}
+
       {status && <div className="notice">{status}</div>}
       {error && <div className="notice error">{error}</div>}
 
@@ -292,7 +304,6 @@ export default function App() {
         onLeadUpdated={handleInteractionLeadUpdated}
         onReloadLeads={() => reload(false)}
       /> : view === "vision" ? <MonthlyVisionPage leads={leads} refreshKey={visionRefreshKey} onStatus={setStatus} /> : view === "assistant" ? <AssistantPage onImported={() => reload(false)} onReviewLead={handleAssistantReviewLead} onStatus={setStatus} /> : view === "radar" ? <RadarPage radar={radar} loading={radarLoading} error={radarError} onDateChange={(date) => void loadRadar(date)} /> : view === "steam" ? <SteamTrendsPage report={steamTrends} loading={steamLoading} error={steamError} onDateChange={(date) => void loadSteamTrends(date)} /> : view === "diagnostics" ? <AutomationDiagnosticsPage diagnostics={diagnostics} loading={diagnosticsLoading} onDateChange={(date) => void loadDiagnostics(date)} sourcingLearning={sourcingLearning} /> : <SettingsPage onStatus={setStatus} />}
-      <ManualLeadLauncher visible={view === "leads" || view === "assistant"} />
     </main>
   );
 }
