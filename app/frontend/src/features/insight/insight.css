@@ -1,0 +1,62 @@
+/* 行业 Insight 页和看板「今日要点」条。只用 design-tokens.css 里的变量。 */
+.insight-page { display: flex; flex-direction: column; gap: 16px; }
+.insight-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; }
+.insight-head h2 { margin: 2px 0 0; font-size: 22px; }
+.insight-empty { color: var(--text-secondary); padding: 24px 0; text-align: center; }
+.insight-source-note { display: flex; gap: 8px; align-items: flex-start; font-size: 13px; color: var(--status-warning-text); background: var(--status-warning-bg); border-radius: var(--radius-control); padding: 8px 12px; }
+.insight-briefing h3, .insight-weekly h3, .insight-calendar h3 { display: flex; align-items: center; gap: 6px; margin: 0 0 10px; font-size: 15px; }
+.insight-briefing ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+.insight-brief-card { background: var(--surface-card); border: 1px solid var(--border-default); border-left: 3px solid var(--accent-pink); border-radius: var(--radius-panel); padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
+.insight-brief-card strong { font-size: 15px; color: var(--text-primary); }
+.insight-brief-card p { margin: 0; font-size: 13px; line-height: 1.65; color: var(--text-secondary); }
+.insight-brief-card .insight-bd { color: var(--text-primary); background: var(--surface-muted); border-radius: 6px; padding: 8px 10px; }
+.insight-refs { display: flex; flex-wrap: wrap; gap: 6px; }
+.insight-refs a { font-size: 12px; color: var(--action-primary); text-decoration: none; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.insight-refs a::before { content: "↳ "; color: var(--text-tertiary); }
+.insight-weekly { background: var(--surface-card); border: 1px solid var(--border-default); border-radius: var(--radius-panel); padding: 14px 16px; }
+.insight-weekly ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; }
+.insight-weekly p { margin: 2px 0 0; font-size: 13px; color: var(--text-secondary); line-height: 1.6; }
+.insight-watch { margin-top: 10px !important; }
+.insight-layout { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 18px; align-items: start; }
+.insight-feed { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.insight-filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.insight-filters .board-chip:disabled { opacity: .45; cursor: default; }
+.insight-group h3 { margin: 4px 0 8px; font-size: 14px; color: var(--text-secondary); }
+.insight-group { display: flex; flex-direction: column; gap: 10px; }
+.insight-item { background: var(--surface-card); border: 1px solid var(--border-default); border-radius: var(--radius-panel); padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; scroll-margin-top: 80px; }
+.insight-item:target { box-shadow: 0 0 0 2px var(--accent-pink); }
+.insight-item-head { display: flex; gap: 8px; align-items: baseline; }
+.insight-item-head a, .insight-item-head strong { font-size: 14px; font-weight: 700; color: var(--text-primary); text-decoration: none; line-height: 1.45; }
+.insight-item-head a:hover { color: var(--action-primary); }
+.insight-impact { flex: none; font-size: 11px; font-weight: 700; border-radius: 4px; padding: 1px 6px; background: var(--surface-muted); color: var(--text-secondary); }
+.insight-impact.impact-高 { background: var(--accent-pink); color: var(--text-inverse); }
+.insight-impact.impact-中 { background: var(--bucket-follow-bg); color: var(--bucket-follow-text); }
+.insight-summary { margin: 0; font-size: 13px; color: var(--text-secondary); line-height: 1.6; }
+.insight-comment { margin: 0; font-size: 13px; color: var(--text-primary); line-height: 1.65; }
+.insight-comment b { font-size: 11px; color: var(--accent-pink); border: 1px solid var(--accent-pink); border-radius: 4px; padding: 0 4px; margin-right: 6px; }
+.insight-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 12px; color: var(--text-tertiary); }
+.insight-entity { background: var(--surface-muted); color: var(--text-slate); border-radius: 4px; padding: 1px 6px; }
+.insight-meta a { color: var(--text-tertiary); display: inline-flex; margin-left: auto; }
+.insight-calendar { position: sticky; top: 16px; background: var(--surface-card); border: 1px solid var(--border-default); border-radius: var(--radius-panel); padding: 14px 16px; }
+.insight-calendar ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.insight-calendar li { display: grid; grid-template-columns: 74px 1fr; gap: 8px; font-size: 13px; }
+.insight-calendar time { color: var(--accent-pink); font-weight: 600; }
+.insight-calendar a, .insight-calendar span { color: var(--text-primary); text-decoration: none; }
+.insight-calendar small { display: block; color: var(--text-tertiary); font-size: 12px; margin-top: 2px; }
+.insight-strip { background: var(--surface-card); border: 1px solid var(--border-default); border-left: 3px solid var(--accent-pink); border-radius: var(--radius-panel); padding: 10px 14px; margin-bottom: 14px; }
+.insight-strip-head { display: flex; align-items: center; gap: 10px; }
+.insight-strip-head strong { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; }
+.insight-strip-date { font-size: 12px; color: var(--text-tertiary); }
+.insight-strip-link { margin-left: auto; border: 0; background: transparent; color: var(--action-primary); font: inherit; font-size: 13px; cursor: pointer; }
+.insight-strip-toggle { border: 0; background: transparent; color: var(--text-secondary); cursor: pointer; display: grid; place-items: center; }
+.insight-strip ol { margin: 8px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; line-height: 1.55; }
+.insight-strip li b { color: var(--text-primary); margin-right: 8px; }
+.insight-strip li span { color: var(--text-secondary); }
+@media (max-width: 900px) {
+  .insight-layout { grid-template-columns: 1fr; }
+  .insight-calendar { position: static; }
+}
+@media (max-width: 720px) {
+  .insight-briefing ol { grid-template-columns: 1fr; }
+  .insight-strip li span { display: block; }
+}
