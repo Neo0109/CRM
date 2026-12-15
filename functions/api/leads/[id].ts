@@ -1,4 +1,4 @@
-import { buildDecisionEvent, writeDecisionEvent } from "../../_lib/sourcingLearning";
+import { buildDecisionEvent, parseDecisionChangeSource, writeDecisionEvent } from "../../_lib/sourcingLearning";
 import { getAccessUser, json, readLeads, writeLeads, type Lead, type PagesContext } from "../../_lib/crm";
 
 export const onRequestPatch = async ({ request, env, params }: PagesContext) => {
@@ -15,7 +15,8 @@ export const onRequestPatch = async ({ request, env, params }: PagesContext) => 
 
     const before = leads[index];
     const updated = { ...before, ...patch, id: before.id, first_seen: before.first_seen };
-    const learningEvent = buildDecisionEvent(before, updated, actor);
+    const changeSource = parseDecisionChangeSource(request.headers.get("x-crm-change-source"));
+    const learningEvent = buildDecisionEvent(before, updated, actor, undefined, changeSource);
     await writeLeads(env, [updated]);
     if (learningEvent) {
       try {

@@ -3,7 +3,8 @@ import { describe, it } from "node:test";
 import {
   buildDecisionEvent,
   buildSourcingLearningReport,
-  decisionEventPrefix
+  decisionEventPrefix,
+  parseDecisionChangeSource
 } from "../functions/_lib/sourcingLearning.ts";
 
 function lead(overrides = {}) {
@@ -309,5 +310,28 @@ describe("buildSourcingLearningReport", () => {
       "backfill"
     ]);
     assert.match(belowTarget.learning_note, /收紧产生误判的规则/);
+  });
+});
+
+describe("rule cleanup decision events", () => {
+  it("defaults to manual and only accepts rule_cleanup from the header", () => {
+    assert.equal(parseDecisionChangeSource(null), "manual");
+    assert.equal(parseDecisionChangeSource("anything"), "manual");
+    assert.equal(parseDecisionChangeSource(" Rule_Cleanup "), "rule_cleanup");
+  });
+
+  it("records rule cleanup events but leaves them out of the learning report", () => {
+    const dropped = lead({ bucket: "淘汰池", stage: "rejected", review_status: "已淘汰", drop_reason: "V8：中国热度通道只看 2 年内发售" });
+    const manual = buildDecisionEvent(lead({ id: "manual-1" }), { ...dropped, id: "manual-1", drop_reason: "画面差" }, actor, "2026-12-15T06:00:00.000Z");
+    const cleanup = buildDecisionEvent(lead({ id: "cleanup-1" }), { ...dropped, id: "cleanup-1" }, actor, "2026-12-15T06:31:00.000Z", "rule_cleanup");
+
+    assert.equal(manual.change_source, "manual");
+    assert.equal(cleanup.change_source, "rule_cleanup");
+
+    const report = buildSourcingLearningReport([], [manual, cleanup]);
+    assert.equal(report.events.total, 1);
+    assert.equal(report.events.by_action.drop, 1);
+    assert.equal(report.drop_reasons.find((item) => item.reason === "画面差")?.count, 1);
+    assert.equal(report.drop_reasons.some((item) => item.reason.startsWith("V8")), false);
   });
 });

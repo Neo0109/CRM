@@ -3,6 +3,8 @@ import type { CrmUser, Env, Lead } from "./crm";
 export const decisionEventPrefix = "__crm_decision_event__";
 
 export type DecisionActor = Pick<CrmUser, "username" | "display_name" | "role">;
+// rule_cleanup marks bulk rule-driven edits; they are stored but excluded from learning.
+export type DecisionChangeSource = "manual" | "rule_cleanup";
 export type DecisionAction = "evaluate" | "testing" | "follow" | "watch" | "push" | "drop" | "evaluation_update" | "drop_reason_update" | "decision_update";
 export type DecisionOutcome = "positive" | "negative" | "intermediate" | "pending";
 export type SourcingPrecisionCohortKey = "regular" | "ea_mobile_high_traction" | "china_heat_ops" | "initial_backfill" | "unclassified";
@@ -32,6 +34,7 @@ export type DecisionEvent = {
   lead_id: string;
   project: string;
   actor: DecisionActor;
+  change_source?: DecisionChangeSource;
   changed_fields: (keyof DecisionSnapshot)[];
   before: DecisionSnapshot;
   after: DecisionSnapshot;
@@ -157,7 +160,7 @@ const trackedDecisionFields: (keyof DecisionSnapshot)[] = [
   "next_action"
 ];
 
-export function buildDecisionEvent(before: Lead, after: Lead, actor: DecisionActor, occurredAt = new Date().toISOString()): DecisionEvent | null {
+export function buildDecisionEvent(before: Lead, after: Lead, actor: DecisionActor, occurredAt = new Date().toISOString(), changeSource: DecisionChangeSource = "manual"): DecisionEvent | null {
   const beforeSnapshot = decisionSnapshot(before);
   const afterSnapshot = decisionSnapshot(after);
   const changedFields = trackedDecisionFields.filter((field) => !sameValue(beforeSnapshot[field], afterSnapshot[field]));
@@ -172,6 +175,7 @@ export function buildDecisionEvent(before: Lead, after: Lead, actor: DecisionAct
     lead_id: after.id,
     project: after.project,
     actor,
+    change_source: changeSource,
     changed_fields: changedFields,
     before: beforeSnapshot,
     after: afterSnapshot,
@@ -199,7 +203,8 @@ export async function readDecisionEvents(env: Env, limit = 5000): Promise<Decisi
     .map((row) => row.data);
 }
 
-export function buildSourcingLearningReport(leads: Lead[], events: DecisionEvent[], generatedAt = new Date().toISOString()): SourcingLearningReport {
+export function buildSourcingLearningReport(leads: Lead[], allEvents: DecisionEvent[], generatedAt = new Date().toISOString()): SourcingLearningReport {
+  const events = allEvents.filter((event) => event.change_source !== "rule_cleanup");
   const activeLeads = leads.filter((lead) => activeLearningBuckets.includes(lead.bucket));
   const byBucket = Object.fromEntries(funnelBuckets.map((bucket) => [bucket, 0]));
   for (const lead of activeLeads) byBucket[lead.bucket] = (byBucket[lead.bucket] ?? 0) + 1;
@@ -550,4 +555,8 @@ async function supabaseFetch(env: Env, path: string, init?: RequestInit) {
   });
   if (!response.ok) throw new Error(`Supabase request failed: ${response.status} ${await response.text()}`);
   return response;
+}
+
+export function parseDecisionChangeSource(value: string | null | undefined): DecisionChangeSource {
+  return value?.trim().toLowerCase() === "rule_cleanup" ? "rule_cleanup" : "manual";
 }
