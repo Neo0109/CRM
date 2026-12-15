@@ -16,8 +16,7 @@ export const onRequestPatch = async ({ request, env, params }: PagesContext) => 
     const before = leads[index];
     const updated = { ...before, ...patch, id: before.id, first_seen: before.first_seen };
     const learningEvent = buildDecisionEvent(before, updated, actor);
-    leads[index] = updated;
-    await writeLeads(env, leads);
+    await writeLeads(env, [updated]);
     if (learningEvent) {
       try {
         await writeDecisionEvent(env, learningEvent);
