@@ -304,10 +304,32 @@ export function mergeLead(current: Lead, incoming: Lead): Lead {
     evaluation_result: current.evaluation_result ?? incoming.evaluation_result,
     evaluated_at: current.evaluated_at ?? incoming.evaluated_at,
     next_action: current.next_action ?? incoming.next_action,
+    ...mergeJudgementFields(current, incoming, keepCurrentWorkflow),
     contact_methods: mergeContactMethods(current.contact_methods, incoming.contact_methods),
     links: mergeStringArrays(current.links, incoming.links),
     notes: mergeNotes(current.notes, incoming.notes)
   });
+}
+
+// Fields a person edits after reviewing a Lead. Automated reports must not overwrite them once the
+// Lead has left the untouched inbox, and a placeholder never replaces a real value in either direction.
+const judgementFields = ["verdict", "bilibili_fit", "amplification", "publisher_status", "progress", "risks"] as const;
+const judgementPlaceholders = new Set(["待判断", "待评估", "待确认", "待补充"]);
+
+function isJudgementPlaceholder(value: unknown) {
+  return typeof value !== "string" || !value.trim() || judgementPlaceholders.has(value.trim());
+}
+
+function mergeJudgementFields(current: Lead, incoming: Lead, keepCurrentWorkflow: boolean) {
+  const merged: Partial<Pick<Lead, (typeof judgementFields)[number]>> = {};
+  for (const field of judgementFields) {
+    const currentValue = current[field];
+    const incomingValue = incoming[field];
+    const preferred = keepCurrentWorkflow ? currentValue : incomingValue;
+    const fallback = keepCurrentWorkflow ? incomingValue : currentValue;
+    (merged as Record<string, unknown>)[field] = isJudgementPlaceholder(preferred) && !isJudgementPlaceholder(fallback) ? fallback : preferred;
+  }
+  return merged;
 }
 
 function shouldKeepCurrentWorkflow(current: Lead, incoming: Lead) {
