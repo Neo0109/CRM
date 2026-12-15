@@ -6,6 +6,7 @@ import { buildSteamReviewImportReport } from "../jobs/steam_review_opportunity_d
 import {
   applySteamReviewOccupancy,
   describeSteamReviewOccupancy,
+  describeSteamStoreSnapshot,
   matchOrganization,
   parseSteamReleaseDate
 } from "../jobs/steam_review_opportunity_occupancy.mjs";
@@ -130,5 +131,42 @@ describe("lane 03/04 occupancy policy", () => {
     const ea = { decision: "qualified", matchedRules: ["ea_mobile_high_traction"], primaryLane: "ea_mobile_high_traction", missingEvidence: [], exclusionReasons: [] };
     assert.deepEqual(applySteamReviewOccupancy(ea, occupancy, { detailsRequested: true }).matchedRules, ["ea_mobile_high_traction"]);
     assert.equal(eaReviews.totalReviews, 2000);
+  });
+});
+
+describe("lane 03/04 store snapshot", () => {
+  const storeDetails = () => details({
+    header_image: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1/header.jpg",
+    screenshots: Array.from({ length: 8 }, (_, index) => ({ id: index, path_thumbnail: `https://cdn/t${index}.jpg`, path_full: `https://cdn/f${index}.jpg` })),
+    categories: [{ description: "Multi-player" }, { description: "Online Co-op" }, { description: "Co-op" }, { description: "Steam Achievements" }],
+    supported_languages: "English, Simplified Chinese<strong>*</strong>",
+    price_overview: { final_formatted: "$20.99" },
+    recommendations: { total: 432518 },
+    release_date: { coming_soon: false, date: "Jul 9, 2026" }
+  });
+
+  it("extracts display facts without touching admission", () => {
+    const snapshot = describeSteamStoreSnapshot(storeDetails(), { fetchedAt: "2026-12-15T08:00:00.000Z" });
+    assert.equal(snapshot.cover_image, "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1/header.jpg");
+    assert.equal(snapshot.screenshots.length, 6);
+    assert.equal(snapshot.screenshots[0], "https://cdn/f0.jpg");
+    assert.deepEqual(snapshot.tags, ["多人", "合作"]);
+    assert.equal(snapshot.price, "$20.99");
+    assert.equal(snapshot.supports_schinese, true);
+    assert.equal(snapshot.recommendations, 432518);
+    assert.equal(snapshot.release_date, "2026-07-09");
+    assert.equal(describeSteamStoreSnapshot(details({ is_free: true, header_image: "https://x/h.jpg" })).price, "免费");
+    assert.equal(describeSteamStoreSnapshot(details()), null, "no images means no snapshot");
+    assert.equal(describeSteamStoreSnapshot(null), null);
+  });
+
+  it("carries the snapshot through the artifact into the imported Lead", async () => {
+    const result = await collect([{ appId: "40", reviews: heatReviews, details: storeDetails() }]);
+    assert.equal(result.opportunities[0].storeSnapshot.cover_image.startsWith("https://"), true);
+    const artifact = buildSteamReviewOpportunityArtifact({ reportDate, generatedAt: "2026-12-15T10:00:00+08:00", collection: result });
+    assert.equal(validateSteamReviewOpportunityArtifact(artifact).ok, true);
+    assert.equal(artifact.opportunities[0].store_snapshot.screenshots.length, 6);
+    const report = buildSteamReviewImportReport({ artifact, mode: "backfill" });
+    assert.equal(report.push_pool[0].store_snapshot.recommendations, 432518);
   });
 });

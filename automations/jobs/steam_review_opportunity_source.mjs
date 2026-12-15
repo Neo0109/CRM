@@ -1,6 +1,6 @@
 import { fetchJson, fetchText } from "./online_daily_v4_network.mjs";
 import { cleanExtractedText, decodeHtml, sleep, stripTags } from "./online_daily_v4_source_utils.mjs";
-import { applySteamReviewOccupancy, describeSteamReviewOccupancy } from "./steam_review_opportunity_occupancy.mjs";
+import { applySteamReviewOccupancy, describeSteamReviewOccupancy, describeSteamStoreSnapshot } from "./steam_review_opportunity_occupancy.mjs";
 
 export const STEAM_REVIEW_SOURCE_VERSION = "steam-schinese-reviews-v1";
 export const STEAM_EARLY_ACCESS_TAG_ID = "493";
@@ -327,7 +327,8 @@ export async function collectSteamReviewOpportunities(options = {}) {
         primaryLane: evaluation.primaryLane,
         missingEvidence: evaluation.missingEvidence,
         exclusionReasons: evaluation.exclusionReasons,
-        occupancy
+        occupancy,
+        storeSnapshot: detailsRequested ? describeSteamStoreSnapshot(detailsResult.value, { fetchedAt: new Date().toISOString() }) : null
       };
     }));
     opportunities.push(...records);
