@@ -21,8 +21,8 @@ describe("mobile app shell and floating action contract", () => {
     assert.doesNotMatch(mainSource, /<ManualLeadLauncher\s*\/>/, "main.tsx should not render the launcher globally");
     assert.match(
       appSource,
-      /<ManualLeadLauncher\s+visible=\{view === "leads" \|\| view === "assistant"\}/,
-      "launcher should only be visible on Leads Review and Assistant views"
+      /<ManualLeadLauncher\s+visible\s+variant="menu"/,
+      "launcher should live in the header 新增 menu instead of floating on pages"
     );
     assert.match(manualLauncherSource, /visible\?:\s*boolean/, "ManualLeadLauncher should accept a visible prop");
     assert.match(manualLauncherSource, /if \(!visible\) return null;/, "ManualLeadLauncher should not render when hidden");
