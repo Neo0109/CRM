@@ -145,7 +145,20 @@ function toAuditOpportunity(value) {
     matched_rules: uniqueStrings(value?.matchedRules),
     primary_lane: value?.primaryLane ?? null,
     missing_evidence: uniqueStrings(value?.missingEvidence),
-    exclusion_reasons: uniqueStrings(value?.exclusionReasons)
+    exclusion_reasons: uniqueStrings(value?.exclusionReasons),
+    occupancy: toAuditOccupancy(value?.occupancy)
+  };
+}
+
+function toAuditOccupancy(value) {
+  if (!value || typeof value !== "object") return null;
+  return {
+    developers: uniqueStrings(value.developers),
+    publishers: uniqueStrings(value.publishers),
+    release_date: /^\d{4}-\d{2}-\d{2}$/.test(String(value.release_date ?? "")) ? value.release_date : null,
+    days_since_release: Number.isInteger(value.days_since_release) ? value.days_since_release : null,
+    domestic_major: stringOrNull(value.domestic_major),
+    flags: uniqueStrings(value.flags)
   };
 }
 
@@ -204,6 +217,12 @@ function validateOpportunity(opportunity, errors) {
   }
   if (opportunity?.decision !== "qualified" && matchedRules.length > 0) {
     errors.push(`${label}: non-qualified opportunity cannot have matched rules`);
+  }
+  if (opportunity?.decision === "qualified" && opportunity?.occupancy?.domestic_major) {
+    errors.push(`${label}: domestic major publisher cannot qualify`);
+  }
+  if (heatMatched && Number.isInteger(opportunity?.occupancy?.days_since_release) && opportunity.occupancy.days_since_release > 730) {
+    errors.push(`${label}: china_heat_ops requires a release within 730 days`);
   }
   if (opportunity?.decision === "needs_evidence" && !(opportunity?.missing_evidence?.length > 0)) {
     errors.push(`${label}: needs_evidence opportunity must name missing evidence`);

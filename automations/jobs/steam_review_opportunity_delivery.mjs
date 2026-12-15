@@ -8,6 +8,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { serializeArtifact } from "./online_daily_v4_artifacts.mjs";
 import { runSteamReviewOpportunityAudit } from "./steam_review_opportunity_audit.mjs";
 import { validateSteamReviewOpportunityArtifact } from "./steam_review_opportunity_artifact.mjs";
+import { OCCUPANCY_FLAG_LABELS } from "./steam_review_opportunity_occupancy.mjs";
 
 const ruleConfig = loadRuleConfig();
 
@@ -268,6 +269,9 @@ function opportunityToLead(opportunity, { reportDate, sourcingRunType, artifactP
   const matchedRules = [...new Set(opportunity.matched_rules)];
   const storeUrl = opportunity.store_url;
   const positiveRate = formatRate(review.positive_rate);
+  const occupancy = opportunity.occupancy ?? null;
+  const flagNotes = (occupancy?.flags ?? []).map((flag) => OCCUPANCY_FLAG_LABELS[flag]).filter(Boolean);
+  const publishers = occupancy?.publishers ?? [];
   return {
     id: `steam-review-${opportunity.steam_app_id}`,
     project: opportunity.project,
@@ -285,7 +289,12 @@ function opportunityToLead(opportunity, { reportDate, sourcingRunType, artifactP
     rule_fit: `V7.1 matched_rules=${matchedRules.join(",")}; primary_lane=${opportunity.primary_lane}`,
     progress: opportunity.early_access.confirmed_current ? "Steam 抢先体验" : "Steam 已发行或抢先体验",
     early_access: opportunity.early_access.confirmed_current === true,
-    publisher_status: "待确认",
+    team: occupancy?.developers?.[0] ?? null,
+    publisher_name: publishers[0] ?? null,
+    publisher_status: publishers.length
+      ? `${publishers.join(" / ")}${flagNotes.length ? `；${flagNotes.join("；")}` : "；中国区权益待确认"}`
+      : "待确认",
+    release_window: occupancy?.release_date ?? null,
     traction_summary: `Steam 简中评测 ${review.total_reviews} 条，好评率 ${positiveRate}%`,
     public_signals: `Steam language=schinese, purchase_type=all, positive=${review.positive_reviews}, negative=${review.negative_reviews}, total=${review.total_reviews}`,
     contact_methods: [{ type: "Steam", value: storeUrl, note: "公开数据来源，非商务联系人" }],
@@ -293,7 +302,10 @@ function opportunityToLead(opportunity, { reportDate, sourcingRunType, artifactP
     exposure_trail: artifactPath,
     bilibili_fit: "待评估",
     amplification: "待评估",
-    risks: "发行商、题材、地区、视觉表现和手游化仅作为风险信息，待人工复核，不参与本通道准入。",
+    risks: [
+      ...flagNotes,
+      "已排除国内大厂产品；中国热度通道只保留 2 年内发售的产品。题材、地区、视觉表现和手游化待人工复核。"
+    ].join("；"),
     verdict: "满足 V7.1 EA/中文热度准入；待人工评估业务价值。",
     next_action: null,
     first_seen: reportDate,

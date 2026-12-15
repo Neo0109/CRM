@@ -63,3 +63,15 @@ npm run validate:steam-review-opportunities -- --file=data/steam_review_opportun
 ```
 
 Do not run the live full-catalog writer as a substitute for PR 6 production workflow/backfill delivery, and do not synchronize this artifact to CRM.
+
+## Occupancy Policy (2026-12-15, approved by Neo)
+
+Implementation: `automations/jobs/steam_review_opportunity_occupancy.mjs`. Machine rule: `automations/rules/steam-review-opportunities.json#admission.occupancy_policy`.
+
+The review thresholds above are unchanged. After a project passes a threshold, official AppDetails are fetched for every match (previously only EA matches) and applied as follows:
+
+- **Excluded** (`not_qualified`, reason `domestic_major_publisher`): any developer or publisher matches the domestic major list (Tencent, NetEase, miHoYo, XD, bilibili, Perfect World, Seasun, Papergames, Hypergryph, Kuro, Lilith, 37, Century Huatong, Giant, Youzu, 4399, Shengqu, Duoyi, G-bits, CMGE, Zulong, Moonton, ByteDance).
+- **`china_heat_ops` window**: only products first released within 730 days of the report date stay. Older releases lose the lane (reason `china_heat_release_older_than_2y`); an EA project that also passes `ea_mobile_high_traction` keeps that lane. An unparseable release date becomes `needs_evidence` (`steam_release_date`).
+- **Flag only, never excluded**: overseas majors (`overseas_major`), free online multiplayer (`free_online_multiplayer`), existing domestic indie publishers such as 2P Games, Gamera, indienova, 轻语 (`domestic_indie_publisher`). Flags are written to the Lead `publisher_status` and `risks`.
+- Missing AppDetails for a heat-only match becomes `needs_evidence` (`steam_app_details`) without blocking the weekly scan; EA store-state confirmation failures keep blocking as before.
+- Each opportunity records `occupancy` (developers, publishers, release_date, days_since_release, domestic_major, flags) in the artifact; the validator rejects a qualified domestic major or a heat match older than 730 days.
