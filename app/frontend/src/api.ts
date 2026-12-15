@@ -1,4 +1,5 @@
 import type { AutomationDiagnostics, CrmSettings, ImportResult, InteractionCreateInput, InteractionCreateResult, InteractionPage, Lead, LeadAssistantPayload, LeadAssistantResult, MonthlyVisionItem, MonthlyVisionResponse, MonthlyVisionSheet, MonthlyVisionStatus, RadarReport, SourcingLearningReport, SteamTrendReport, WeeklyReport } from "./types";
+import type { InsightReport } from "./features/insight/insightModel";
 
 const tokenKey = "sourcing-crm-access-token";
 const usernameKey = "sourcing-crm-username";
@@ -146,6 +147,11 @@ export function isApiErrorStatus(error: unknown, status: number) {
 export function fetchRadar(date?: string) {
   const query = date ? `?date=${encodeURIComponent(date)}` : "";
   return request<RadarReport>(`/api/radar${query}`);
+}
+
+export function fetchInsight(date?: string) {
+  const query = date ? `?date=${encodeURIComponent(date)}` : "";
+  return request<InsightReport>(`/api/insight${query}`);
 }
 
 export function fetchSteamTrends(date?: string) {

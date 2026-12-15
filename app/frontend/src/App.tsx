@@ -1,12 +1,13 @@
-import { Activity, ArrowDownToLine, BarChart3, Bot, LayoutGrid, Plus, FileJson, FileSpreadsheet, ListChecks, LogOut, Menu, MessageSquareText, Newspaper, RefreshCw, TableProperties, TrendingUp } from "lucide-react";
+import { Activity, ArrowDownToLine, BarChart3, Bot, LayoutGrid, Lightbulb, Plus, FileJson, FileSpreadsheet, ListChecks, LogOut, Menu, MessageSquareText, Newspaper, RefreshCw, TableProperties, TrendingUp } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { clearAccessToken, excelExportUrl, fetchAutomationDiagnostics, fetchLeads, fetchRadar, fetchSourcingLearning, fetchSteamTrends, getAccessDisplayName, hasSavedCredentials, loginToCrm, syncLatestReport, updateLead } from "./api";
+import { clearAccessToken, excelExportUrl, fetchAutomationDiagnostics, fetchInsight, fetchLeads, fetchRadar, fetchSourcingLearning, fetchSteamTrends, getAccessDisplayName, hasSavedCredentials, loginToCrm, syncLatestReport, updateLead } from "./api";
 import { AssistantPage } from "./AssistantPage";
 import type { AssistantResultReviewTarget } from "./assistantQuality";
 import { AutomationDiagnosticsPage } from "./AutomationDiagnosticsPage";
 import { CalendarLauncher } from "./CalendarLauncher";
 import { CommunicationFollowUpPage } from "./CommunicationFollowUpPage";
 import { BoardPage } from "./features/board";
+import { InsightPage, InsightTodayStrip, type InsightReport } from "./features/insight";
 import { LeadsView } from "./features/leads";
 import type { LeadReviewTarget } from "./features/leads/leadReviewTarget";
 import { RadarPage } from "./features/radar";
@@ -20,12 +21,13 @@ import bilibiliLogo from "./assets/bilibili-game-logo.png";
 import { productVersionLabel } from "./productVersion";
 import type { AutomationDiagnostics, Lead, RadarReport, SourcingLearningReport, SteamTrendReport } from "./types";
 
-type View = "board" | "leads" | "follow-up" | "vision" | "assistant" | "radar" | "steam" | "diagnostics" | "settings";
+type View = "board" | "insight" | "leads" | "follow-up" | "vision" | "assistant" | "radar" | "steam" | "diagnostics" | "settings";
 
 const dataViews: View[] = ["steam", "radar", "diagnostics", "leads"];
 
 const viewLabels: Record<View, string> = {
   board: "看板",
+  insight: "行业",
   leads: "旧列表",
   "follow-up": "沟通跟进",
   vision: "月度视野表",
@@ -48,6 +50,9 @@ export default function App() {
   const [displayName, setDisplayName] = useState(getAccessDisplayName());
   const [loginPending, setLoginPending] = useState(false);
   const [loginError, setLoginError] = useState<string | null>(null);
+  const [insight, setInsight] = useState<InsightReport | null>(null);
+  const [insightLoading, setInsightLoading] = useState(false);
+  const [insightError, setInsightError] = useState<string | null>(null);
   const [radar, setRadar] = useState<RadarReport | null>(null);
   const [radarLoading, setRadarLoading] = useState(false);
   const [radarError, setRadarError] = useState<string | null>(null);
@@ -68,6 +73,7 @@ export default function App() {
     }
 
     void reload(true);
+    void loadInsight();
     void loadRadar();
     void loadSteamTrends();
     void loadDiagnostics();
@@ -89,6 +95,19 @@ export default function App() {
       handleDataError(nextError, "加载失败");
     } finally {
       setLoading(false);
+    }
+  }
+
+  async function loadInsight(date?: string) {
+    try {
+      setInsightLoading(true);
+      setInsight(await fetchInsight(date));
+      setInsightError(null);
+    } catch (nextError) {
+      setInsightError(errorMessage(nextError, "行业 Insight 加载失败"));
+      handleDataError(nextError, "行业 Insight 加载失败");
+    } finally {
+      setInsightLoading(false);
     }
   }
 
@@ -195,6 +214,7 @@ export default function App() {
     if (view === "leads" || view === "board") void reload("force");
     if (view === "follow-up") void reload(false);
     if (view === "assistant") void reload(false);
+    if (view === "insight") void loadInsight();
     if (view === "radar") void loadRadar();
     if (view === "steam") void loadSteamTrends();
     if (view === "diagnostics") void loadDiagnostics();
@@ -213,6 +233,9 @@ export default function App() {
     setIsAuthenticated(false);
     setLoginError(null);
     setLeads([]);
+    setInsight(null);
+    setInsightError(null);
+    setInsightLoading(false);
     setRadar(null);
     setRadarError(null);
     setSteamTrends(null);
@@ -254,6 +277,7 @@ export default function App() {
         <div className="actions" id="mobile-nav-panel" data-mobile-open={mobileNavOpen}>
           <div className="nav-group">
             <button className={`tab-button ${view === "board" ? "active" : ""}`} onClick={() => switchView("board")}><LayoutGrid size={16} />看板</button>
+            <button className={`tab-button ${view === "insight" ? "active" : ""}`} onClick={() => switchView("insight")}><Lightbulb size={16} />行业</button>
             <button className={`tab-button ${view === "follow-up" ? "active" : ""}`} onClick={() => switchView("follow-up")}><MessageSquareText size={16} />沟通跟进</button>
             <button className={`tab-button ${view === "vision" ? "active" : ""}`} onClick={() => switchView("vision")}><TableProperties size={16} />月度视野表</button>
             <button className={`tab-button ${inDataGroup ? "active" : ""}`} onClick={() => switchView(inDataGroup ? view : "steam")}><BarChart3 size={16} />数据</button>
@@ -291,7 +315,7 @@ export default function App() {
       {status && <div className="notice">{status}</div>}
       {error && <div className="notice error">{error}</div>}
 
-      {view === "board" ? <BoardPage leads={leads} loading={loading} onLeadPatch={handleLeadPatch} /> : view === "leads" ? <LeadsView
+      {view === "board" ? <><InsightTodayStrip insight={insight} onOpen={() => switchView("insight")} /><BoardPage leads={leads} loading={loading} onLeadPatch={handleLeadPatch} /></> : view === "insight" ? <InsightPage insight={insight} loading={insightLoading} error={insightError} onDateChange={(date) => void loadInsight(date)} /> : view === "leads" ? <LeadsView
         leads={leads}
         loading={loading}
         displayName={displayName}
