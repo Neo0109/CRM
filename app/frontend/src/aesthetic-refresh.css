@@ -20,7 +20,6 @@ button:hover {
 .metric-strip,
 .filters,
 .notice,
-.token-panel,
 .workspace,
 .radar-shell {
   max-width: none;
@@ -55,17 +54,6 @@ button:hover {
 .hero-copy .eyebrow::after {
   color: #4f5661;
   font-weight: 780;
-}
-
-.hero-subtitle {
-  background: rgba(255, 247, 250, 0.72);
-  border-left: 2px solid var(--pink);
-  border-radius: 0 8px 8px 0;
-  color: #4f5968;
-  font-size: 13px;
-  line-height: 1.78;
-  margin-top: 16px;
-  padding: 8px 10px;
 }
 
 .actions {
@@ -282,7 +270,6 @@ button:hover {
 .lead-table-wrap,
 .detail-panel,
 .radar-shell,
-.token-panel,
 .weekly-summary-band,
 .weekly-section,
 .weekly-lead-card,
@@ -469,121 +456,12 @@ button:hover {
   margin-bottom: 16px;
 }
 
-.brief-head {
-  align-items: center;
-  display: flex;
-  grid-column: 1 / -1;
-  justify-content: space-between;
-}
-
-.brief-head h3 {
-  color: #16181d;
-  font-size: 16px;
-  font-weight: 860;
-  line-height: 1.3;
-  margin: 0;
-}
-
-.brief-head > span {
-  background: rgba(255, 253, 250, 0.72);
-  border: 1px solid rgba(216, 209, 197, 0.82);
-  border-radius: 999px;
-  color: #626b78;
-  font-size: 12px;
-  font-weight: 780;
-  padding: 7px 10px;
-}
-
-.sourcing-brief article,
-.brief-card {
+.sourcing-brief article {
   border: 1px solid rgba(216, 209, 197, 0.86);
   border-radius: 16px;
   display: grid;
   gap: 13px;
   padding: 17px;
-}
-
-.brief-card-head {
-  align-items: center;
-  display: flex;
-  gap: 11px;
-}
-
-.brief-card-head > div {
-  display: grid;
-  gap: 3px;
-}
-
-.brief-icon {
-  align-items: center;
-  background: #f3f7ff;
-  border: 1px solid #dbe7ff;
-  border-radius: 12px;
-  color: #2563eb;
-  display: inline-flex;
-  height: 36px;
-  justify-content: center;
-  width: 36px;
-}
-
-.brief-metrics {
-  display: grid;
-  gap: 8px;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-.brief-metrics span {
-  background: rgba(250, 249, 246, 0.75);
-  border: 1px solid rgba(230, 225, 216, 0.88);
-  border-radius: 12px;
-  color: #626b78;
-  display: grid;
-  font-size: 11px;
-  font-weight: 760;
-  gap: 2px;
-  min-height: 58px;
-  padding: 9px 10px;
-}
-
-.brief-metrics b {
-  color: #16181d;
-  font-size: 22px;
-  line-height: 1;
-}
-
-.brief-list {
-  display: grid;
-  gap: 8px;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.brief-list li {
-  align-items: baseline;
-  border-top: 1px solid rgba(230, 225, 216, 0.72);
-  display: grid;
-  gap: 3px;
-  grid-template-columns: minmax(128px, 0.42fr) minmax(0, 1fr);
-  padding-top: 8px;
-}
-
-.brief-list b {
-  color: #20252d;
-  font-size: 13px;
-}
-
-.brief-list span {
-  color: #626b78;
-  font-size: 12px;
-  line-height: 1.5;
-}
-
-.brief-kicker {
-  color: #1d4ed8;
-  font-size: 12px;
-  font-weight: 860;
-  text-transform: uppercase;
 }
 
 .sourcing-brief strong {
@@ -615,8 +493,6 @@ button:hover {
 
 .filters span,
 .field span,
-.edit-stack label,
-.checkbox-field span,
 .weekly-metric span,
 .weekly-date-picker span,
 .signal small,
@@ -993,14 +869,6 @@ button:hover {
     margin-top: 2px;
   }
 
-  .hero-subtitle {
-    font-size: 12px;
-    line-height: 1.72;
-    margin-top: 16px;
-    max-width: none;
-    padding: 9px 10px;
-  }
-
   .actions {
     align-items: stretch;
     display: flex;
@@ -1145,13 +1013,6 @@ button:hover {
 
   .hero-copy .eyebrow {
     margin-bottom: 4px;
-  }
-
-  .hero-subtitle {
-    font-size: 12px;
-    line-height: 1.5;
-    margin-top: 8px;
-    padding: 6px 8px;
   }
 
   .mobile-menu-button {
