@@ -14,6 +14,20 @@ export type ContactMethod = {
   note?: string | null;
 };
 
+export type StoreSnapshot = {
+  cover_image: string | null;
+  screenshots: string[];
+  genres: string[];
+  tags: string[];
+  price: string | null;
+  is_free: boolean;
+  supports_schinese: boolean | null;
+  recommendations: number | null;
+  release_date: string | null;
+  coming_soon: boolean | null;
+  fetched_at: string | null;
+};
+
 export type Lead = {
   id: string;
   project: string;
@@ -62,6 +76,7 @@ export type Lead = {
   follow_up_interval: string | null;
   first_seen: string;
   notes: string | null;
+  store_snapshot?: StoreSnapshot | null;
 };
 
 export type InteractionActor = {

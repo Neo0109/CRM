@@ -146,7 +146,29 @@ function toAuditOpportunity(value) {
     primary_lane: value?.primaryLane ?? null,
     missing_evidence: uniqueStrings(value?.missingEvidence),
     exclusion_reasons: uniqueStrings(value?.exclusionReasons),
-    occupancy: toAuditOccupancy(value?.occupancy)
+    occupancy: toAuditOccupancy(value?.occupancy),
+    store_snapshot: toAuditStoreSnapshot(value?.storeSnapshot ?? value?.store_snapshot)
+  };
+}
+
+function toAuditStoreSnapshot(value) {
+  if (!value || typeof value !== "object") return null;
+  const https = (item) => (typeof item === "string" && /^https:\/\//i.test(item) ? item : null);
+  const coverImage = https(value.cover_image);
+  const screenshots = uniqueStrings(value.screenshots).filter((item) => https(item)).slice(0, 6);
+  if (!coverImage && !screenshots.length) return null;
+  return {
+    cover_image: coverImage,
+    screenshots,
+    genres: uniqueStrings(value.genres).slice(0, 8),
+    tags: uniqueStrings(value.tags).slice(0, 8),
+    price: stringOrNull(value.price),
+    is_free: value.is_free === true,
+    supports_schinese: typeof value.supports_schinese === "boolean" ? value.supports_schinese : null,
+    recommendations: Number.isInteger(value.recommendations) && value.recommendations >= 0 ? value.recommendations : null,
+    release_date: /^\d{4}-\d{2}-\d{2}$/.test(String(value.release_date ?? "")) ? value.release_date : null,
+    coming_soon: typeof value.coming_soon === "boolean" ? value.coming_soon : null,
+    fetched_at: stringOrNull(value.fetched_at)
   };
 }
 

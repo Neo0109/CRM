@@ -15,6 +15,20 @@ export type ContactMethod = {
   note?: string | null;
 };
 
+export type StoreSnapshot = {
+  cover_image: string | null;
+  screenshots: string[];
+  genres: string[];
+  tags: string[];
+  price: string | null;
+  is_free: boolean;
+  supports_schinese: boolean | null;
+  recommendations: number | null;
+  release_date: string | null;
+  coming_soon: boolean | null;
+  fetched_at: string | null;
+};
+
 export type Lead = {
   id: string;
   project: string;
@@ -66,6 +80,7 @@ export type Lead = {
   follow_up_interval: string | null;
   first_seen: string;
   notes: string | null;
+  store_snapshot: StoreSnapshot | null;
 };
 
 export type ExportLead = Omit<Lead, "priority"> & {
@@ -183,7 +198,8 @@ export function normalizeLead(raw: Partial<Lead>, options: NormalizeLeadOptions 
     calendar_enabled: Boolean(raw.calendar_enabled),
     follow_up_interval: valueOrNull(raw.follow_up_interval),
     first_seen: firstSeen,
-    notes: valueOrNull(raw.notes)
+    notes: valueOrNull(raw.notes),
+    store_snapshot: normalizeStoreSnapshot(raw.store_snapshot)
   };
 }
 
@@ -307,7 +323,9 @@ export function mergeLead(current: Lead, incoming: Lead): Lead {
     ...mergeJudgementFields(current, incoming, keepCurrentWorkflow),
     contact_methods: mergeContactMethods(current.contact_methods, incoming.contact_methods),
     links: mergeStringArrays(current.links, incoming.links),
-    notes: mergeNotes(current.notes, incoming.notes)
+    notes: mergeNotes(current.notes, incoming.notes),
+    // Store facts are refreshed by every scan; keep the old snapshot only when the new one is missing.
+    store_snapshot: incoming.store_snapshot ?? current.store_snapshot
   });
 }
 
@@ -626,4 +644,42 @@ function steamAppIdFromLink(link: string) {
 
 function isGameStoreLink(value: string) {
   return /(?:store\.steampowered\.com|steamdb\.info)\/app\/\d+/i.test(value);
+}
+
+const maxSnapshotScreenshots = 6;
+const maxSnapshotLabels = 8;
+
+function snapshotStrings(value: unknown, limit: number) {
+  if (!Array.isArray(value)) return [];
+  const seen = new Set<string>();
+  for (const item of value) {
+    if (typeof item === "string" && item.trim()) seen.add(item.trim());
+    if (seen.size >= limit) break;
+  }
+  return [...seen];
+}
+
+function httpsUrlOrNull(value: unknown) {
+  const text = valueOrNull(value);
+  return text && /^https:\/\//i.test(text) ? text : null;
+}
+
+export function normalizeStoreSnapshot(value: unknown): StoreSnapshot | null {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return null;
+  const raw = value as Record<string, unknown>;
+  const recommendations = Number(raw.recommendations);
+  const snapshot: StoreSnapshot = {
+    cover_image: httpsUrlOrNull(raw.cover_image),
+    screenshots: snapshotStrings(raw.screenshots, maxSnapshotScreenshots).filter((url) => /^https:\/\//i.test(url)),
+    genres: snapshotStrings(raw.genres, maxSnapshotLabels),
+    tags: snapshotStrings(raw.tags, maxSnapshotLabels),
+    price: valueOrNull(raw.price),
+    is_free: raw.is_free === true,
+    supports_schinese: typeof raw.supports_schinese === "boolean" ? raw.supports_schinese : null,
+    recommendations: raw.recommendations != null && Number.isFinite(recommendations) && recommendations >= 0 ? Math.round(recommendations) : null,
+    release_date: valueOrNull(raw.release_date),
+    coming_soon: typeof raw.coming_soon === "boolean" ? raw.coming_soon : null,
+    fetched_at: valueOrNull(raw.fetched_at)
+  };
+  return snapshot.cover_image || snapshot.screenshots.length ? snapshot : null;
 }

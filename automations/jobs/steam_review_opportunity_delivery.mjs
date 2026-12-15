@@ -309,7 +309,8 @@ function opportunityToLead(opportunity, { reportDate, sourcingRunType, artifactP
     verdict: "满足 V7.1 EA/中文热度准入；待人工评估业务价值。",
     next_action: null,
     first_seen: reportDate,
-    notes: null
+    notes: null,
+    store_snapshot: opportunity.store_snapshot ?? null
   };
 }
 

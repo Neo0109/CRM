@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
 import { leadPageSize, readLeads, type Env } from "../_lib/crm.ts";
-import { mergeLead, normalizeLead } from "../_lib/leadModel.ts";
+import { mergeLead, normalizeLead, normalizeStoreSnapshot } from "../_lib/leadModel.ts";
 
 const originalFetch = globalThis.fetch;
 const env: Env = { SUPABASE_URL: "https://supabase.example", SUPABASE_SECRET_KEY: "service-key" };
@@ -117,5 +117,45 @@ describe("mergeLead human judgement fields", () => {
 
     assert.equal(merged.verdict, "新自动判断");
     assert.equal(merged.progress, "已上商店页");
+  });
+});
+
+describe("store snapshot", () => {
+  const snapshot = {
+    cover_image: "https://shared.akamai.steamstatic.com/header.jpg",
+    screenshots: ["https://cdn/1.jpg", "http://insecure/2.jpg", "https://cdn/1.jpg", "https://cdn/3.jpg"],
+    genres: ["动作", "冒险"],
+    tags: ["多人"],
+    price: "¥ 68.00",
+    is_free: false,
+    supports_schinese: true,
+    recommendations: "432518",
+    release_date: "2026-07-09",
+    coming_soon: false,
+    fetched_at: "2026-12-15T08:00:00.000Z"
+  };
+
+  it("keeps only https images, dedupes screenshots and coerces numbers", () => {
+    const value = normalizeStoreSnapshot(snapshot);
+    assert.ok(value);
+    assert.deepEqual(value.screenshots, ["https://cdn/1.jpg", "https://cdn/3.jpg"]);
+    assert.equal(value.recommendations, 432518);
+    assert.equal(value.supports_schinese, true);
+  });
+
+  it("drops snapshots without any image and non-object input", () => {
+    assert.equal(normalizeStoreSnapshot({ ...snapshot, cover_image: "http://x", screenshots: [] }), null);
+    assert.equal(normalizeStoreSnapshot("oops"), null);
+    assert.equal(normalizeStoreSnapshot(null), null);
+  });
+
+  it("defaults to null on normalized leads and survives a re-import without a snapshot", () => {
+    const base = { project: "Palworld", steam_app_id: "1623730", first_seen: "2026-07-16" };
+    assert.equal(normalizeLead(base).store_snapshot, null);
+    const current = normalizeLead({ ...base, store_snapshot: snapshot });
+    const merged = mergeLead(current, normalizeLead(base));
+    assert.equal(merged.store_snapshot?.cover_image, snapshot.cover_image);
+    const refreshed = mergeLead(current, normalizeLead({ ...base, store_snapshot: { ...snapshot, price: "免费" } }));
+    assert.equal(refreshed.store_snapshot?.price, "免费");
   });
 });

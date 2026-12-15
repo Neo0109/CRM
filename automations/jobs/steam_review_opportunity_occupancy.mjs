@@ -143,3 +143,43 @@ function stringList(value) {
 function escapeRegExp(value) {
   return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
+
+const STORE_TAG_CATEGORIES = new Map([
+  ["Multi-player", "多人"],
+  ["Co-op", "合作"],
+  ["Online Co-op", "合作"],
+  ["Online PvP", "PvP"],
+  ["PvP", "PvP"],
+  ["MMO", "MMO"],
+  ["Cross-Platform Multiplayer", "跨平台"],
+  ["Steam Workshop", "创意工坊"]
+]);
+
+// Display-only facts for the CRM board. They never feed admission decisions.
+export function describeSteamStoreSnapshot(details, { fetchedAt } = {}) {
+  if (!details || typeof details !== "object") return null;
+  const httpsOnly = (value) => (typeof value === "string" && /^https:\/\//i.test(value.trim()) ? value.trim() : null);
+  const coverImage = httpsOnly(details.header_image);
+  const screenshots = (Array.isArray(details.screenshots) ? details.screenshots : [])
+    .map((item) => httpsOnly(item?.path_full) ?? httpsOnly(item?.path_thumbnail))
+    .filter(Boolean)
+    .slice(0, 6);
+  if (!coverImage && !screenshots.length) return null;
+  const categories = Array.isArray(details.categories) ? details.categories : [];
+  const tags = [...new Set(categories.map((item) => STORE_TAG_CATEGORIES.get(String(item?.description ?? ""))).filter(Boolean))];
+  const recommendations = Number(details.recommendations?.total);
+  const languages = String(details.supported_languages ?? "");
+  return {
+    cover_image: coverImage,
+    screenshots,
+    genres: stringList((Array.isArray(details.genres) ? details.genres : []).map((item) => item?.description)).slice(0, 8),
+    tags: tags.slice(0, 8),
+    price: details.is_free === true ? "免费" : (typeof details.price_overview?.final_formatted === "string" ? details.price_overview.final_formatted : null),
+    is_free: details.is_free === true,
+    supports_schinese: languages ? /simplified chinese|简体中文/i.test(languages) : null,
+    recommendations: Number.isFinite(recommendations) && recommendations >= 0 ? Math.round(recommendations) : null,
+    release_date: parseSteamReleaseDate(details.release_date?.date),
+    coming_soon: typeof details.release_date?.coming_soon === "boolean" ? details.release_date.coming_soon : null,
+    fetched_at: typeof fetchedAt === "string" ? fetchedAt : null
+  };
+}
