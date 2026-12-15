@@ -196,10 +196,26 @@ async function readConfiguredUsers(env: Env) {
   });
 }
 
+export const leadPageSize = 1000;
+const maxLeadPages = 200;
+
 export async function readLeads(env: Env): Promise<Lead[]> {
-  const response = await supabaseFetch(env, "/rest/v1/crm_leads?select=id,data&order=updated_at.desc");
-  const rows = (await response.json()) as { id: string; data: Lead }[];
-  return rows.filter((row) => !isSystemLeadRow(row)).map((row) => normalizeLead(row.data));
+  const rows: { id: string; data: Lead }[] = [];
+  for (let page = 0; page < maxLeadPages; page += 1) {
+    const offset = page * leadPageSize;
+    // System rows (__crm_ prefix) are excluded in the query so they do not consume page slots.
+    // Stable ordering (updated_at, id) keeps offset pagination from skipping or repeating rows.
+    const response = await supabaseFetch(
+      env,
+      `/rest/v1/crm_leads?select=id,data&order=updated_at.desc,id.desc&id=not.like.__crm_*&limit=${leadPageSize}&offset=${offset}`
+    );
+    const batch = (await response.json()) as { id: string; data: Lead }[];
+    rows.push(...batch);
+    if (batch.length < leadPageSize) {
+      return rows.filter((row) => !isSystemLeadRow(row)).map((row) => normalizeLead(row.data));
+    }
+  }
+  throw new Error(`readLeads exceeded ${maxLeadPages * leadPageSize} rows; refusing to return a truncated Lead set`);
 }
 
 function isSystemLeadRow(row: { id?: string | null; data?: Partial<Lead> & { type?: string } | null }) {
