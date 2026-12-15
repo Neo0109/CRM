@@ -14,7 +14,7 @@ export async function runSteamReviewOpportunityAudit(options = {}) {
   const reportDate = options.reportDate ?? todayInShanghai();
   const generatedAt = options.generatedAt ?? nowInShanghaiIso();
   const collectImpl = options.collectImpl ?? collectSteamReviewOpportunities;
-  const collection = await collectImpl(options.collectOptions ?? options);
+  const collection = await collectImpl({ reportDate, ...(options.collectOptions ?? options) });
   const artifact = buildSteamReviewOpportunityArtifact({ reportDate, generatedAt, collection });
   validateSteamReviewOpportunityArtifact(artifact);
   const outputPath = options.outputPath

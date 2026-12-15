@@ -1,5 +1,6 @@
 import { fetchJson, fetchText } from "./online_daily_v4_network.mjs";
 import { cleanExtractedText, decodeHtml, sleep, stripTags } from "./online_daily_v4_source_utils.mjs";
+import { applySteamReviewOccupancy, describeSteamReviewOccupancy } from "./steam_review_opportunity_occupancy.mjs";
 
 export const STEAM_REVIEW_SOURCE_VERSION = "steam-schinese-reviews-v1";
 export const STEAM_EARLY_ACCESS_TAG_ID = "493";
@@ -265,6 +266,7 @@ export async function collectSteamReviewOpportunities(options = {}) {
   const fetchAppDetailsImpl = options.fetchAppDetailsImpl
     ?? ((appId) => fetchSteamOpportunityAppDetails(appId, sourceOptions));
   const concurrency = boundedInteger(options.concurrency, 2, 1, 10);
+  const reportDate = /^\d{4}-\d{2}-\d{2}$/.test(String(options.reportDate ?? "")) ? options.reportDate : todayInShanghai();
   const scan = await scanCatalogImpl(sourceOptions);
   const candidates = prefilterSteamReviewCandidates(scan.candidates ?? []);
   const opportunities = [];
@@ -280,13 +282,18 @@ export async function collectSteamReviewOpportunities(options = {}) {
       );
       if (reviewResult.failure) sourceFailures.push(reviewResult.failure);
       const reviewSummary = reviewResult.value ?? unknownReviewSummary();
+      const thresholdLanes = evaluateSteamReviewOpportunity({
+        reviewSummary,
+        catalogEarlyAccess: candidate.earlyAccessTag === true,
+        storeEarlyAccess: true
+      }).matchedRules;
       const storeEvidenceRequired = candidate.earlyAccessTag === true
-        && evaluateSteamReviewOpportunity({
-          reviewSummary,
-          catalogEarlyAccess: true,
-          storeEarlyAccess: true
-        }).matchedRules.includes("ea_mobile_high_traction");
-      const detailsResult = storeEvidenceRequired
+        && thresholdLanes.includes("ea_mobile_high_traction");
+      // Every review-threshold match needs official AppDetails for the occupancy policy. Only the
+      // EA store-state confirmation keeps blocking the scan on failure; a heat-only lookup failure
+      // leaves that single record as needs_evidence so it is retried on the next weekly scan.
+      const detailsRequested = thresholdLanes.length > 0;
+      const detailsResult = detailsRequested
         ? await safeSourceCall("appdetails", candidate.appId, () => fetchAppDetailsImpl(candidate.appId))
         : { value: null, failure: null };
       if (storeEvidenceRequired && detailsResult.failure) sourceFailures.push(detailsResult.failure);
@@ -297,11 +304,12 @@ export async function collectSteamReviewOpportunities(options = {}) {
         sourceFailures.push(sourceFailure("appdetails", candidate.appId, "official store details unavailable"));
       }
       const storeEarlyAccess = storeEvidenceRequired ? officialStoreEarlyAccess(detailsResult.value) : null;
-      const evaluation = evaluateSteamReviewOpportunity({
+      const occupancy = detailsRequested ? describeSteamReviewOccupancy(detailsResult.value, { reportDate }) : null;
+      const evaluation = applySteamReviewOccupancy(evaluateSteamReviewOpportunity({
         reviewSummary,
         catalogEarlyAccess: candidate.earlyAccessTag,
         storeEarlyAccess
-      });
+      }), occupancy, { detailsRequested });
 
       return {
         appId: candidate.appId,
@@ -318,7 +326,8 @@ export async function collectSteamReviewOpportunities(options = {}) {
         matchedRules: evaluation.matchedRules,
         primaryLane: evaluation.primaryLane,
         missingEvidence: evaluation.missingEvidence,
-        exclusionReasons: evaluation.exclusionReasons
+        exclusionReasons: evaluation.exclusionReasons,
+        occupancy
       };
     }));
     opportunities.push(...records);
@@ -543,6 +552,10 @@ function qualificationPositiveRate(reviewSummary) {
     return totalReviews === 0 ? 0 : (positiveReviews / totalReviews) * 100;
   }
   return Number(reviewSummary?.positiveRate);
+}
+
+function todayInShanghai() {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Shanghai", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
 }
 
 function stringOrNull(value) {

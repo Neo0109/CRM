@@ -28,7 +28,21 @@
     ],
     "preserve_all_matched_rules": true,
     "formal_lead_minimum": null,
-    "formal_lead_maximum": null
+    "formal_lead_maximum": null,
+    "occupancy_policy": {
+      "approved_by": "Neo",
+      "approved_on": "2026-12-15",
+      "implementation": "automations/jobs/steam_review_opportunity_occupancy.mjs",
+      "exclude_domestic_major_developer_or_publisher": true,
+      "china_heat_ops_max_days_since_release": 730,
+      "unknown_release_date": "needs_evidence",
+      "heat_only_appdetails_failure": "needs_evidence_without_blocking_scan",
+      "flag_only": [
+        "overseas_major",
+        "free_online_multiplayer",
+        "domestic_indie_publisher"
+      ]
+    }
   },
   "delivery_guardrails": {
     "full_catalog_scan_required": true,
@@ -58,7 +72,8 @@
       "exponential_backoff": true,
       "jitter": true,
       "catalog_page_pacing": true,
-      "appdetails_only_when_store_ea_evidence_required": true
+      "appdetails_only_when_store_ea_evidence_required": false,
+      "appdetails_for_every_review_threshold_match": true
     }
   }
 }

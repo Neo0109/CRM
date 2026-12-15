@@ -79,26 +79,86 @@
     "1002": {
       "type": "game",
       "name": "EA Below Rate",
-      "genres": [{ "id": "70", "description": "抢先体验" }],
-      "categories": []
+      "genres": [
+        {
+          "id": "70",
+          "description": "抢先体验"
+        }
+      ],
+      "categories": [],
+      "developers": [
+        "Fixture Studio 1002"
+      ],
+      "publishers": [
+        "Fixture Publisher 1002"
+      ],
+      "release_date": {
+        "coming_soon": false,
+        "date": "Jan 10, 2026"
+      }
     },
     "1003": {
       "type": "game",
       "name": "EA At Threshold",
-      "genres": [{ "id": "70", "description": "Early Access" }],
-      "categories": []
+      "genres": [
+        {
+          "id": "70",
+          "description": "Early Access"
+        }
+      ],
+      "categories": [],
+      "developers": [
+        "Fixture Studio 1003"
+      ],
+      "publishers": [
+        "Fixture Publisher 1003"
+      ],
+      "release_date": {
+        "coming_soon": false,
+        "date": "Jan 10, 2026"
+      }
     },
     "1004": {
       "type": "game",
       "name": "China Heat Any Rate",
-      "genres": [{ "id": "2", "description": "Strategy" }],
-      "categories": []
+      "genres": [
+        {
+          "id": "2",
+          "description": "Strategy"
+        }
+      ],
+      "categories": [],
+      "developers": [
+        "Fixture Studio 1004"
+      ],
+      "publishers": [
+        "Fixture Publisher 1004"
+      ],
+      "release_date": {
+        "coming_soon": false,
+        "date": "Jan 10, 2026"
+      }
     },
     "1005": {
       "type": "game",
       "name": "Both Lanes",
-      "genres": [{ "id": "70", "description": "Early Access" }],
-      "categories": []
+      "genres": [
+        {
+          "id": "70",
+          "description": "Early Access"
+        }
+      ],
+      "categories": [],
+      "developers": [
+        "Fixture Studio 1005"
+      ],
+      "publishers": [
+        "Fixture Publisher 1005"
+      ],
+      "release_date": {
+        "coming_soon": false,
+        "date": "Jan 10, 2026"
+      }
     }
   },
   "threshold_cases": [
@@ -106,7 +166,11 @@
       "name": "999 reviews at 80 percent fails EA",
       "catalog_early_access": true,
       "store_early_access": true,
-      "review_summary": { "status": "available", "total_reviews": 999, "positive_rate": 80 },
+      "review_summary": {
+        "status": "available",
+        "total_reviews": 999,
+        "positive_rate": 80
+      },
       "expected_rules": [],
       "expected_primary_lane": null
     },
@@ -114,7 +178,11 @@
       "name": "1000 reviews at 79.99 percent fails EA",
       "catalog_early_access": true,
       "store_early_access": true,
-      "review_summary": { "status": "available", "total_reviews": 1000, "positive_rate": 79.99 },
+      "review_summary": {
+        "status": "available",
+        "total_reviews": 1000,
+        "positive_rate": 79.99
+      },
       "expected_rules": [],
       "expected_primary_lane": null
     },
@@ -122,24 +190,43 @@
       "name": "1000 reviews at 80 percent passes EA",
       "catalog_early_access": true,
       "store_early_access": true,
-      "review_summary": { "status": "available", "total_reviews": 1000, "positive_rate": 80 },
-      "expected_rules": ["ea_mobile_high_traction"],
+      "review_summary": {
+        "status": "available",
+        "total_reviews": 1000,
+        "positive_rate": 80
+      },
+      "expected_rules": [
+        "ea_mobile_high_traction"
+      ],
       "expected_primary_lane": "ea_mobile_high_traction"
     },
     {
       "name": "10000 reviews at any positive rate passes China heat",
       "catalog_early_access": false,
       "store_early_access": false,
-      "review_summary": { "status": "available", "total_reviews": 10000, "positive_rate": 0.01 },
-      "expected_rules": ["china_heat_ops"],
+      "review_summary": {
+        "status": "available",
+        "total_reviews": 10000,
+        "positive_rate": 0.01
+      },
+      "expected_rules": [
+        "china_heat_ops"
+      ],
       "expected_primary_lane": "china_heat_ops"
     },
     {
       "name": "both matches preserve both rules and prefer China heat",
       "catalog_early_access": true,
       "store_early_access": true,
-      "review_summary": { "status": "available", "total_reviews": 20000, "positive_rate": 80 },
-      "expected_rules": ["ea_mobile_high_traction", "china_heat_ops"],
+      "review_summary": {
+        "status": "available",
+        "total_reviews": 20000,
+        "positive_rate": 80
+      },
+      "expected_rules": [
+        "ea_mobile_high_traction",
+        "china_heat_ops"
+      ],
       "expected_primary_lane": "china_heat_ops"
     }
   ]
