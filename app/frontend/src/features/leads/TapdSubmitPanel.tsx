@@ -2,22 +2,53 @@ import { ExternalLink, Send } from "lucide-react";
 import { useState } from "react";
 import { submitLeadToTapd } from "../../api";
 import type { Lead, TapdStoryKey } from "../../types";
+import "./tapd-submit.css";
 
 const platformOptions = ["PC", "手游", "小游戏"];
 const licenseOptions = ["未办理", "办理中", "已有"];
 const regionOptions = ["大陆", "港澳台", "日韩", "东南亚", "欧美", "其他"];
 const roundOptions = ["首评", "复评", "三评"];
+const completionPresets = ["demo", "测试版", "正式版"];
 const storyKeys: TapdStoryKey[] = ["达冈", "HOW", "飞鸟", "运营"];
 
 const statusText: Record<string, string> = {
-  queued: "排队中：台式机下次轮询时建单",
+  queued: "排队中",
   submitting: "建单中",
   done: "已提测",
   failed: "提测失败"
 };
+const statusHint: Record<string, string> = {
+  queued: "台式机下次轮询时建单"
+};
 
 function toggle(list: string[], value: string) {
   return list.includes(value) ? list.filter((item) => item !== value) : [...list, value];
+}
+
+function ChoiceGroup({ label, options, selected, onPick, multiple = false }: {
+  label: string;
+  options: string[];
+  selected: string[];
+  onPick: (value: string) => void;
+  multiple?: boolean;
+}) {
+  return <div className="tapd-field">
+    <span className="tapd-label">{label}{multiple && <em>可多选</em>}</span>
+    <div className={multiple ? "tapd-pills" : "tapd-segmented"} role={multiple ? "group" : "radiogroup"} aria-label={label}>
+      {options.map((item) => {
+        const on = selected.includes(item);
+        return <button
+          key={item}
+          type="button"
+          className={on ? "active" : ""}
+          aria-pressed={multiple ? on : undefined}
+          role={multiple ? undefined : "radio"}
+          aria-checked={multiple ? undefined : on}
+          onClick={() => onPick(item)}
+        >{item}</button>;
+      })}
+    </div>
+  </div>;
 }
 
 export function TapdSubmitPanel({ lead, onRefresh }: { lead: Lead; onRefresh: () => Promise<void> }) {
@@ -50,34 +81,64 @@ export function TapdSubmitPanel({ lead, onRefresh }: { lead: Lead; onRefresh: ()
     }
   }
 
-  return <div className="form-section detail-section" data-section="tapd-submit">
-    <h3>TAPD 提测</h3>
-    {submission && <p className="muted">
-      {statusText[submission.status] ?? submission.status} · {submission.round} · {submission.platforms.join("、")}
-      {submission.requested_by ? ` · ${submission.requested_by.display_name}` : ""}
-      {submission.status === "failed" && submission.error ? `：${submission.error}` : ""}
-    </p>}
-    {submission?.status === "done" && <div className="chip-list">
-      {storyKeys.filter((key) => submission.stories[key]).map((key) => (
-        <a className="chip contact-chip-link" key={key} href={submission.stories[key]} target="_blank" rel="noreferrer"><ExternalLink size={12} /><span className="chip-label">{key}</span></a>
-      ))}
+  const tone = submission ? (submission.status === "done" ? "success" : submission.status === "failed" ? "danger" : "warning") : "";
+
+  return <div className="form-section detail-section tapd-panel" data-section="tapd-submit">
+    <div className="tapd-head">
+      <h3>TAPD 提测</h3>
+      {submission && <span className={`tapd-badge ${tone}`}>{statusText[submission.status] ?? submission.status}</span>}
+    </div>
+
+    {submission && <div className="tapd-status">
+      <p>
+        {submission.round} · {submission.platforms.join("、")}
+        {submission.requested_by ? ` · ${submission.requested_by.display_name}` : ""}
+        {statusHint[submission.status] ? ` · ${statusHint[submission.status]}` : ""}
+      </p>
+      {submission.status === "failed" && submission.error && <p className="tapd-error">{submission.error}</p>}
+      {submission.status === "done" && <div className="tapd-story-links">
+        {storyKeys.filter((key) => submission.stories[key]).map((key) => (
+          <a key={key} href={submission.stories[key]} target="_blank" rel="noreferrer"><ExternalLink size={12} />{key}</a>
+        ))}
+      </div>}
     </div>}
-    {!open && !locked && <button className="ghost-button" type="button" onClick={() => setOpen(true)}>
-      <Send size={16} /> {submission?.status === "failed" ? "重新提测" : submission?.status === "done" ? "再次提测" : "提测到 TAPD"}
+
+    {!open && !locked && <button className="tapd-open-button" type="button" disabled={!lead.team} onClick={() => setOpen(true)}>
+      <Send size={15} /> {submission?.status === "failed" ? "重新提测" : submission?.status === "done" ? "再次提测" : "提测到 TAPD"}
     </button>}
-    {open && !locked && <div className="form-grid two">
-      <label className="field"><span>轮次</span><select value={round} onChange={(event) => setRound(event.target.value)}>{roundOptions.map((item) => <option key={item}>{item}</option>)}</select></label>
-      <label className="field"><span>完成度</span><input value={completion} onChange={(event) => setCompletion(event.target.value)} /></label>
-      <label className="field"><span>版号</span><select value={license} onChange={(event) => setLicense(event.target.value)}>{licenseOptions.map((item) => <option key={item}>{item}</option>)}</select></label>
-      <div className="field"><span>试玩平台</span><div>{platformOptions.map((item) => <label key={item}><input type="checkbox" checked={platforms.includes(item)} onChange={() => setPlatforms(toggle(platforms, item))} /> {item} </label>)}</div></div>
-      <div className="field"><span>可代理地区</span><div>{regionOptions.map((item) => <label key={item}><input type="checkbox" checked={regions.includes(item)} onChange={() => setRegions(toggle(regions, item))} /> {item} </label>)}</div></div>
-      <div className="field"><span>标题预览</span><strong>{title}</strong></div>
-      <div>
-        <button className="primary-button" type="button" disabled={busy || !lead.team} onClick={() => void submit()}>{busy ? "提交中…" : "确认提测"}</button>
-        <button className="ghost-button" type="button" disabled={busy} onClick={() => setOpen(false)}>取消</button>
+
+    {open && !locked && <div className="tapd-form">
+      <div className={`tapd-preview ${lead.team ? "" : "warn"}`}>
+        <span>将创建</span>
+        <strong>{title}</strong>
+      </div>
+
+      <ChoiceGroup label="轮次" options={roundOptions} selected={[round]} onPick={setRound} />
+      <ChoiceGroup label="试玩平台" options={platformOptions} selected={platforms} onPick={(v) => setPlatforms(toggle(platforms, v))} multiple />
+
+      <div className="tapd-field">
+        <span className="tapd-label">完成度</span>
+        <div className="tapd-completion">
+          <input value={completion} onChange={(event) => setCompletion(event.target.value)} placeholder="如 demo / 测试版 / 正式版" />
+          <div className="tapd-pills small">
+            {completionPresets.map((item) => <button key={item} type="button" className={completion === item ? "active" : ""} onClick={() => setCompletion(item)}>{item}</button>)}
+          </div>
+        </div>
+      </div>
+
+      <ChoiceGroup label="版号" options={licenseOptions} selected={[license]} onPick={setLicense} />
+      <ChoiceGroup label="可代理地区" options={regionOptions} selected={regions} onPick={(v) => setRegions(toggle(regions, v))} multiple />
+
+      <div className="tapd-actions">
+        <span className="tapd-note">4 条需求 · 运营单由 TAPD 自动生成</span>
+        <div>
+          <button className="ghost-button" type="button" disabled={busy} onClick={() => setOpen(false)}>取消</button>
+          <button className="primary-button" type="button" disabled={busy || !lead.team} onClick={() => void submit()}>{busy ? "提交中…" : "确认提测"}</button>
+        </div>
       </div>
     </div>}
-    {!lead.team && !locked && <p className="muted">缺少研发/团队名，先在「核心复核」里补上团队再提测。</p>}
-    {message && <p className="muted">{message}</p>}
+
+    {!lead.team && !locked && <p className="tapd-hint warn">缺少研发/团队名，先在「核心复核」里补上团队再提测。</p>}
+    {message && <p className="tapd-hint">{message}</p>}
   </div>;
 }
