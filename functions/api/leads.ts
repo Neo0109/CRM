@@ -1,4 +1,4 @@
-import { json, readLeads, requireAccess, syncReportFromRepository, todayInShanghai, type PagesContext } from "../_lib/crm";
+import { hasSyncedReport, json, readLeads, requireAccess, syncReportFromRepository, todayInShanghai, type PagesContext } from "../_lib/crm";
 
 export const onRequestGet = async ({ request, env }: PagesContext) => {
   const denied = await requireAccess(request, env);
@@ -7,13 +7,12 @@ export const onRequestGet = async ({ request, env }: PagesContext) => {
   try {
     const today = todayInShanghai();
     const yesterday = offsetDate(today, -1);
-    const existingLeads = await readLeads(env);
 
-    if (!hasSyncedReport(existingLeads, yesterday)) {
+    if (!(await hasSyncedReport(env, yesterday))) {
       await syncReportFromRepository(env, yesterday).catch(() => null);
     }
 
-    if (!hasSyncedReport(existingLeads, today)) {
+    if (!(await hasSyncedReport(env, today))) {
       await syncReportFromRepository(env, today).catch(() => null);
     }
 
@@ -22,10 +21,6 @@ export const onRequestGet = async ({ request, env }: PagesContext) => {
     return json({ error: error instanceof Error ? error.message : "Unknown error" }, 500);
   }
 };
-
-function hasSyncedReport(leads: Awaited<ReturnType<typeof readLeads>>, reportDate: string) {
-  return leads.some((lead) => lead.first_seen === reportDate || (lead.notes ?? "").includes(`日报 ${reportDate}`));
-}
 
 function offsetDate(dateKey: string, days: number) {
   const [year, month, day] = dateKey.split("-").map(Number);
