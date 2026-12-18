@@ -225,6 +225,21 @@ export function updateLead(id: string, patch: Partial<Lead>) {
   });
 }
 
+export type TapdSubmitInput = {
+  round: string;
+  platforms: string[];
+  completion: string;
+  license: string;
+  regions: string[];
+};
+
+export function submitLeadToTapd(id: string, input: TapdSubmitInput) {
+  return request<Lead>(`/api/leads/${encodeURIComponent(id)}/tapd-submit`, {
+    method: "POST",
+    body: JSON.stringify(input)
+  });
+}
+
 export function excelExportUrl(password: string, options?: { scope: "monthly-vision"; month: string }) {
   const params = new URLSearchParams({ password });
   if (options) {
