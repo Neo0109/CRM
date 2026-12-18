@@ -35,7 +35,7 @@ export function TapdSubmitPanel({ lead, onRefresh }: { lead: Lead; onRefresh: ()
 
   async function submit() {
     if (!platforms.length) { setMessage("至少选一个平台"); return; }
-    if (!window.confirm(`确认提测到 TAPD？\n${title}\n会建达冈、HOW、飞鸟三条需求（运营单自动生成），并通知四组评测人员。`)) return;
+    if (!window.confirm(`确认提测到 TAPD？\n${title}\n共 4 条需求：达冈、HOW、飞鸟 3 条由脚本建，运营单由 TAPD 系统自动生成。建好后会通知四组评测人员。`)) return;
     setBusy(true);
     setMessage(null);
     try {
