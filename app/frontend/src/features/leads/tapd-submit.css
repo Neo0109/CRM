@@ -1,0 +1,149 @@
+/* TAPD 提测面板：样式全部限定在 .tapd-panel 下 */
+.tapd-panel { gap: 12px; }
+.tapd-panel .tapd-head { align-items: center; display: flex; gap: 8px; justify-content: space-between; }
+
+.tapd-panel .tapd-badge {
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1;
+  padding: 5px 10px;
+}
+.tapd-panel .tapd-badge.success { background: var(--status-success-bg); border-color: var(--status-success-border); color: var(--status-success-text); }
+.tapd-panel .tapd-badge.warning { background: var(--status-warning-bg); border-color: var(--status-warning-border); color: var(--status-warning-text); }
+.tapd-panel .tapd-badge.danger { background: var(--status-danger-bg); border-color: var(--status-danger-border); color: var(--status-danger-text); }
+
+.tapd-panel .tapd-status { display: grid; gap: 8px; }
+.tapd-panel .tapd-status p { color: var(--text-secondary); font-size: 13px; margin: 0; }
+.tapd-panel .tapd-error { color: var(--status-danger-text) !important; }
+.tapd-panel .tapd-story-links { display: grid; gap: 6px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.tapd-panel .tapd-story-links a {
+  align-items: center;
+  background: var(--surface-info);
+  border: 1px solid var(--border-info);
+  border-radius: var(--radius-control);
+  color: var(--text-info);
+  display: inline-flex;
+  font-size: 12px;
+  font-weight: 800;
+  gap: 4px;
+  justify-content: center;
+  padding: 7px 6px;
+  text-decoration: none;
+}
+.tapd-panel .tapd-story-links a:hover { background: #e0f2fe; border-color: #7dd3fc; }
+
+.tapd-panel .tapd-open-button {
+  align-items: center;
+  background: var(--surface-card);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-control);
+  color: var(--text-primary);
+  cursor: pointer;
+  display: flex;
+  font-size: 13px;
+  font-weight: 800;
+  gap: 6px;
+  justify-content: center;
+  min-height: 40px;
+  width: 100%;
+}
+.tapd-panel .tapd-open-button:hover:not(:disabled) { background: var(--surface-info); border-color: var(--action-primary); border-style: solid; color: var(--action-primary-strong); }
+.tapd-panel .tapd-open-button:disabled { cursor: not-allowed; opacity: 0.5; }
+
+.tapd-panel .tapd-form { display: grid; gap: 14px; }
+
+.tapd-panel .tapd-preview {
+  background: var(--surface-info);
+  border: 1px solid var(--border-info);
+  border-radius: var(--radius-control);
+  display: grid;
+  gap: 4px;
+  padding: 10px 12px;
+}
+.tapd-panel .tapd-preview span { color: var(--text-info); font-size: 11px; font-weight: 800; }
+.tapd-panel .tapd-preview strong { color: var(--text-navy-soft); font-size: 14px; line-height: 1.45; word-break: break-word; }
+.tapd-panel .tapd-preview.warn { background: var(--status-warning-bg); border-color: var(--status-warning-border); }
+.tapd-panel .tapd-preview.warn span { color: var(--status-warning-text); }
+
+.tapd-panel .tapd-field { display: grid; gap: 6px; }
+.tapd-panel .tapd-label { color: var(--text-secondary); font-size: 12px; font-weight: 800; }
+.tapd-panel .tapd-label em { color: var(--text-tertiary); font-style: normal; font-weight: 600; margin-left: 6px; }
+
+/* 单选：分段控件 */
+.tapd-panel .tapd-segmented {
+  background: var(--surface-muted);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-control);
+  display: grid;
+  gap: 2px;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  padding: 3px;
+}
+.tapd-panel .tapd-segmented button {
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 700;
+  min-height: 32px;
+}
+.tapd-panel .tapd-segmented button:hover { color: var(--text-primary); }
+.tapd-panel .tapd-segmented button.active {
+  background: var(--surface-card-strong);
+  box-shadow: 0 1px 2px rgba(22, 24, 29, 0.08), 0 0 0 1px var(--border-default);
+  color: var(--text-primary);
+}
+
+/* 多选：胶囊 */
+.tapd-panel .tapd-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.tapd-panel .tapd-pills button {
+  background: var(--surface-card);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  color: var(--text-slate);
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 700;
+  min-height: 32px;
+  padding: 0 14px;
+}
+.tapd-panel .tapd-pills button:hover { border-color: var(--action-primary); color: var(--action-primary-strong); }
+.tapd-panel .tapd-pills button.active { background: var(--action-primary); border-color: var(--action-primary); color: var(--text-inverse); }
+.tapd-panel .tapd-pills.small button { font-size: 12px; min-height: 26px; padding: 0 10px; }
+.tapd-panel .tapd-pills.small button.active { background: var(--surface-info); border-color: var(--border-info); color: var(--text-info); }
+
+.tapd-panel .tapd-completion { display: grid; gap: 6px; }
+.tapd-panel .tapd-completion input {
+  background: #fff;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-control);
+  color: var(--text-primary);
+  font-size: 13px;
+  min-height: 36px;
+  outline: 0;
+  padding: 0 10px;
+  width: 100%;
+}
+.tapd-panel .tapd-completion input:focus { border-color: var(--action-primary); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15); }
+
+.tapd-panel .tapd-actions {
+  align-items: center;
+  border-top: 1px solid var(--border-default);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: space-between;
+  padding-top: 12px;
+}
+.tapd-panel .tapd-actions > div { display: flex; gap: 8px; margin-left: auto; }
+.tapd-panel .tapd-actions .primary-button,
+.tapd-panel .tapd-actions .ghost-button { font-size: 13px; font-weight: 800; min-height: 34px; padding: 0 16px; width: auto; }
+.tapd-panel .tapd-note { color: var(--text-tertiary); font-size: 12px; }
+
+.tapd-panel .tapd-hint { color: var(--text-secondary); font-size: 12px; margin: 0; }
+.tapd-panel .tapd-hint.warn { color: var(--status-warning-text); }
