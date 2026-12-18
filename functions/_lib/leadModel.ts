@@ -29,6 +29,22 @@ export type StoreSnapshot = {
   fetched_at: string | null;
 };
 
+export type TapdSubmissionStatus = "queued" | "submitting" | "done" | "failed";
+export type TapdStoryKey = "达冈" | "HOW" | "飞鸟" | "运营";
+export type TapdSubmission = {
+  status: TapdSubmissionStatus;
+  round: string;
+  platforms: string[];
+  completion: string;
+  license: string;
+  regions: string[];
+  requested_at: string;
+  requested_by: { username: string; display_name: string } | null;
+  stories: Partial<Record<TapdStoryKey, string>>;
+  error: string | null;
+  updated_at: string;
+};
+
 export type Lead = {
   id: string;
   project: string;
@@ -81,6 +97,7 @@ export type Lead = {
   first_seen: string;
   notes: string | null;
   store_snapshot: StoreSnapshot | null;
+  tapd_submission?: TapdSubmission | null;
 };
 
 export type ExportLead = Omit<Lead, "priority"> & {
@@ -199,7 +216,8 @@ export function normalizeLead(raw: Partial<Lead>, options: NormalizeLeadOptions 
     follow_up_interval: valueOrNull(raw.follow_up_interval),
     first_seen: firstSeen,
     notes: valueOrNull(raw.notes),
-    store_snapshot: normalizeStoreSnapshot(raw.store_snapshot)
+    store_snapshot: normalizeStoreSnapshot(raw.store_snapshot),
+    tapd_submission: normalizeTapdSubmission(raw.tapd_submission)
   };
 }
 
@@ -325,7 +343,9 @@ export function mergeLead(current: Lead, incoming: Lead): Lead {
     links: mergeStringArrays(current.links, incoming.links),
     notes: mergeNotes(current.notes, incoming.notes),
     // Store facts are refreshed by every scan; keep the old snapshot only when the new one is missing.
-    store_snapshot: incoming.store_snapshot ?? current.store_snapshot
+    store_snapshot: incoming.store_snapshot ?? current.store_snapshot,
+    // TAPD submission state is owned by the CRM, never by daily reports.
+    tapd_submission: current.tapd_submission ?? null
   });
 }
 
@@ -682,4 +702,40 @@ export function normalizeStoreSnapshot(value: unknown): StoreSnapshot | null {
     fetched_at: valueOrNull(raw.fetched_at)
   };
   return snapshot.cover_image || snapshot.screenshots.length ? snapshot : null;
+}
+
+const tapdStatuses: TapdSubmissionStatus[] = ["queued", "submitting", "done", "failed"];
+export const tapdStoryKeys: TapdStoryKey[] = ["达冈", "HOW", "飞鸟", "运营"];
+
+export function normalizeTapdSubmission(value: unknown): TapdSubmission | null {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return null;
+  const raw = value as Record<string, unknown>;
+  const status = tapdStatuses.find((item) => item === raw.status);
+  if (!status) return null;
+  const strings = (input: unknown) => Array.isArray(input)
+    ? input.filter((item): item is string => typeof item === "string" && item.trim().length > 0).map((item) => item.trim())
+    : [];
+  const text = (input: unknown, fallback: string) => typeof input === "string" && input.trim() ? input.trim() : fallback;
+  const storiesRaw = raw.stories && typeof raw.stories === "object" && !Array.isArray(raw.stories) ? raw.stories as Record<string, unknown> : {};
+  const stories: Partial<Record<TapdStoryKey, string>> = {};
+  for (const key of tapdStoryKeys) {
+    const url = storiesRaw[key];
+    if (typeof url === "string" && /^https:\/\/www\.tapd\.cn\//.test(url)) stories[key] = url;
+  }
+  const by = raw.requested_by && typeof raw.requested_by === "object" ? raw.requested_by as Record<string, unknown> : null;
+  return {
+    status,
+    round: text(raw.round, "首评"),
+    platforms: strings(raw.platforms),
+    completion: text(raw.completion, "demo"),
+    license: text(raw.license, "未办理"),
+    regions: strings(raw.regions),
+    requested_at: text(raw.requested_at, ""),
+    requested_by: by && typeof by.username === "string"
+      ? { username: by.username, display_name: typeof by.display_name === "string" ? by.display_name : by.username }
+      : null,
+    stories,
+    error: typeof raw.error === "string" && raw.error.trim() ? raw.error.trim().slice(0, 500) : null,
+    updated_at: text(raw.updated_at, "")
+  };
 }
