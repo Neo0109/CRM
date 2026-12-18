@@ -8,6 +8,7 @@ import { Select, TextareaField, TextField } from "./leadControls";
 import { applySteamLinkToLead, buildLeadLinkShortcuts, contactLabel, linkLabel, normalizeSteamLinkInput, normalizedLinkHref, visibleContacts, type NormalizedSteamLink } from "./leadLinks";
 import { cleanHumanLeadText } from "./leadHumanFields";
 import { buildLeadReviewChecklist, type LeadReviewChecklistItem } from "./leadReviewChecklist";
+import { TapdSubmitPanel } from "./TapdSubmitPanel";
 import { buildQuickActionSpecs, isTestingOverdue, reviewPatchForBucket, stageFromBucket, type QuickActionSpec } from "./leadWorkflow";
 
 export function LeadDetail({ lead, onPatch, missingLinksMode }: { lead: Lead | null; onPatch: (id: string, patch: Partial<Lead>) => Promise<void>; missingLinksMode: boolean }) {
@@ -79,6 +80,7 @@ export function LeadDetail({ lead, onPatch, missingLinksMode }: { lead: Lead | n
 
     <QuickActions lead={draft} onPatch={onPatch} missingLinksMode={missingLinksMode} />
     <BucketButtons lead={draft} onMove={moveDraft} />
+    <TapdSubmitPanel lead={lead} onRefresh={() => onPatch(lead.id, {})} />
 
     <section className="review-command-card">
       <div className="review-command-summary">
