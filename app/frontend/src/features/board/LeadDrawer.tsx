@@ -3,6 +3,7 @@ import { useEffect } from "react";
 import { LeadEvidencePanel } from "../../LeadEvidencePanel";
 import type { Lead } from "../../types";
 import { ContactChips, QuickActions } from "../leads/LeadDetail";
+import { TapdSubmitPanel } from "../leads/TapdSubmitPanel";
 import { buildCardChecks, formatCompactCount, leadReleaseLabel, leadScreenshots, steamStoreUrl, teamLine } from "./boardModel";
 import { LeadCover } from "./LeadCard";
 
@@ -59,6 +60,7 @@ export function LeadDrawer({ lead, onClose, onPatch }: LeadDrawerProps) {
           <ContactChips lead={lead} />
           {store && <a className="board-store-link" href={store} target="_blank" rel="noreferrer"><ExternalLink size={13} />Steam 商店页</a>}
         </section>
+        <TapdSubmitPanel key={lead.id} lead={lead} onRefresh={() => onPatch(lead.id, {})} />
         <LeadEvidencePanel lead={lead} />
       </div>
       <div className="board-drawer-actions">
