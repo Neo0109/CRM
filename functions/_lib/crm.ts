@@ -32,7 +32,7 @@ export {
   leadsFromReport,
   toCsv
 } from "./leadModel";
-export type { Lead } from "./leadModel";
+export type { Lead, TapdSubmission, TapdStoryKey } from "./leadModel";
 
 const reportRepoFullName = "Neo0109/CRM";
 const reportBranch = "main";
@@ -246,6 +246,15 @@ export async function hasSyncedReport(env: Env, reportDate: string): Promise<boo
     console.warn("hasSyncedReport query failed", error);
     return false;
   }
+}
+
+export async function readLeadsByTapdStatus(env: Env, status: string, limit = 20): Promise<Lead[]> {
+  const response = await supabaseFetch(
+    env,
+    `/rest/v1/crm_leads?select=id,data&id=not.like.__crm_*&data->tapd_submission->>status=eq.${encodeURIComponent(status)}&order=updated_at.asc&limit=${limit}`
+  );
+  const rows = (await response.json()) as { id: string; data: Lead }[];
+  return rows.filter((row) => !isSystemLeadRow(row)).map((row) => normalizeLead(row.data));
 }
 
 function isSystemLeadRow(row: { id?: string | null; data?: Partial<Lead> & { type?: string } | null }) {
