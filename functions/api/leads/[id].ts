@@ -7,12 +7,13 @@ export const onRequestPatch = async ({ request, env, params }: PagesContext) => 
 
   try {
     const id = String(params.id);
-    const patch = (await request.json()) as Partial<Lead>;
+    // tapd_submission is only changed by the TAPD endpoints; a stale page draft must not overwrite it.
+    const { tapd_submission: _ignoredTapd, ...patch } = (await request.json()) as Partial<Lead>;
     const before = await readLeadById(env, id);
 
     if (!before) return json({ error: "Lead not found" }, 404);
 
-    const updated = { ...before, ...patch, id: before.id, first_seen: before.first_seen };
+    const updated = { ...before, ...patch, id: before.id, first_seen: before.first_seen, tapd_submission: before.tapd_submission ?? null };
     const changeSource = parseDecisionChangeSource(request.headers.get("x-crm-change-source"));
     const learningEvent = buildDecisionEvent(before, updated, actor, undefined, changeSource);
     await writeLeads(env, [updated]);
