@@ -28,6 +28,21 @@ export type StoreSnapshot = {
   fetched_at: string | null;
 };
 
+export type TapdStoryKey = "达冈" | "HOW" | "飞鸟" | "运营";
+export type TapdSubmission = {
+  status: "queued" | "submitting" | "done" | "failed";
+  round: string;
+  platforms: string[];
+  completion: string;
+  license: string;
+  regions: string[];
+  requested_at: string;
+  requested_by: { username: string; display_name: string } | null;
+  stories: Partial<Record<TapdStoryKey, string>>;
+  error: string | null;
+  updated_at: string;
+};
+
 export type Lead = {
   id: string;
   project: string;
@@ -77,6 +92,7 @@ export type Lead = {
   first_seen: string;
   notes: string | null;
   store_snapshot?: StoreSnapshot | null;
+  tapd_submission?: TapdSubmission | null;
 };
 
 export type InteractionActor = {
