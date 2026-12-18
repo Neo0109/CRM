@@ -230,6 +230,24 @@ export async function readLeadById(env: Env, id: string): Promise<Lead | null> {
   return normalizeLead(row.data);
 }
 
+export async function hasSyncedReport(env: Env, reportDate: string): Promise<boolean> {
+  if (!reportDatePattern.test(reportDate)) return false;
+  // Ask Supabase for a single matching row instead of loading every lead.
+  const filter = `(data->>first_seen.eq.${reportDate},data->>notes.like.*日报 ${reportDate}*)`;
+  try {
+    const response = await supabaseFetch(
+      env,
+      `/rest/v1/crm_leads?select=id&id=not.like.__crm_*&or=${encodeURIComponent(filter)}&limit=1`
+    );
+    const rows = (await response.json()) as { id: string }[];
+    return rows.length > 0;
+  } catch (error) {
+    // Fall back to attempting the sync; syncReportFromRepository is idempotent.
+    console.warn("hasSyncedReport query failed", error);
+    return false;
+  }
+}
+
 function isSystemLeadRow(row: { id?: string | null; data?: Partial<Lead> & { type?: string } | null }) {
   return Boolean(
     row.id?.startsWith("__crm_")
