@@ -218,6 +218,18 @@ export async function readLeads(env: Env): Promise<Lead[]> {
   throw new Error(`readLeads exceeded ${maxLeadPages * leadPageSize} rows; refusing to return a truncated Lead set`);
 }
 
+export async function readLeadById(env: Env, id: string): Promise<Lead | null> {
+  if (!id || id.startsWith("__crm_")) return null;
+  const response = await supabaseFetch(
+    env,
+    `/rest/v1/crm_leads?select=id,data&id=eq.${encodeURIComponent(id)}&limit=1`
+  );
+  const rows = (await response.json()) as { id: string; data: Lead }[];
+  const row = rows[0];
+  if (!row || isSystemLeadRow(row)) return null;
+  return normalizeLead(row.data);
+}
+
 function isSystemLeadRow(row: { id?: string | null; data?: Partial<Lead> & { type?: string } | null }) {
   return Boolean(
     row.id?.startsWith("__crm_")
