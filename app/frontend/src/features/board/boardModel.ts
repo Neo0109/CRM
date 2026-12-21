@@ -20,8 +20,8 @@ export function isBoardLead(lead: Lead) {
   return lead.bucket !== "淘汰池";
 }
 
-// 「全部」只放还要处理的产品；测试中、跟进中只在点对应按钮时显示（搜索时仍然能搜到）。
-export const hiddenFromAllBuckets: Bucket[] = ["测试中", "跟进中"];
+// 「全部」只放还要处理的产品；测试中、跟进中、观察池只在点对应按钮时显示（搜索时仍然能搜到）。
+export const hiddenFromAllBuckets: Bucket[] = ["测试中", "跟进中", "观察池"];
 
 function inAllView(lead: Lead) {
   return !hiddenFromAllBuckets.includes(lead.bucket);
