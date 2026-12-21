@@ -1,12 +1,14 @@
 import { useState } from "react";
 import type { Lead } from "../../types";
-import { buildCardChecks, buildCardFacts, buildCardTags, leadCoverImage, leadInitials, teamLine } from "./boardModel";
+import { boardBucket, boardBucketLabel, buildCardChecks, buildCardFacts, buildCardTags, leadCoverFallback, leadCoverImage, leadInitials, teamLine } from "./boardModel";
 
 export function LeadCover({ lead, className = "board-cover" }: { lead: Lead; className?: string }) {
-  const [failed, setFailed] = useState(false);
-  const src = leadCoverImage(lead);
-  if (!src || failed) return <div className={`${className} board-cover-placeholder`} aria-hidden="true">{leadInitials(lead.project)}</div>;
-  return <img className={className} src={src} alt="" loading="lazy" referrerPolicy="no-referrer" onError={() => setFailed(true)} />;
+  const [attempt, setAttempt] = useState(0);
+  const primary = leadCoverImage(lead);
+  const fallback = leadCoverFallback(lead);
+  const src = attempt === 0 ? primary : attempt === 1 && fallback && fallback !== primary ? fallback : null;
+  if (!src) return <div className={`${className} board-cover-placeholder`} aria-hidden="true">{leadInitials(lead.project)}</div>;
+  return <img key={src} className={className} src={src} alt="" loading="lazy" referrerPolicy="no-referrer" onError={() => setAttempt((n) => n + 1)} />;
 }
 
 export function LeadCard({ lead, onOpen }: { lead: Lead; onOpen: (id: string) => void }) {
@@ -25,7 +27,7 @@ export function LeadCard({ lead, onOpen }: { lead: Lead; onOpen: (id: string) =>
   >
     <div className="board-card-cover">
       <LeadCover lead={lead} />
-      <span className={`board-bucket bucket-${lead.bucket}`}>{lead.bucket}</span>
+      <span className={`board-bucket bucket-${boardBucket(lead)}`}>{boardBucketLabel(lead)}</span>
       {lead.priority && <span className="board-priority">{lead.priority}</span>}
     </div>
     <div className="board-card-body">

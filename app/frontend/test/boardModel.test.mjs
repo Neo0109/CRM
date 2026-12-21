@@ -48,6 +48,17 @@ describe("board model", () => {
     assert.deepEqual(filterBoardLeads(leads, { ...emptyBoardFilters, bucket: "观察池" }).map((x) => x.id), ["watch"]);
   });
 
+  it("moves leads queued for TAPD out of 全部 into 测试中", () => {
+    const queued = lead({ id: "q", tapd_submission: { status: "queued" } });
+    const failed = lead({ id: "f", tapd_submission: { status: "failed" } });
+    const leads = [queued, failed, lead({ id: "n" })];
+    assert.deepEqual(filterBoardLeads(leads, emptyBoardFilters).map((x) => x.id).sort(), ["f", "n"]);
+    assert.deepEqual(filterBoardLeads(leads, { ...emptyBoardFilters, bucket: "测试中" }).map((x) => x.id), ["q"]);
+    const counts = boardBucketCounts(leads);
+    assert.equal(counts["未处理"], 2);
+    assert.equal(counts["测试中"], 1);
+  });
+
   it("filters by bucket, query and cover", () => {
     const leads = [lead({ id: "a", project: "Alpha", steam_app_id: "10" }), lead({ id: "b", project: "Beta", bucket: "观察池", publisher_name: "Acme" })];
     assert.deepEqual(filterBoardLeads(leads, { ...emptyBoardFilters, bucket: "观察池" }).map((x) => x.id), ["b"]);

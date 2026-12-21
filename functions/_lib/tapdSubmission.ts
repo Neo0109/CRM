@@ -6,6 +6,7 @@ export type TapdRequestInput = {
   completion?: unknown;
   license?: unknown;
   regions?: unknown;
+  team?: unknown;
 };
 
 export type TapdResultInput = {
@@ -45,7 +46,9 @@ export function queueTapdSubmission(lead: Lead, input: TapdRequestInput, actor: 
   if (current?.status === "done" && current.round === round) {
     throw new TapdSubmissionError(409, `这条已提测过${round}，如需再次提测请选择其他轮次（如复评）`);
   }
-  if (!lead.team?.trim()) throw new TapdSubmissionError(400, "缺少研发/团队名，请先在 CRM 补上团队再提测");
+  // 提测表单里可以补填或修正团队名，提交时一并写回条目
+  const team = shortText(input.team, lead.team?.trim() ?? "", 80);
+  if (!team) throw new TapdSubmissionError(400, "缺少研发/团队名，请在提测表单里填写");
   const license = shortText(input.license, "未办理", 10);
   const at = now.toISOString();
   const submission: TapdSubmission = {
@@ -61,7 +64,7 @@ export function queueTapdSubmission(lead: Lead, input: TapdRequestInput, actor: 
     error: null,
     updated_at: at
   };
-  return normalizeLead({ ...lead, tapd_submission: submission });
+  return normalizeLead({ ...lead, team, tapd_submission: submission });
 }
 
 export function claimTapdSubmission(lead: Lead, now = new Date()): Lead {
