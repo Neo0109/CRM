@@ -32,16 +32,19 @@ describe("board model", () => {
       lead({ id: "old", bucket: "未处理", priority: "P0", first_seen: "2026-12-01" }),
       lead({ id: "newP2", bucket: "未处理", priority: "P2", first_seen: "2026-12-19" }),
       lead({ id: "newP0", bucket: "未处理", priority: "P0", first_seen: "2026-12-19" }),
-      lead({ id: "pending", bucket: "待评测", first_seen: "2026-12-20" })
+      lead({ id: "pending", bucket: "待评测", first_seen: "2026-12-20" }),
+      lead({ id: "watch", bucket: "观察池", first_seen: "2026-12-20" })
     ];
     assert.deepEqual(filterBoardLeads(leads, emptyBoardFilters).map((x) => x.id), ["newP0", "newP2", "old", "pending"]);
     assert.deepEqual(filterBoardLeads(leads, { ...emptyBoardFilters, bucket: "测试中" }).map((x) => x.id), ["test"]);
     assert.deepEqual(filterBoardLeads(leads, { ...emptyBoardFilters, bucket: "跟进中" }).map((x) => x.id), ["follow"]);
-    assert.deepEqual(filterBoardLeads(leads, { ...emptyBoardFilters, query: "demo" }).map((x) => x.id), ["newP0", "newP2", "old", "pending", "test", "follow"]);
+    assert.deepEqual(filterBoardLeads(leads, { ...emptyBoardFilters, query: "demo" }).map((x) => x.id), ["newP0", "newP2", "old", "pending", "watch", "test", "follow"]);
     const counts = boardBucketCounts(leads);
     assert.equal(counts["全部"], 4);
     assert.equal(counts["测试中"], 1);
     assert.equal(counts["跟进中"], 1);
+    assert.equal(counts["观察池"], 1);
+    assert.deepEqual(filterBoardLeads(leads, { ...emptyBoardFilters, bucket: "观察池" }).map((x) => x.id), ["watch"]);
   });
 
   it("filters by bucket, query and cover", () => {
