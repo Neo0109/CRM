@@ -19,10 +19,22 @@ const snapshot = { cover_image: "https://cdn/x.jpg", screenshots: ["https://cdn/
 describe("board model", () => {
   it("hides the drop pool and counts board buckets", () => {
     const leads = [lead(), lead({ id: "b", bucket: "淘汰池" }), lead({ id: "c", bucket: "推进池" })];
-    assert.deepEqual(filterBoardLeads(leads, emptyBoardFilters).map((item) => item.id), ["c", "lead-1"]);
+    assert.deepEqual(filterBoardLeads(leads, emptyBoardFilters).map((item) => item.id), ["lead-1", "c"]);
     const counts = boardBucketCounts(leads);
     assert.equal(counts["全部"], 2);
     assert.equal(counts["推进池"], 1);
+  });
+
+  it("puts new unhandled leads first and in-progress leads last", () => {
+    const leads = [
+      lead({ id: "follow", bucket: "跟进中", priority: "P0", first_seen: "2026-12-20" }),
+      lead({ id: "test", bucket: "测试中", priority: "P0", first_seen: "2026-12-20" }),
+      lead({ id: "old", bucket: "未处理", priority: "P0", first_seen: "2026-12-01" }),
+      lead({ id: "newP2", bucket: "未处理", priority: "P2", first_seen: "2026-12-19" }),
+      lead({ id: "newP0", bucket: "未处理", priority: "P0", first_seen: "2026-12-19" }),
+      lead({ id: "pending", bucket: "待评测", first_seen: "2026-12-20" })
+    ];
+    assert.deepEqual(filterBoardLeads(leads, emptyBoardFilters).map((x) => x.id), ["newP0", "newP2", "old", "pending", "test", "follow"]);
   });
 
   it("filters by bucket, query and cover", () => {

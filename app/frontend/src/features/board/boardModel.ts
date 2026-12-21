@@ -42,15 +42,17 @@ export function filterBoardLeads(leads: Lead[], filters: BoardFilters): Lead[] {
     .sort(compareBoardLeads);
 }
 
+// 看板先给还没处理的新产品：未处理、待评测在前，已经在测试、跟进、推进的排到最后。
+// 同一状态内按入库日期从新到旧，同一天再看优先级和推荐数。
 function compareBoardLeads(a: Lead, b: Lead) {
-  return priorityRank(a.priority) - priorityRank(b.priority)
-    || bucketRank(a.bucket) - bucketRank(b.bucket)
-    || (b.store_snapshot?.recommendations ?? -1) - (a.store_snapshot?.recommendations ?? -1)
-    || String(b.first_seen).localeCompare(String(a.first_seen));
+  return bucketRank(a.bucket) - bucketRank(b.bucket)
+    || String(b.first_seen ?? "").localeCompare(String(a.first_seen ?? ""))
+    || priorityRank(a.priority) - priorityRank(b.priority)
+    || (b.store_snapshot?.recommendations ?? -1) - (a.store_snapshot?.recommendations ?? -1);
 }
 
 function bucketRank(bucket: Bucket) {
-  const order: Bucket[] = ["推进池", "跟进中", "测试中", "待评测", "未处理", "观察池"];
+  const order: Bucket[] = ["未处理", "待评测", "观察池", "推进池", "测试中", "跟进中"];
   const index = order.indexOf(bucket);
   return index === -1 ? order.length : index;
 }
