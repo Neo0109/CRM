@@ -18,7 +18,8 @@ const statusText: Record<string, string> = {
   failed: "提测失败"
 };
 const statusHint: Record<string, string> = {
-  queued: "台式机下次轮询时建单"
+  queued: "台式机约 1 分钟内自动建单（需台式机开机在线），完成后企微通知",
+  submitting: "正在 TAPD 建单，通常 1～2 分钟"
 };
 
 function toggle(list: string[], value: string) {
