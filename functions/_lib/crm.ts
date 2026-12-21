@@ -230,6 +230,15 @@ export async function readLeadById(env: Env, id: string): Promise<Lead | null> {
   return normalizeLead(row.data);
 }
 
+export async function readLeadsByProject(env: Env, project: string, limit = 5): Promise<Lead[]> {
+  if (!project.trim()) return [];
+  const response = await supabaseFetch(
+    env,
+    `/rest/v1/crm_leads?select=id,data&id=not.like.__crm_*&data->>project=eq.${encodeURIComponent(project.trim())}&limit=${limit}`
+  );
+  const rows = (await response.json()) as { id: string; data: Lead }[];
+  return rows.filter((row) => !isSystemLeadRow(row)).map((row) => normalizeLead(row.data));
+}
 export async function hasSyncedReport(env: Env, reportDate: string): Promise<boolean> {
   if (!reportDatePattern.test(reportDate)) return false;
   // Ask Supabase for a single matching row instead of loading every lead.
