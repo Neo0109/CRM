@@ -20,12 +20,19 @@ export function isBoardLead(lead: Lead) {
   return lead.bucket !== "淘汰池";
 }
 
+// 「全部」只放还要处理的产品；测试中、跟进中只在点对应按钮时显示（搜索时仍然能搜到）。
+export const hiddenFromAllBuckets: Bucket[] = ["测试中", "跟进中"];
+
+function inAllView(lead: Lead) {
+  return !hiddenFromAllBuckets.includes(lead.bucket);
+}
+
 export function boardBucketCounts(leads: Lead[]): Record<BoardBucketFilter, number> {
   const counts = { 全部: 0 } as Record<BoardBucketFilter, number>;
   for (const bucket of boardBuckets) counts[bucket] = 0;
   for (const lead of leads) {
     if (!isBoardLead(lead)) continue;
-    counts["全部"] += 1;
+    if (inAllView(lead)) counts["全部"] += 1;
     if (lead.bucket in counts) counts[lead.bucket] += 1;
   }
   return counts;
@@ -35,7 +42,7 @@ export function filterBoardLeads(leads: Lead[], filters: BoardFilters): Lead[] {
   const query = filters.query.trim().toLowerCase();
   return leads
     .filter(isBoardLead)
-    .filter((lead) => filters.bucket === "全部" || lead.bucket === filters.bucket)
+    .filter((lead) => filters.bucket === "全部" ? (Boolean(query) || inAllView(lead)) : lead.bucket === filters.bucket)
     .filter((lead) => !filters.withCoverOnly || Boolean(leadCoverImage(lead)))
     .filter((lead) => !query || [lead.project, lead.team, lead.publisher_name, lead.genre]
       .some((value) => String(value ?? "").toLowerCase().includes(query)))
