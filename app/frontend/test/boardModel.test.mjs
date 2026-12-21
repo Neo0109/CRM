@@ -19,9 +19,9 @@ const snapshot = { cover_image: "https://cdn/x.jpg", screenshots: ["https://cdn/
 describe("board model", () => {
   it("hides the drop pool and counts board buckets", () => {
     const leads = [lead(), lead({ id: "b", bucket: "淘汰池" }), lead({ id: "c", bucket: "推进池" })];
-    assert.deepEqual(filterBoardLeads(leads, emptyBoardFilters).map((item) => item.id), ["lead-1", "c"]);
+    assert.deepEqual(filterBoardLeads(leads, emptyBoardFilters).map((item) => item.id), ["lead-1"]);
     const counts = boardBucketCounts(leads);
-    assert.equal(counts["全部"], 2);
+    assert.equal(counts["全部"], 1);
     assert.equal(counts["推进池"], 1);
   });
 
@@ -44,6 +44,7 @@ describe("board model", () => {
     assert.equal(counts["测试中"], 1);
     assert.equal(counts["跟进中"], 1);
     assert.equal(counts["观察池"], 1);
+    assert.deepEqual(filterBoardLeads([lead({ id: "push", bucket: "推进池" })], { ...emptyBoardFilters, bucket: "推进池" }).map((x) => x.id), ["push"]);
     assert.deepEqual(filterBoardLeads(leads, { ...emptyBoardFilters, bucket: "观察池" }).map((x) => x.id), ["watch"]);
   });
 
