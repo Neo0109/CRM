@@ -61,16 +61,19 @@ export function TapdSubmitPanel({ lead, onRefresh }: { lead: Lead; onRefresh: ()
   const [completion, setCompletion] = useState("demo");
   const [license, setLicense] = useState("未办理");
   const [regions, setRegions] = useState<string[]>(["大陆"]);
+  const [team, setTeam] = useState(lead.team?.trim() ?? "");
   const locked = submission?.status === "queued" || submission?.status === "submitting";
-  const title = `【${lead.project}】【${lead.team ?? "缺研发名"}】【${round}】`;
+  const teamName = team.trim();
+  const title = `【${lead.project}】【${teamName || "待填研发名"}】【${round}】`;
 
   async function submit() {
+    if (!teamName) { setMessage("请先填写研发/团队名"); return; }
     if (!platforms.length) { setMessage("至少选一个平台"); return; }
     if (!window.confirm(`确认提测到 TAPD？\n${title}\n共 4 条需求：达冈、HOW、飞鸟 3 条由脚本建，运营单由 TAPD 系统自动生成。建好后会通知四组评测人员。`)) return;
     setBusy(true);
     setMessage(null);
     try {
-      await submitLeadToTapd(lead.id, { round, platforms, completion, license, regions });
+      await submitLeadToTapd(lead.id, { round, platforms, completion, license, regions, team: teamName });
       await onRefresh();
       setOpen(false);
       setMessage("已加入提测队列");
@@ -103,14 +106,22 @@ export function TapdSubmitPanel({ lead, onRefresh }: { lead: Lead; onRefresh: ()
       </div>}
     </div>}
 
-    {!open && !locked && <button className="tapd-open-button" type="button" disabled={!lead.team} onClick={() => setOpen(true)}>
+    {!open && !locked && <button className="tapd-open-button" type="button" onClick={() => setOpen(true)}>
       <Send size={15} /> {submission?.status === "failed" ? "重新提测" : submission?.status === "done" ? "再次提测" : "提测到 TAPD"}
     </button>}
 
     {open && !locked && <div className="tapd-form">
-      <div className={`tapd-preview ${lead.team ? "" : "warn"}`}>
+      <div className={`tapd-preview ${teamName ? "" : "warn"}`}>
         <span>将创建</span>
         <strong>{title}</strong>
+      </div>
+
+      <div className="tapd-field">
+        <span className="tapd-label">研发/团队名<em>必填</em></span>
+        <div className="tapd-completion">
+          <input value={team} onChange={(event) => setTeam(event.target.value)} placeholder="商店页上的开发商，如 XieMiao" aria-required="true" />
+        </div>
+        {!teamName && <p className="tapd-hint warn">CRM 里还没有团队名，填好后会一并保存到这条项目。</p>}
       </div>
 
       <ChoiceGroup label="轮次" options={roundOptions} selected={[round]} onPick={setRound} />
@@ -133,12 +144,11 @@ export function TapdSubmitPanel({ lead, onRefresh }: { lead: Lead; onRefresh: ()
         <span className="tapd-note">4 条需求 · 运营单由 TAPD 自动生成</span>
         <div>
           <button className="ghost-button" type="button" disabled={busy} onClick={() => setOpen(false)}>取消</button>
-          <button className="primary-button" type="button" disabled={busy || !lead.team} onClick={() => void submit()}>{busy ? "提交中…" : "确认提测"}</button>
+          <button className="primary-button" type="button" disabled={busy || !teamName} onClick={() => void submit()}>{busy ? "提交中…" : "确认提测"}</button>
         </div>
       </div>
     </div>}
 
-    {!lead.team && !locked && <p className="tapd-hint warn">缺少研发/团队名，先在「核心复核」里补上团队再提测。</p>}
     {message && <p className="tapd-hint">{message}</p>}
   </div>;
 }

@@ -231,6 +231,7 @@ export type TapdSubmitInput = {
   completion: string;
   license: string;
   regions: string[];
+  team: string;
 };
 
 export function submitLeadToTapd(id: string, input: TapdSubmitInput) {
