@@ -111,3 +111,27 @@ export function applyTapdResult(lead: Lead, input: TapdResultInput, now = new Da
     tapd_submission: { ...current, status: "done", stories, error: null, updated_at: at }
   });
 }
+
+export type TapdEvaluationInput = {
+  result?: unknown;
+  grade?: unknown;
+  evaluated_at?: unknown;
+};
+
+const gradeOptions = ["S", "A+", "A", "A-", "B+", "B", "B-", "C+", "C", "C-"];
+
+/** 只写评测结果三个字段，不动看板状态（bucket/stage/review_status）。 */
+export function applyTapdEvaluation(lead: Lead, input: TapdEvaluationInput, now = new Date()): Lead {
+  const result = typeof input.result === "string" ? input.result.trim().slice(0, 1000) : "";
+  if (!result) throw new TapdSubmissionError(400, "缺少评测结果");
+  const rawGrade = typeof input.grade === "string" ? input.grade.trim().toUpperCase() : "";
+  const grade = gradeOptions.includes(rawGrade) ? rawGrade : null;
+  const rawAt = typeof input.evaluated_at === "string" ? input.evaluated_at.trim() : "";
+  const at = rawAt && !Number.isNaN(Date.parse(rawAt)) ? new Date(rawAt).toISOString() : now.toISOString();
+  return normalizeLead({
+    ...lead,
+    evaluation_result: result,
+    evaluation_grade: (grade ?? lead.evaluation_grade) as Lead["evaluation_grade"],
+    evaluated_at: at
+  });
+}
