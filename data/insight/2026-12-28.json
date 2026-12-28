@@ -1,0 +1,617 @@
+{
+  "report_date": "2026-12-28",
+  "generated_at": "2026-12-28T10:41:13+08:00",
+  "generator": "bitto",
+  "briefing": [
+    {
+      "headline": "Steam 供给翻倍而头部比例不变，2027 年初 PC 新品更难被看见",
+      "judgement": "Alinea 数据显示 Steam 今年新游 3.4 万款，比 2025 年多约六成，九成卖不到 1 万份，首年破百万的比例仍只有 0.2%；PS5 预购前十有 8 款挤在 2 月底前发售，2 月 Steam 新品节又已取消，日本独立开发者开始转去大阪等线下展补曝光。原因是 AI 降低了开发门槛，玩家数量和硬件预算却没有同步增长。和 12 月 27 日「Steam 扩审核产能，1～2 月新品更挤」相比，趋势在加强，现在有了全年数据。反面信号：今年有 4 款低价联机独立游戏进入销量前十，如果靠主播传播的产品依然能突破，供给多并不意味着中小产品没有机会。",
+      "bd_implication": "1 月第一周和 CRM 里计划 2027 年一季度上线的 PC 项目逐个确认发售日，愿望单不足的建议改到 4 月以后；同时筛出售价 30 元以下、支持多人联机的项目，优先谈 B站直播首发合作。",
+      "item_ids": [
+        "steam_supply",
+        "indie_top",
+        "window_2027",
+        "osaka"
+      ]
+    },
+    {
+      "headline": "UGC 和启动器成了攻击入口，安全要进长线产品的尽调清单",
+      "judgement": "《土豆兄弟》因恶意 Mod 暂停创意工坊投稿，《People Playground》9 月直接禁用 Mod，《NIKKE》PC 启动器被发现连向运营方不管理的域名。AI 让恶意代码更便宜，Steam 工坊只做基础审核，小团队又没有安全人力。和 12 月 15 日 Cygames 服务商被攻击相比，风险从服务器扩展到了 UGC 和客户端，在加强。如果 Valve 节后推出工坊沙箱或统一扫描，由平台承担安全责任，这项成本就不必由研发和发行方各自承担。",
+      "bd_implication": "从 1 月起，代理支持 Mod 或自带启动器的 PC 项目时，把 Mod 审核流程、启动器外部域名和证书管理列进尽调清单；本周请技术侧核查 B站已发行 PC 产品启动器引用的外部域名。",
+      "item_ids": [
+        "steam_ugc",
+        "nikke_launcher",
+        "ps_ai"
+      ]
+    },
+    {
+      "headline": "头部厂商在二游里拆掉角色扭蛋，长线改靠内容和外观",
+      "judgement": "库洛《不完全燃烧》做四人共斗 PVE，明确不做角色扭蛋；网易《燕云十六声》只卖外观，二周年仍登顶 iOS 游戏畅销榜、进 Steam 全球畅销前二。角色扭蛋依赖不断出新卡、加强度，多人和长线玩法会被数值膨胀打断，所以头部厂商在换收费方式。和 12 月 27 日《三王》「换地图平衡、少靠扩卡池」相比，同一方向出现在了不同品类，趋势在加强。反面信号：《不完全燃烧》还在保密技术测试，手感和镜头问题明显；如果正式上线后收入远低于库洛前作，去扭蛋路线就只适合有老 IP 或老用户托底的厂商。",
+      "bd_implication": "评估二游和多人动作线索时，把「不靠角色抽卡也能长线」单独打分；1 月内整理 CRM 里共斗 PVE 和外观付费类项目，对比它们与库洛、米哈游同类新品的上线时间。",
+      "item_ids": [
+        "kuro_mp",
+        "yanyun",
+        "xuhuan2"
+      ]
+    },
+    {
+      "headline": "B站游戏资源向核心向重度产品集中，Sourcing 门槛可以对齐",
+      "judgement": "GameLook 认为 B站连续两款三国 SLG 拿到畅销前三，说明站内核心玩家和 UP 主生态更适合重度产品，而不是买量向的休闲化 SLG；陈睿把《三王》和《仙境传说3》列为最重要的新游。反过来，没有核心玩家社区的快看漫画已退出游戏业务。和 12 月 27 日《三王》帧率和卡池口碑分化相比，外部对 B站发行能力的评价在提高，但口碑风险还在。如果《三王》首个赛季后流水明显回落，或《仙境传说3》上线不及预期，这个「重度优先」的判断需要重估。",
+      "bd_implication": "1 月内把 CRM 里重度策略、MMO 和大型 PC/主机线索提到优先级前列，休闲化、纯买量型产品降级；首个赛季结束时拿到《三王》留存数据，作为评估同类代理项目的内部样本。",
+      "item_ids": [
+        "sanwang_gl",
+        "kuaikan"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "sanwang_gl",
+      "topic": "B站趋势",
+      "title": "GameLook：B站连续两款三国 SLG 进畅销前三，资源集中到核心向重度产品",
+      "source": "GameLook",
+      "link": "http://www.gamelook.com.cn/2026/12/609676/",
+      "summary_zh": "12 月 24 日公测的《三国志：王道天下》首日 iOS 免费榜第 1、畅销榜第 3。项目研发五年、投入约 5 亿元，首年至少投 1 亿元现金扶持内容和同盟，另配超 1 亿元抖音与 B站流量。陈睿在财报会上称《三王》和《仙境传说3》是 B站最看重的两款新游。GameLook 认为 B站游戏业务已从广撒网转向集中资源做面向核心玩家的重度产品。国内 SLG 的另一半市场是抖音、微信买量的休闲化 SLG，点点互动有 4 款 SLG 进 11 月出海收入前 30。",
+      "insight": "B站聚集了核心玩家和单机 UP 主，内容沉淀比买量更适合用户圈层固化的重度 SLG，所以资源向重度产品集中是平台属性决定的。参照两年前的《三国：谋定天下》，这是同一打法第二次成功；眼下对手不是暂时缺席的腾网米新品，而是买量厂商的休闲化 SLG。Sourcing 侧可以把「核心向、重度、能靠内容生态长线」作为优先门槛，1 月内按这一条重排 CRM 里 MMO 和重度策略线索的优先级，下一个参照点是《仙境传说3》。",
+      "impact": "高",
+      "entities": [
+        "B站",
+        "三国志：王道天下",
+        "三国：谋定天下",
+        "仙境传说3",
+        "点点互动"
+      ],
+      "published_at": "2026-12-28T10:26:11+08:00"
+    },
+    {
+      "id": "yanyun",
+      "topic": "大厂动向",
+      "title": "网易《燕云十六声》二周年版本登顶 iOS 游戏畅销榜，海外进 Steam 全球畅销前二",
+      "source": "游戏葡萄（TapTap 备份）",
+      "link": "https://www.taptap.cn/moment/886153568468339236",
+      "summary_zh": "12 月 24 日二周年「破界」版本上线，《燕云》登顶国内 iOS 游戏畅销榜、进入畅销总榜前三；海外版本首日进入 Steam 全球畅销榜前二。游戏只靠卖外观商业化，全球玩家此前已破 1 亿。新版本加入志怪题材的姑苏区域，与杨紫琼合作的新角色 1 月开放挑战，袁和平任全球动作总顾问。",
+      "insight": "外观付费不卡数值，大版本靠新地图和新内容拉回老玩家，所以上线两年还能冲到榜首。和 12 月 15 日 TGA 获奖时相比，《燕云》已经证明武侠开放世界能在海外长线运营，不只是一次口碑。国产武侠、志怪题材项目找发行时会拿它做估值参照，谈这类线索时要问清团队能否支撑每个大版本一张新地图的内容产能。",
+      "impact": "中",
+      "entities": [
+        "网易",
+        "燕云十六声"
+      ],
+      "published_at": "2026-12-25T12:00:00+08:00"
+    },
+    {
+      "id": "kuro_mp",
+      "topic": "大厂动向",
+      "title": "库洛第四款自研《不完全燃烧》：四人共斗动作 PVE，明确不做角色扭蛋",
+      "source": "GameLook",
+      "link": "http://www.gamelook.com.cn/2026/12/609714/",
+      "summary_zh": "库洛 12 月 3 日公布多人动作新作《不完全燃烧》，12 月 25 日开启小规模保密技术测试。游戏单角色全程站场，每名角色已做 6 个可选技能；内容框架是主城（同屏百人以内）、半开放野外（十余人同图）和四人小队副本。主创表示不做角色扭蛋，老角色会随版本技改。GameLook 试玩认为手感、镜头和多人特效遮挡还有明显毛刺。",
+      "insight": "去掉角色扭蛋后，付费不再靠新角色强度，团队才敢做深单角色养成，长期复刷也不会被数值膨胀打断，这是多人 PVE 能长线的前提。参照 12 月 15 日米哈游广州招人做多人共斗《源初之结》，头部二游厂在一起往多人共斗扩品类，人才和题材竞争会变激烈。B站如遇到中小团队的共斗 PVE 项目，要比较它和库洛、米哈游的上线窗口，晚于两家首测一年以上的项目谈判时压低保底。",
+      "impact": "高",
+      "entities": [
+        "库洛",
+        "不完全燃烧",
+        "米哈游"
+      ],
+      "published_at": "2026-12-28T10:25:44+08:00"
+    },
+    {
+      "id": "xuhuan2",
+      "topic": "大厂动向",
+      "title": "腾讯 VTuber 二游《虚环》二测开服即炸服，玩家延迟近一小时进入",
+      "source": "GameLook",
+      "link": "http://www.gamelook.com.cn/2026/12/609733/",
+      "summary_zh": "12 月 24 日上午 10 点，《虚环》开启 iOS、安卓、PC 三端互通的删档不计费二测，服务器开服即崩，玩家延迟近一小时才进入，联赛系统随后又临时维护。产品出自腾讯 IEG 旗下内容生态部门，不属于四大工作室群。部分玩家吐槽游戏内容不如原型主播本人的日常直播。",
+      "insight": "VTuber 题材的流量来自主播本人，测试期热度能借直播间放大，但玩家也会拿主播直播和游戏内容直接比。和 12 月 25 日 B站官方视频播放超 1000 万时相比，热度没降，口碑开始分化。B站是 VTuber 的主要阵地，这类产品的联动和直播合作可以谈；评估同类代理产品时要看主播热度退去后的留存，暂无可比数据。",
+      "impact": "中",
+      "entities": [
+        "腾讯",
+        "虚环"
+      ],
+      "published_at": "2026-12-28T10:15:38+08:00"
+    },
+    {
+      "id": "steam_supply",
+      "topic": "平台与渠道",
+      "title": "Alinea：2026 年 Steam 新游 3.4 万款，九成卖不到 1 万份",
+      "source": "GameLook",
+      "link": "http://www.gamelook.com.cn/2026/12/609731/",
+      "summary_zh": "Alinea Analytics 年度报告：截至 12 月 11 日，Steam 今年上架 34017 款新游，2025 年为 21247 款；超过九成新游销量不足 1 万份。Steam 年营收从 2016 年约 40 亿美元增至今年约 200 亿美元；2025 年发售的游戏中首年破百万份的只有 49 款，占 0.2%。同期 PlayStation 新游数量十年来首次下降，为 2267 款（2025 年 2741 款）。《影之刃零》约 70% 销量来自 Steam。",
+      "insight": "AI 降低开发门槛后供给暴涨，但百万级产品的比例和十年前差不多，曝光被摊薄到长尾。和 12 月 27 日「Steam 扩审核产能、1～2 月新品更挤」相比，全年数据确认趋势在加强；索尼反向收紧，主机渠道的稀缺性在上升。对 CRM 里的 PC 项目，签约前按「前 0.2%」的门槛重算首年销量预期，并把主机版作为发行方能提供的增量写进报价。",
+      "impact": "高",
+      "entities": [
+        "Steam",
+        "PlayStation",
+        "Alinea Analytics",
+        "影之刃零"
+      ],
+      "published_at": "2026-12-28T10:17:05+08:00"
+    },
+    {
+      "id": "indie_top",
+      "topic": "市场与爆款",
+      "title": "2026 年新游销量前十有 4 款独立游戏，《Meccha Chameleon》卖出 2000 万份",
+      "source": "GameLook",
+      "link": "http://www.gamelook.com.cn/2026/12/609731/",
+      "summary_zh": "Alinea 估算：年度新游销量前十中，《Meccha Chameleon》2000 万份（平均每份约 4.65 美元）、《How to Fish》1240 万份、《杀戮尖塔2》820 万份、《Gamble With Your Friends》660 万份。《杀戮尖塔2》抢先体验收入 1.61 亿美元，首周愿望单转化率 31.8%，为样本最高。《Big Walk》首发进 PS Plus，吸引 300 万订阅玩家，PS 平台买断只有约 3.4 万份。",
+      "insight": "低价、联机、有节目效果的游戏靠主播直播扩散，冲动购买门槛低，这是独立游戏冲进前十的主要路径。参照《逃离鸭科夫》，两者都靠直播传播起量，但能否长线要看后续内容更新。B站的直播和 UP 主资源对应这条路径：1 月内筛出 CRM 里售价 30 元以下、支持多人联机的项目，优先谈直播首发合作；订阅首发会分流买断，谈主机发行时要单独算。",
+      "impact": "中",
+      "entities": [
+        "Meccha Chameleon",
+        "How to Fish",
+        "杀戮尖塔2",
+        "Big Walk",
+        "PS Plus"
+      ],
+      "published_at": "2026-12-28T10:17:05+08:00"
+    },
+    {
+      "id": "window_2027",
+      "topic": "展会日历",
+      "title": "2027 年初档期拥挤：PS5 预购前十有 8 款在 2 月底前发售",
+      "source": "GameLook",
+      "link": "http://www.gamelook.com.cn/2026/12/609731/",
+      "summary_zh": "Alinea 数据：PS5 2027 年预购收入前十中有 8 款（含《无限大》）在 2 月底前发售；《战神》衍生作《战神劳菲》5 月发售，预购约 2000 万美元居首；Xbox 的《极限竞速：地平线6》《神鬼寓言》分列 PS5 预购榜第 2、第 5。Steam 愿望单方面，2028 年发售的《方舟2》有 480 万，《巫师4》超过 160 万。",
+      "insight": "大作集中在财年末前发售，加上 2 月 Steam 新品节取消，1～2 月中小产品的曝光会被挤压。和 12 月 27 日记录的《神鬼寓言》2 月发售一致，趋势在加强。CRM 里计划 2027 年 1～3 月上线的项目，1 月第一周逐个确认发售日，愿望单不足的建议避开 2 月、改到 4 月以后。",
+      "impact": "中",
+      "entities": [
+        "无限大",
+        "战神劳菲",
+        "神鬼寓言",
+        "极限竞速：地平线6"
+      ],
+      "published_at": "2026-12-28T10:17:05+08:00"
+    },
+    {
+      "id": "steam_ugc",
+      "topic": "平台与渠道",
+      "title": "Steam 创意工坊投毒频发，《土豆兄弟》暂停 Mod 投稿、改人工审核",
+      "source": "GameLook",
+      "link": "http://www.gamelook.com.cn/2026/12/609705/",
+      "summary_zh": "12 月 23 日，《土豆兄弟》开发团队确认 Steam 创意工坊出现大量带恶意 DLL 的 Mod；Valve 已暂停该作工坊的新投稿和更新，节后改为人工审核上架。今年同类事件还有：Wallpaper Engine 6 月永久移除「应用程序」类壁纸（卡巴斯基称 89% 受害者在中国）；《Meccha Chameleon》7 月社区地图被植入远控木马，官方 Discord 被接管；《People Playground》9 月彻底禁用 Mod。开发团队称 AI 工具降低了恶意 Mod 的制作门槛。",
+      "insight": "UGC 是长线 PC 产品的留存来源，但 Steam 工坊只做基础审核，小团队没有沙箱和审核人力，出事后只能关工坊或改人工审核，长线生态就断了。参照《People Playground》直接禁用 Mod，安全事故已经能毁掉一款产品的 UGC 生态。代理支持 Mod 的项目时，把 Mod 沙箱、审核流程和应急预案列进尽调清单，安全审核也可以作为发行方提供的服务。",
+      "impact": "高",
+      "entities": [
+        "Steam",
+        "土豆兄弟",
+        "Wallpaper Engine",
+        "People Playground"
+      ],
+      "published_at": "2026-12-28T10:06:14+08:00"
+    },
+    {
+      "id": "nikke_launcher",
+      "topic": "平台与渠道",
+      "title": "《胜利女神：NIKKE》PC 启动器连向运营方不管理的域名，官方调查中",
+      "source": "Automaton",
+      "link": "https://automaton-media.com/articles/newsjp/20261227-487361/",
+      "summary_zh": "Automaton 报道：《NIKKE》官方 PC 启动器部分功能使用的一个域名已不在运营方管理之下，官方已开始调查，目前未确认安全威胁。GameLook 同日文章称该作国际服启动器 9～11 月曾遭官方 CDN 被篡改的供应链攻击，两件事的关系待核实。",
+      "insight": "过期或转手的域名可以被他人接管，启动器一旦加载外部脚本就成了供应链入口，事故成本落在发行方。和 12 月 15 日 Cygames 服务商被攻击、紧急迁云一样，长线产品的基础设施风险今年多次出现。B站发行的 PC 产品，1 月内请技术侧核查启动器和官网引用的全部外部域名与证书到期时间。",
+      "impact": "中",
+      "entities": [
+        "NIKKE",
+        "Level Infinite"
+      ],
+      "published_at": "2026-12-27T14:23:36+08:00"
+    },
+    {
+      "id": "ps_ai",
+      "topic": "AI 与技术",
+      "title": "索尼更新 PlayStation 隐私政策，明确可用玩家个人信息训练 AI",
+      "source": "机核",
+      "link": "https://www.gcores.com/articles/224079",
+      "summary_zh": "新版全球隐私政策写明，个人信息可用于「开发与训练人工智能和机器学习模型」，范围包括语音和文字消息、客服录音、用户生成内容、游戏录像和游戏内操作。政策 9 月 29 日已生效，索尼本月下旬才邮件通知玩家，且没有单独的退出选项。新版同时把各地区政策合并为一份全球文件。",
+      "insight": "平台想用自有的玩家行为数据训练模型，延迟通知、无法退出会引发合规争议，尤其在欧盟。参照 GameMaker 等厂商把「不用 AI」当卖点，玩家对数据被拿去训练 AI 很敏感。B站发行 PS 版产品时，请法务在 1 月内核查新条款对发行商数据和游戏内用户数据的约定，影响范围待核实。",
+      "impact": "中",
+      "entities": [
+        "索尼",
+        "PlayStation"
+      ],
+      "published_at": "2026-12-28T09:10:00+08:00"
+    },
+    {
+      "id": "kuaikan",
+      "topic": "发行与投融资",
+      "title": "快看漫画 CEO 陈安妮：AI 时代做游戏没价值，不再做游戏",
+      "source": "游戏葡萄（TapTap 备份）",
+      "link": "https://www.taptap.cn/moment/884704199156172048",
+      "summary_zh": "快看 2021 年巅峰时总用户超 3.4 亿、月活近 5000 万。公司 2021 年试过游戏联运、发行和自研，2023 年成立 AI 事业部做 AI 互动产品；陈安妮表示「这辈子不能再做游戏了」。",
+      "insight": "游戏研发周期长、投入大，AI 互动内容的生产周期短得多，内容平台更愿意把资源投到后者。和 B站相比，快看没有核心玩家社区，游戏发行缺少站内转化，这是同为内容平台结果不同的原因。退出游戏业务的平台可能出让项目或团队，可以留意快看游戏团队的去向，暂无具体线索。",
+      "impact": "低",
+      "entities": [
+        "快看漫画"
+      ],
+      "published_at": "2026-12-26T12:00:00+08:00"
+    },
+    {
+      "id": "elder",
+      "topic": "市场与爆款",
+      "title": "腾讯《欢乐麻将》：32% 玩家超过 50 岁，上线关怀模式做适老化",
+      "source": "GameLook",
+      "link": "http://www.gamelook.com.cn/2026/12/609677/",
+      "summary_zh": "在游戏产业年会的适老化分论坛上，《欢乐麻将》负责人李宇曦介绍：产品 32% 的玩家超过 50 岁，团队推出「关怀模式」，从字号、操作和规则提示上降低长辈的使用门槛。文中引国家统计局数据，2025 年出生人口 792 万，60 岁以上人口占比 23%。",
+      "insight": "人口在老化，未成年人保护又限制了年轻用户增长，棋牌这类全年龄产品先做适老化。参照 12 月 15 日 Google 研究：过半成年手游玩家在 45 岁以上，面向他们的营销预算不到一成。B站用户画像偏年轻，不需要调整 Sourcing 方向，作为合作方背景信息即可。",
+      "impact": "低",
+      "entities": [
+        "腾讯",
+        "欢乐麻将"
+      ],
+      "published_at": "2026-12-28T09:47:38+08:00"
+    },
+    {
+      "id": "lysk_ip",
+      "topic": "大厂动向",
+      "title": "未经授权用《恋与深空》角色办活动、卖香水，两案共判赔 50 万元",
+      "source": "游戏葡萄（TapTap 备份）",
+      "link": "https://www.taptap.cn/moment/886545827214921199",
+      "summary_zh": "诺诚游戏法周报：两起案件中，商家擅自使用叠纸《恋与深空》角色形象举办活动、销售香水，合计被判赔 50 万元。另一案中，某手游运营人员以测试名义私发付费道具对外出售，获利 33 万元，被判职务侵占。",
+      "insight": "女性向产品的角色是主要商业资产，线下活动和周边侵权会直接分流官方收入，厂商开始系统维权。B站上的同人周边和线下活动也有类似风险，暂无可比判例数据。B站代理女性向产品时，在合同里写清角色形象的线下授权范围和维权分工。",
+      "impact": "低",
+      "entities": [
+        "叠纸",
+        "恋与深空"
+      ],
+      "published_at": "2026-12-26T12:00:00+08:00"
+    },
+    {
+      "id": "gta_er",
+      "topic": "大厂动向",
+      "title": "美国急诊医师学会致信 R 星，要求《GTA6》把医院设为安全区",
+      "source": "机核",
+      "link": "https://www.gcores.com/articles/224053",
+      "summary_zh": "美国急诊医师学会（ACEP）会长代表 3.8 万名会员致信 Rockstar 总裁，要求禁止玩家在医院内攻击他人，并删除鼓励在医院施暴的任务。学会 2024 年调查显示，91% 的受访急诊医生过去一年本人或同事遭到过威胁或袭击。",
+      "insight": "《GTA6》用户规模大，现实行业团体借它发声，压力最终落在内容审核上。R 星此前已做过类似限制，游戏里没有正常上课的学校。对 B站业务影响有限，作为背景信息。",
+      "impact": "低",
+      "entities": [
+        "Rockstar",
+        "GTA6"
+      ],
+      "published_at": "2026-12-28T09:20:00+08:00"
+    },
+    {
+      "id": "vrchat",
+      "topic": "市场与爆款",
+      "title": "《VRChat》假期 Steam 同时在线 89979 创新高，上线近十年",
+      "source": "PC Gamer",
+      "link": "https://www.pcgamer.com/games/vr/vrchat-hits-a-new-all-time-concurrent-player-count-peak-on-steam-for-the-holidays-nearly-a-decade-after-release/",
+      "summary_zh": "据 SteamDB，《VRChat》Steam 同时在线达到 89979 人，再创历史新高；每年新年前后玩家试用新头显会推高在线人数。",
+      "insight": "社交 UGC 产品不靠官方内容更新，靠用户自建世界和新硬件带来的新用户，所以近十年还在增长。参照 Roblox，UGC 平台的生命周期长于大多数内容型产品。VR 社交不在当前 Sourcing 重点内，记录为背景。",
+      "impact": "低",
+      "entities": [
+        "VRChat"
+      ],
+      "published_at": "2026-12-28T02:01:35+08:00"
+    },
+    {
+      "id": "osaka",
+      "topic": "展会日历",
+      "title": "「大阪游戏地下城2」举办，独立开发者谈 2 月 Steam 新品节取消",
+      "source": "4Gamer",
+      "link": "https://www.4gamer.net/games/070/G107048/20261228001/",
+      "summary_zh": "12 月 26 日「大阪ゲームダンジョン2」在大阪 MyDome 举行。4Gamer 采访参展开发者：有人为 2 月 Steam Next Fest 取消发愁，也有人视为机会；部分开发者因为东京展会展位难抢转来大阪参展。",
+      "insight": "Steam 新品节取消后，线下展会成了独立游戏补曝光的渠道，东京展位已经供不应求。和 12 月 26 日文化厅「JAPAN INDIE GAME 祭」、WePlay Expo 开放独立展区相比，日本独立游戏的线下曝光渠道在增加。日本独立项目的 Sourcing 可以加上大阪等地区展，1 月内确认 2027 年日本地区展的日程。",
+      "impact": "中",
+      "entities": [
+        "大阪ゲームダンジョン",
+        "Steam Next Fest"
+      ],
+      "published_at": "2026-12-28T09:30:00+08:00"
+    },
+    {
+      "id": "bringer",
+      "topic": "展会日历",
+      "title": "动作 RPG《Bringer》安卓技术 Alpha 测试 2027 年 1 月开启",
+      "source": "Gematsu",
+      "link": "https://www.gematsu.com/2026/12/bringer-mobile-tech-alpha-for-android-set-for-january-2027",
+      "summary_zh": "YHKT ENTERTAINMENT 开放剧情向奇幻动作 RPG《Bringer》移动端技术 Alpha 测试报名，测试 2027 年 1 月在安卓进行。",
+      "insight": "技术 Alpha 主要测机型适配和性能，说明项目还在早期，离上线大概率超过半年，符合代理距发售 ≥ 6 个月的要求；研发方背景待核实。1 月测试期间安排一人参测，看手感和机型表现后再决定是否接触。",
+      "impact": "低",
+      "entities": [
+        "YHKT ENTERTAINMENT",
+        "Bringer"
+      ],
+      "published_at": "2026-12-28T00:38:43+08:00"
+    },
+    {
+      "id": "ever_fables",
+      "topic": "市场与爆款",
+      "title": "越南独立工作室 NorthStar Games 公布暗黑童话冒险《Ever Fables》，登陆 PS5、Xbox、Switch 2 和 PC",
+      "source": "Gematsu",
+      "link": "https://www.gematsu.com/2026/12/dark-fairy-tale-adventure-game-ever-fables-announced-for-ps5-xbox-series-switch-2-and-pc",
+      "summary_zh": "总部在胡志明市的独立工作室 NorthStar Games 公布暗黑童话冒险游戏《Ever Fables》，平台为 PS5、Xbox Series、Switch 2 和 PC，发售日未公布。",
+      "insight": "越南团队人力成本低，开始直接做全平台单机；独立团队多平台首发，背后是否已有发行或移植支持待核实。暂无可比数据。发售日未定，可能满足代理 ≥ 6 个月的要求，本周查清有无发行商以及中国区权益归属。",
+      "impact": "中",
+      "entities": [
+        "NorthStar Games",
+        "Ever Fables"
+      ],
+      "published_at": "2026-12-27T22:30:58+08:00"
+    },
+    {
+      "id": "xbox_skydance",
+      "topic": "大厂动向",
+      "title": "机核周报：Xbox 与 Skydance 扩大合作，宣布《光环》电影和《魔兽争霸》剧集",
+      "source": "机核",
+      "link": "https://www.gcores.com/radios/223718",
+      "summary_zh": "机核 12 月 26 日周报汇总：《2026 年中国游戏产业报告》发布；网易《命运：群星》2027 年 2 月 22 日停服；Xbox 与 Skydance 扩大合作，宣布《光环》电影与《魔兽争霸》剧集；白金工作室暂停 Project G.G. 开发。",
+      "insight": "微软把游戏 IP 延伸到影视，用影视带动老 IP 的玩家回流，和任天堂《塞尔达传说》真人电影是同一思路。参照《最后生还者》剧集播出后带动游戏销量。B站可以在影视上映前后安排相关 IP 游戏的内容合作，具体档期待公布。",
+      "impact": "低",
+      "entities": [
+        "Xbox",
+        "Skydance",
+        "光环",
+        "魔兽争霸"
+      ],
+      "published_at": "2026-12-26T23:00:00+08:00"
+    },
+    {
+      "id": "hw_price",
+      "topic": "平台与渠道",
+      "title": "PC Gamer：AI 抢占内存和显卡产能，游戏 PC 价格高企或延续到 2027 年",
+      "source": "PC Gamer",
+      "link": "https://www.pcgamer.com/hardware/there-were-some-positives-about-pc-hardware-in-2026/",
+      "summary_zh": "PC Gamer 年终回顾：AI 数据中心大量占用资源，推高显卡、内存和存储价格，今年很难买到价格合理的游戏 PC、掌机或游戏本；除非泡沫破裂或供给追上，2027 年大概率延续。",
+      "insight": "硬件涨价抑制 PC 新用户增长，Steam 营收增长更依赖存量玩家。和 12 月 27 日 Steam Machine 受内存涨价拖累一致，趋势在延续。评估 PC 项目时把最低配置要求作为一项指标，配置要求高的项目首年销量预期要下调。",
+      "impact": "低",
+      "entities": [
+        "PC Gamer"
+      ],
+      "published_at": "2026-12-27T22:00:00+08:00"
+    }
+  ],
+  "calendar": [
+    {
+      "date": "2027-01",
+      "name": "《燕云十六声》杨紫琼合作角色开放挑战",
+      "type": "上线",
+      "link": "https://www.taptap.cn/moment/886153568468339236"
+    },
+    {
+      "date": "2027-01",
+      "name": "《Bringer》安卓技术 Alpha 测试",
+      "type": "测试",
+      "link": "https://www.gematsu.com/2026/12/bringer-mobile-tech-alpha-for-android-set-for-january-2027"
+    },
+    {
+      "date": "2027-01-17",
+      "name": "《失落的方舟》移交 Smilegate 运营",
+      "type": "发行变更",
+      "link": "https://www.pcgamer.com/games/mmo/lost-ark-players-its-time-to-get-ready-for-the-big-handover-in-january/"
+    },
+    {
+      "date": "2027-01-18",
+      "name": "PG Connects London（至 1 月 19 日）",
+      "type": "展会",
+      "link": "https://www.pocketgamer.biz/google-deepmind-ai-research-lab/"
+    },
+    {
+      "date": "2027-01-21",
+      "name": "Farlight《WonderPaws》Beta 测试",
+      "type": "测试",
+      "link": "https://automaton-media.com/articles/newsjp/20261224-486987/"
+    },
+    {
+      "date": "2027-01-25",
+      "name": "「JAPAN INDIE GAME 祭」出展报名截止",
+      "type": "展会",
+      "link": "https://www.4gamer.net/games/991/G999101/20261225071/"
+    },
+    {
+      "date": "2027-01-26",
+      "name": "《英雄联盟电竞经理》停运",
+      "type": "停服",
+      "link": "https://www.pocketgamer.biz/tencent-to-shut-down-league-of-legends-esports-manager/"
+    },
+    {
+      "date": "2027-02",
+      "name": "《神鬼寓言》预计发售",
+      "type": "发售",
+      "link": "https://www.videogameschronicle.com/features/fable-2027/"
+    },
+    {
+      "date": "2027-02-03",
+      "name": "Roblox 向得州支付首期和解款",
+      "type": "平台规则",
+      "link": "https://www.pocketgamer.biz/roblox-agrees-to-pay-texas-75m-to-settle-child-safety-lawsuit/"
+    },
+    {
+      "date": "2027-02-13",
+      "name": "「プリコネフェス2027 Starring!」线上举办",
+      "type": "发布会",
+      "link": "https://www.4gamer.net/games/387/G038749/20261225030/"
+    },
+    {
+      "date": "2027-02-17",
+      "name": "《Zeverland》Steam 抢先体验",
+      "type": "发售",
+      "link": "https://automaton-media.com/articles/newsjp/20261225-487101/"
+    },
+    {
+      "date": "2027-02-22",
+      "name": "网易《命运：群星》关闭服务器",
+      "type": "停服",
+      "link": "https://www.gcores.com/radios/223718"
+    },
+    {
+      "date": "2027-02-22",
+      "name": "《Gangstar Mirage City》停服",
+      "type": "停服",
+      "link": "https://www.pocketgamer.biz/gangstar-mirage-city-to-shut-down-in-february-2027/"
+    },
+    {
+      "date": "2027-03",
+      "name": "Steam「JAPAN INDIE GAME 祭」",
+      "type": "展会",
+      "link": "https://automaton-media.com/articles/newsjp/20261225-487183/"
+    },
+    {
+      "date": "2027-03",
+      "name": "AWU FullPa Games 公布首批作品",
+      "type": "发布会",
+      "link": "https://www.4gamer.net/games/991/G999101/20261224043/"
+    },
+    {
+      "date": "2027-03-09",
+      "name": "《异形：火力小队精英 2》Switch 2 版发售",
+      "type": "发售",
+      "link": "https://www.4gamer.net/games/036/G103603/20261223040/"
+    },
+    {
+      "date": "2027-03-25",
+      "name": "《WHITE ALBUM2 Visual Enhanced》发售，Steam 版首次多语言",
+      "type": "发售",
+      "link": "https://www.4gamer.net/games/069/G106976/20261224004/"
+    },
+    {
+      "date": "2027-04",
+      "name": "《机动战士高达 RG XARX-ZERO》动画开播",
+      "type": "发布会",
+      "link": "https://www.4gamer.net/games/013/G101360/20261225072/"
+    },
+    {
+      "date": "2027-04-01",
+      "name": "任天堂将 PUX 并为合并子公司",
+      "type": "并购",
+      "link": "https://www.gcores.com/articles/223984"
+    },
+    {
+      "date": "2027-04-02",
+      "name": "WePlay Expo JAPAN 2027（至 4 月 4 日，幕张）",
+      "type": "展会",
+      "link": "https://www.4gamer.net/games/991/G999110/20261225035/"
+    },
+    {
+      "date": "2027-04-28",
+      "name": "《Sugar Lies》Switch 版发售",
+      "type": "发售",
+      "link": "https://www.gematsu.com/2026/12/sugar-lies-for-switch-launches-april-28-2027"
+    },
+    {
+      "date": "2027-04-30",
+      "name": "《塞尔达传说》真人电影中国内地上映",
+      "type": "发布会",
+      "link": "http://www.chuapp.com/article/291874.html"
+    },
+    {
+      "date": "2027-05",
+      "name": "《战神劳菲》发售（PS5 预购收入第一）",
+      "type": "发售",
+      "link": "http://www.gamelook.com.cn/2026/12/609731/"
+    },
+    {
+      "date": "2028-01",
+      "name": "PlayStation 新作光盘停产",
+      "type": "平台规则",
+      "link": "https://www.4gamer.net/games/999/G999903/20261208033/"
+    }
+  ],
+  "sources": [
+    {
+      "name": "GameLook",
+      "status": "ok",
+      "count": 6
+    },
+    {
+      "name": "游戏葡萄",
+      "status": "failed",
+      "count": 0,
+      "note": "公众号接口失败：\"not_logged_in\""
+    },
+    {
+      "name": "游戏葡萄（TapTap 备份）",
+      "status": "partial",
+      "count": 3,
+      "note": "游戏葡萄主信源不可用，启用备份"
+    },
+    {
+      "name": "游戏陀螺",
+      "status": "ok",
+      "count": 0
+    },
+    {
+      "name": "触乐",
+      "status": "ok",
+      "count": 0
+    },
+    {
+      "name": "机核",
+      "status": "ok",
+      "count": 9
+    },
+    {
+      "name": "GamesIndustry.biz",
+      "status": "ok",
+      "count": 1
+    },
+    {
+      "name": "TheGameBusiness",
+      "status": "ok",
+      "count": 0
+    },
+    {
+      "name": "Game Developer",
+      "status": "ok",
+      "count": 0
+    },
+    {
+      "name": "PocketGamer.biz",
+      "status": "ok",
+      "count": 0
+    },
+    {
+      "name": "GameDiscoverCo",
+      "status": "ok",
+      "count": 0
+    },
+    {
+      "name": "Deconstructor of Fun",
+      "status": "ok",
+      "count": 0
+    },
+    {
+      "name": "Naavik",
+      "status": "ok",
+      "count": 0
+    },
+    {
+      "name": "Steam News",
+      "status": "ok",
+      "count": 1
+    },
+    {
+      "name": "VGC",
+      "status": "ok",
+      "count": 3
+    },
+    {
+      "name": "Eurogamer",
+      "status": "ok",
+      "count": 1
+    },
+    {
+      "name": "Gematsu",
+      "status": "ok",
+      "count": 3
+    },
+    {
+      "name": "Automaton",
+      "status": "ok",
+      "count": 10
+    },
+    {
+      "name": "4Gamer",
+      "status": "ok",
+      "count": 5
+    },
+    {
+      "name": "PC Gamer",
+      "status": "ok",
+      "count": 18
+    },
+    {
+      "name": "CRM 日报雷达",
+      "status": "failed",
+      "count": 0,
+      "note": "proxy:HTTPError:HTTP Error 404: Not Found"
+    }
+  ]
+}
