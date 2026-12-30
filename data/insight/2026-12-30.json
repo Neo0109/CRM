@@ -1,0 +1,538 @@
+{
+  "report_date": "2026-12-30",
+  "generated_at": "2026-12-30T10:40:01+08:00",
+  "generator": "bitto",
+  "briefing": [
+    {
+      "headline": "上线前的研发钱在断档：早期股权只剩游戏私募的约一成，B站孵化的议价空间在变大",
+      "judgement": "DoF 全文给出 2026 年游戏私募 74 亿美元，其中 42 亿流向 AI，留给内容的约 32 亿；早期股权 3.64 亿美元只占约 11%，买量贷款 3.74 亿已经超过它。买量贷款只能按已上线的用户批次放款，所以真正缺钱的是上线前的团队。今天另外两笔融资也指向同一处：Kakao 给 Line Games 的 270 亿韩元是发行商战略投资，Cypher Games 的 7500 万美元来自土耳其，属于 DoF 点名的例外。和 12-29 的判断「平台和资本用保底或贷款补团队缺的获客钱」对照：方向被加强，当时标注原文未读全文的数字今天核对一致；需要修正的是，3.74 亿对 3.64 亿引自播客，统计口径原文未披露，两者只差 1000 万美元，不能当作精确结论。反面信号：如果 2027 年一季度早期轮融资明显回升，或绿洲启元这类平台保底大规模铺开，未上线团队的资金替代来源会变多。",
+      "bd_implication": "1 月联系《千年杀》团队时，问清是否有其他资方或平台保底报价；孵化条款优先谈研发费分期和后续发行权、优先收购权的组合，不要先抬高研发合作费。",
+      "item_ids": [
+        "dof_2027",
+        "line_games",
+        "cypher"
+      ]
+    },
+    {
+      "headline": "Steam 新品供给扩张主要落在卖不到 1000 美元的长尾，平台收费墙会先砍掉这部分",
+      "judgement": "Sensor Tower 统计截至 12 月 20 日 Steam 新作约 3.2 万款（+58%），其中 72% 的付费新作销售额不足 1000 美元，连 100 美元上架费都收不回；过 100 万美元的约 1.2%，推算约 340 款。游戏陀螺引用 Alinea 的数据，11 月上线的 1.1 万款里约 83% 最高在线不超过 10 人。DoF 预测上架费会涨到至少 1000 美元并加身份核验。几组数字合起来看：如果收费按销售额返还，被挡住的正好是这 72%，过百万美元的几百款不受影响。这加强了 12-29 的判断「新增供给几乎都落在长尾」。同时要修正「AI 游戏挤爆 Steam」的说法：TapTap 制造 11 个月产出 2.2 万款 AI 游戏，大多进的是 TapTap 自己的轻量入口，Valve 公开给出的理由只是审核积压。反面信号：Valve 到 2027 年中仍维持 100 美元并正常恢复新品节。",
+      "bd_implication": "CRM 里计划在 2027 年上半年公开 Demo 的 PC 项目，尽量在 Demo 公开前谈定独家意向（AI 20 分钟就能复刻原型），并把 B站曝光资源作为 2 月新品节取消后的替代方案写进提案。",
+      "item_ids": [
+        "steam_paid",
+        "ai_platform",
+        "dof_2027",
+        "paradox_ai"
+      ]
+    },
+    {
+      "headline": "米哈游 HoYoArc 的优势是官方授权素材，B站在 AI 二创上要守住的是分发和授权条款",
+      "judgement": "HoYoArc 开放三款产品的官方资产，作品要绑定 B站、抖音等外部平台发布，目前《雨之城》《绝区零》的作品主要在 B站和抖音。索尼下架 1700 万次观看的 AI《鬼灭之刃》同人，说明未授权 AI 二创随时可能被清理，所以官方素材的价值在授权而不在生成质量。B站这边，updream 在工具层和 HoYoArc 正面竞争，Toy 有 2 亿次体验量，分发入口还在 B站。把只有 PV 的《雨之城》放进 HoYoArc，说明二创被用在上线前预热。反面信号：HoYoArc 开放测试后若在自家 App 内给流量激励、限制外部分发，B站的分发角色会被削弱。",
+      "bd_implication": "下一份长线运营项目的代理合同里，加入研发方提供官方素材包、授权 B站开放给 updream 等 AI 二创工具的条款，从上线前预热期开始生效。",
+      "item_ids": [
+        "hoyoarc",
+        "ai_platform"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "dof_2027",
+      "topic": "发行与投融资",
+      "title": "DoF 2027 预测：2026 年 74 亿美元私募里 42 亿给了 AI，买量贷款 3.74 亿美元首次超过早期股权 3.64 亿美元",
+      "source": "Deconstructor of Fun",
+      "link": "https://www.deconstructoroffun.com/blog/12-gaming-predictions-for-2027",
+      "summary_zh": "Deconstructor of Fun 创始人 Michail Katkoff 整理 TWIG #415 播客五位嘉宾的 12 条 2027 预测（另附 12 个「大胆押注」），本条按原文全文整理。①资本：2026 年游戏私募投资 74 亿美元，其中 42 亿美元流向 AI 公司；过去 12 个月买量贷款（按用户批次放款）3.74 亿美元，超过早期股权融资 3.64 亿美元（数字引自 TWIG #415，非 DoF 自有数据库）。内容公司估值见底：5000 万美元规模的基金要从一笔 500 万美元投资里收回整只基金，对应退出估值要数亿美元；Tripledot 以 4000 万美元买下年化收入 2 亿美元的 Supersonic。买家门槛从年化收入 2000 万、5000 万美元抬到 1 亿美元。例外是土耳其（未来可能还有越南）：2026 年 3～12 月土耳其手游工作室的股权融资接近北美和亚太之和的两倍。②Xbox：预测微软在 7 月财年结束前宣布把 Xbox 及旗下工作室（含动视、King，可能不含 Minecraft）分拆，微软保留 30%～40%；Candy Crush 2025 年流水约 16 亿美元，今年少了约 1 亿美元，King 2027 年会裁员。③网页商店：预测 2027 年底收入前 20 的手游全部有网页商店（目前约一半到 75%）；头部产品网页商店收入占比从一年前约 20% 升到一半以上；Google 对外链支付最高抽 20%，苹果在 Epic 案后也会抽成；Appcharge 调查 130 名从业者，只有 25% 认为自己的直营已成规模。④品类：2026 年三季度策略类 41.5 亿美元（-20%），消除类 41.4 亿美元（+13%），预计一两个季度内交叉，手游商店支出连续第二年下降；2027 年会是 ATT 之后广告变现最好的一年。⑤4X：《Last War》美国 iOS 1～11 月流水少 1.62 亿美元，《Kingshot》+6700 万、《Last Z》+5000 万；部分 4X 女性玩家占比超 50%（Last Asylum 60%），预测出现面向女性的 4X。⑥影视：2027 年有 3 部头部游戏改编电影（3 月《索尼克4》、4 月《塞尔达》、7 月《我的世界》）和 16 部潜在作品，预测《塞尔达》票房过 10 亿美元。⑦《GTA 6》：预测 GTA Online 在 2027 年二季度上线，PC 版在年末季度。⑧平台收费：Steam 上架费 100 美元、卖满 1000 美元返还，预测提到至少 1000 美元并加身份核验，苹果、Google、Steam、Roblox 都会加防抄袭规则。⑨AI 平台：Astrocade 月活从 2026 年 5 月约 500 万到 10 月 1500 万，预测没有消费级 AI 游戏平台能在 2027 年底维持 4000 万月活。⑩裁员与 AI：2026 年行业裁员预计 13709 人，2027 年会更多；EA 合并后降本目标 7 亿美元，微软还有 1600 个岗位要裁，Playrix 从约 4500 人缩到 700～900 人，Square Enix 计划 2027 年底前把 70% 的 QA 和调试自动化；Steam 新作中披露使用 AI 的比例 2024 年 12%、2025 年 22%、2026 年 42%，收入前 10 的新付费游戏里 2025、2026 年各只有 1 款披露（《ARC Raiders》《红色沙漠》），预测 2027 年至少 5 款。⑪应用与游戏：2025 年非游戏应用内购 856 亿美元（含 AI 应用超 50 亿），游戏 818 亿美元；2026 年二季度非游戏应用 +14.6% 至 244 亿美元，游戏 -4.5%。另附 Supercell 新品首 90 天流水：《皇室战争》2.52 亿、《荒野乱斗》1.06 亿、《Squad Busters》4700 万、《mo.co》200 万美元；《皇室战争》今年 -57%（不含网页商店）。",
+      "insight": "【以下为判断】①早期股权的钱是被 AI 挤走的，不只是被买量贷款替代：74 亿美元里扣掉 AI 的 42 亿，留给游戏内容的约 32 亿美元，早期股权 3.64 亿只占其中约 11%。买量贷款要按已上线的用户批次放款，所以它只替代了「上线后」那部分种子钱，上线前的研发钱是真正断档的。这对 B站孵化有利：未上线团队的替代资金来源在变少，孵化条款里研发费分期、发行分成比例的议价空间在变大。②12-29 日报里这组 3.74 亿对 3.64 亿标的是「原文未读全文」，今天读到全文，数字一致，但要打折扣：它引自 TWIG #415 播客，统计范围（是否含非游戏、是否只算公开披露）原文未披露，两者只差 1000 万美元，口径稍有不同结论就会反过来，只能当方向用。③估值见底的证据是并购倍数：Supersonic 4000 万美元对 2 亿美元年化收入，约 0.2 倍收入。买家只看年化 1 亿美元以上的公司，意味着中小工作室的退出路径基本只剩被发行商战略入股（如今天 Kakao 投 Line Games）。B站在谈孵化或战投时，可以把「后续发行 + 优先收购权」打包，而不是单纯财务投资。④平台收费墙的影响可以算出来：今天 Sensor Tower 数据显示 72% 的付费新作销售额不足 1000 美元，如果上架费提到 1000 美元且仍按销售额返还，这些作品连费用都收不回，长尾供给会被直接压下去。这对代理决策的含义是：2027 年 Steam 曝光竞争压力可能比今年小，不必因为「供给 1.6 倍」而压低 CRM 中 PC 项目的首年销量预期。⑤手游侧，消除类追平策略类、商店支出连续两年下降、应用内购被非游戏应用反超，指向同一件事：只靠内购的手游在买量上会被「内购 + 广告」的产品出价压制。代理手游时，MG 测算不应再只按内购流水推算，要让研发方给出广告变现方案。什么情况下会错：2027 年一季度早期轮融资额回升到明显高于买量贷款，或 Valve 到 2027 年中仍维持 100 美元上架费并正常恢复新品节，第①④点要重新评估。",
+      "impact": "高",
+      "entities": [
+        "Deconstructor of Fun",
+        "Microsoft",
+        "Xbox",
+        "King",
+        "Supercell",
+        "Astrocade",
+        "Steam",
+        "GTA6"
+      ],
+      "published_at": "2026-12-28T16:40:09+08:00"
+    },
+    {
+      "id": "ai_platform",
+      "topic": "AI 与技术",
+      "title": "AI 轻游戏平台在抢分发入口：Astrocade 融资 1.25 亿美元、月活 1500 万，TapTap 制造 11 个月产出 2.2 万款 AI 游戏",
+      "source": "游戏陀螺",
+      "link": "https://www.youxituoluo.com/535189.html",
+      "summary_zh": "游戏陀螺年终稿，按原文全文整理。①Steam 侧：12 月初 Valve 以 Demo 大量涌入导致审核积压为由，取消原定 2027 年 2 月的新品节；12 月 18 日又拒绝了第三方在 Steam 办试玩活动的请求，文章认为原因是批量 AI 试玩包挤占曝光（Valve 未明说）。②同日心动 CEO 黄一孟上线海外 AI 游戏平台 TapTap Play：免下载、上下滑切换小游戏，无广告无内购，平台和首批几百款游戏由 AI 在一周内生成；TapTap 制造今年 11 个月催生 2.2 万款 AI 开发的新游戏。OpenAI 12 月 21 日公布 GPT-Ada，称两周做出两款可编辑 3D 游戏。③独立轻互动平台：Astrocade 5 月融资 5600 万美元，12 月 9 日完成 6000 万美元 B-1 轮，累计 1.25 亿美元，5 个月月活增长超 1000 万至 1500 万；赤子城孵化的 Aippy 6 月获数千万美元首轮，投后估值 2.5 亿美元。④社区内嵌：小红书 8 月 18 日上线「小工具」，抖音有「互动空间」和推荐流「兴趣卡」，B站今年推出的互动内容平台 Toy 累计体验量已超 2 亿次。⑤需求侧：Sensor Tower 统计今年上半年 App Store 新上架应用约 56 万款，接近去年全年，同期下载量只增长 2%；Alinea 统计 11 月 Steam 上线超 1.1 万款（含 Demo 和 DLC），约 83% 最高同时在线不超过 10 人。⑥对中小开发者的冲击：12 月 21 日主播 xQc 直播中用 AI 约 20 分钟复刻了未发售独立游戏《Basement to the Sky》的相似原型；开发五年的《SPGP Super Polygon Grand Prix》作者因被人「用 ChatGPT 20 分钟复刻」，宣布 1.0 后退出行业。",
+      "insight": "【以下为判断】①两个独立信源的数字互相印证：游戏陀螺写 Astrocade 5 个月月活增长超 1000 万至 1500 万，DoF 写 5 月约 500 万、10 月 1500 万，口径一致。按 1.25 亿美元累计融资算，每个月活对应约 8 美元融资，而平台目前没有成型的变现（订阅、广告还在摸索），DoF 预测它撑不到 4000 万月活。这类平台现阶段是「融资换流量」，不是 Neo 的 Sourcing 对象。②供给规模要换算才看得清：TapTap 制造 11 个月 2.2 万款，约每月 2000 款，相当于 Steam 今年全年新作（约 3.2 万款）的近七成，但它们落在 TapTap 自己的轻量入口里，不进 Steam。所以标题里「被 Steam 退货的 AI 游戏」要打折扣：Valve 取消新品节的公开理由是审核积压，并没有说是 AI，AI 轻游戏的主战场本来就不在 Steam。③对代理真正有影响的是抄袭速度：xQc 20 分钟复刻一个未发售游戏的原型，说明公开 Demo 之后，玩法创意几乎没有保护期。CRM 里计划在签约前公开 Demo 的 PC 项目（如 12-29 列出的《千年杀》计划 2027 年 6 月前发 Demo），应尽量在 Demo 公开前谈定独家意向，B站能提供的商标、商店页和名称保护可以作为谈判筹码。④B站 Toy 2 亿次体验量说明 B站已经在这个分发入口里，但这是平台业务的事，和代理孵化决策关系不大；需要注意的是，平台方会把用户从「记住某款游戏」变成「留在平台」，这会削弱轻量小游戏团队的长线价值，不适合作为代理对象。什么情况下会错：如果 Astrocade 或 TapTap Play 在 2027 年上半年公布可观的付费或广告收入、且月活继续增长到 3000 万以上，第①④点要改，轻量 AI 游戏可能成为新的发行品类。",
+      "impact": "高",
+      "entities": [
+        "心动",
+        "TapTap Play",
+        "Astrocade",
+        "Aippy",
+        "Valve",
+        "B站 Toy",
+        "小红书",
+        "抖音"
+      ],
+      "published_at": "2026-12-29T18:42:18+08:00"
+    },
+    {
+      "id": "hoyoarc",
+      "topic": "B站趋势",
+      "title": "米哈游 HoYoArc 把官方素材直接开放给 AI 二创并绑定 B站等平台分发，竞争点是授权而不是生成质量",
+      "source": "GameLook",
+      "link": "http://www.gamelook.com.cn/2026/12/609935/",
+      "summary_zh": "GameLook 报道，按原文全文整理。①来历：今年 6 月米哈游小范围测试「AGC 平台」，首先接入《雨之城》官方素材；年底更名 HoYoArc，仍在内测，新接入《星布谷地》《绝区零》的游戏资产。三款产品分别处在三个阶段：运营两年多的《绝区零》、刚上线的《星布谷地》、只发过一支实机 PV 的《雨之城》。②功能：三种模式「一键成片」「实机创作」「导演模式」，首页「灵感剧场」支持一键拍同款替换角色；《雨之城》的实机模式可以在 3D 地图沙盘上选点位、调用官方实机片段改编；提供选题雷达、标杆内容、热点联想，给选题打分并做风险提示；自然语言生成剧本、分镜和镜头脚本，内置剪辑工具。③分发：支持绑定 B站、抖音、小红书、快手、视频号；目前《雨之城》《绝区零》作品多出现在 B站和抖音，《星布谷地》多在小红书。④对照：B站 updream 以技能社区形式提供「原神二创流程助手」等封装好的创作流程；《原神》UGC 模块「千星奇域」已有近 10 万创作者做了 12.8 万多个关卡，累计游玩 1.2 亿小时。⑤版权背景：迪士尼等起诉 Midjourney、MiniMax；国人用 AI 做的《鬼灭之刃》同人动画在 X 获超 1700 万次观看，被索尼以侵权为由在外网下架，只剩 B站版本。⑥文章推测 HoYoArc 可能为米哈游做 AI 短剧或短内容平台铺路（属作者推测）；腾讯已有短剧小程序，网易推出天马 APP。",
+      "insight": "【以下为判断】①HoYoArc 的护城河是授权，不是生成质量：通用模型（文中列举的 GPT-6.3 Astra、可灵 4.5 等）已经能做出高质量视频，差别在于用官方资产做出的内容没有侵权风险。索尼下架 AI《鬼灭之刃》同人一事说明，未授权的 AI 二创随时可能被清理，而有授权的内容能放心推流。②这对 B站是「工具层被替代、分发层仍被需要」：HoYoArc 和 updream 在工具层直接竞争，但它目前要绑定 B站等外部平台发布，作品也主要在 B站和抖音。文章说米哈游可能自建短内容平台，这一点属于推测、待核实；真发生的话，B站在米家二创上的分发份额会被分走。③把只有 PV 的《雨之城》放进来，说明二创被当作上线前预热的工具。这能直接落到代理条款：B站代理的长线运营项目，可以在签约时约定研发方提供官方素材包，授权 B站把它们开放给 updream 等 AI 二创工具，上线前就开始积累二创内容。没有这条授权，B站以后想做同样的事要逐个项目再谈。④千星奇域的数字可以算出长尾结构：12.8 万个关卡 1.2 亿小时，平均每个关卡约 940 小时、每个创作者约 1.3 个关卡，玩家时长会集中在少数关卡上，二创平台的价值在于给头部创作者持续激励。什么情况下会错：如果 HoYoArc 2027 年开放测试后在自家 App 内提供流量激励并限制外部分发，或 B站上 HoYoArc 作品的播放量明显低于同类手工二创，第②③点要修正。",
+      "impact": "高",
+      "entities": [
+        "米哈游",
+        "HoYoArc",
+        "雨之城",
+        "绝区零",
+        "星布谷地",
+        "B站 updream",
+        "索尼"
+      ],
+      "published_at": "2026-12-30T09:49:03+08:00"
+    },
+    {
+      "id": "endfield",
+      "topic": "大厂动向",
+      "title": "《明日方舟：终末地》一周年开发团队破千人，2.0 把硬核基建改成模拟经营",
+      "source": "GameLook",
+      "link": "http://www.gamelook.com.cn/2026/12/609923/",
+      "summary_zh": "鹰角《终末地》进入 AppMagic 2026 年全球新上线手游收入前 3；2.0 版本 2027 年 1 月 7 日上线（一周年版本），新增四张地图（含前作「罗德岛」）、新角色华法琳和肉鸽玩法「破碎协议」；集成工业系统取消电力和传送带线路设计，放置建筑即自动生产，加入部族经营要素，向模拟经营靠拢。开发团队已超 1000 人，内容团队从 5 人扩到 100 人；新总部为徐汇万科中心 T1 栋，37 层、约 9 万平方米，2027 年底搬迁。《明日方舟》11 月 1 日曾登顶国区 iOS 畅销榜。",
+      "insight": "上线一年就把最有特色的硬核基建砍成大众化的模拟经营，说明小众核心玩法撑不起大规模用户。评估长线项目时，要问研发方核心系统的复杂度能否按版本下调，以及有没有为此预留数值和美术空间。",
+      "impact": "中",
+      "entities": [
+        "鹰角",
+        "明日方舟：终末地",
+        "GRYPHLINE"
+      ],
+      "published_at": "2026-12-30T09:40:42+08:00"
+    },
+    {
+      "id": "paradox_ai",
+      "topic": "AI 与技术",
+      "title": "Paradox 据报要求员工在开发中使用生成式 AI",
+      "source": "Game Developer",
+      "link": "https://www.gamedeveloper.com/business/paradox-interactive-reportedly-mandates-generative-ai-usage-in-game-development",
+      "summary_zh": "Game Developer 报道，《十字军之王》开发商 Paradox Interactive 据报告诉员工必须在开发中使用 AI，否则将面临后果；此前《十字军之王3》玩家已因 AI 素材问题强烈不满。原文全文未读取（网站拦截），细节以报道为准。",
+      "insight": "发行商从「允许」变成「要求」用 AI，和 DoF 统计的 Steam 新作 AI 披露率 42% 一致。代理策略类或叙事类 PC 项目时，把 AI 使用范围和 Steam 披露写进尽调清单，因为这类玩家反弹最激烈。",
+      "impact": "中",
+      "entities": [
+        "Paradox Interactive",
+        "十字军之王3"
+      ],
+      "published_at": "2026-12-30T00:17:28+08:00"
+    },
+    {
+      "id": "steam_paid",
+      "topic": "平台与渠道",
+      "title": "Steam 今年 72% 的付费新作销售额不足 1000 美元，收不回 100 美元上架费",
+      "source": "机核",
+      "link": "https://www.gcores.com/articles/224155",
+      "summary_zh": "Sensor Tower 旗下 Video Game Insights 估算：截至 12 月 20 日，2026 年 Steam 新作约 3.2 万款，比 2025 年全年 +58%，日均 90 多款；约 88% 为付费游戏，11～12 月升至约 91%。付费游戏本体销售额已略高于 2025 年全年，约为 2018 年的 2.1 倍（含老游戏，未扣平台分成，不含内购、DLC、季票）。约八成付费新作售价低于 10 美元，46% 不超过 4.99 美元；约 72% 的付费新作销售额不足 1000 美元，只算 1～10 月发售的也只有约 31% 过 1000 美元；达到 1 万美元的占 13.8%，达到 100 万美元的占 1.2%；只有约 4% 高于平均值。",
+      "insight": "按 3.2 万 × 88% × 1.2% 推算，今年 Steam 销售额过 100 万美元的付费新作约 340 款，比 12-29 Newzoo 的 181 款多，差在口径（Newzoo 只算六个西方市场 1～9 月）。不管哪个口径，百万美元级新品都只有几百款，CRM 里 PC 项目的首年 100 万美元目标仍是前 1%～2% 的水平。",
+      "impact": "中",
+      "entities": [
+        "Steam",
+        "Sensor Tower",
+        "Video Game Insights"
+      ],
+      "published_at": "2026-12-30T09:05:00+08:00"
+    },
+    {
+      "id": "line_games",
+      "topic": "发行与投融资",
+      "title": "Kakao Games 向 Line Games 投资 270 亿韩元，合作全球发行 PC/主机产品",
+      "source": "PocketGamer.biz",
+      "link": "https://www.pocketgamer.biz/line-games-raises-20m-from-kakao-games/",
+      "summary_zh": "Line Games 从 Kakao Games 融资 270 亿韩元（约 2000 万美元），用于扩张 PC 和主机业务，双方将在全球发行、营销和运营上合作；Line Games 目前重点产品为《Ember and Blade》和《Quiet》。",
+      "insight": "继 12-15 收购 Me2on 股份之后，Kakao 又用股权绑定研发。韩国 PC/主机项目的全球发行权可能被 Kakao 先拿走，接触这两款产品时先确认中国区权利是否包含在内。",
+      "impact": "中",
+      "entities": [
+        "Kakao Games",
+        "Line Games",
+        "Ember and Blade",
+        "Quiet"
+      ],
+      "published_at": "2026-12-29T21:07:00+08:00"
+    },
+    {
+      "id": "jiaohun",
+      "topic": "B站趋势",
+      "title": "国产心理恐怖《叫魂》公开 Demo，日本 4Gamer、Automaton 同步报道",
+      "source": "机核",
+      "link": "https://www.gcores.com/articles/224146",
+      "summary_zh": "上海子时熄灯工作室（12AM BLACKOUT）开发的第一人称心理恐怖游戏《叫魂》12 月 29 日在 Steam 上线公开 Demo，节选「兴荣」篇；背景是 1999 年千禧年前夜的中国小镇，融合解谜与步行模拟；预计 2027 年内登陆 PC（Steam）和 PS5。4Gamer、Automaton 均做了报道和试玩，机核做了国内首次线下试玩直播。",
+      "insight": "中国本土年代恐怖题材拿到日本媒体关注，有海外发行潜力。但它是单机叙事，不是长线产品，优先级低于长线项目；发售日只写 2027 年内，发行方是否已定待核实，1 月可先问一次发行状态和 PS5 发行安排。",
+      "impact": "中",
+      "entities": [
+        "叫魂",
+        "子时熄灯工作室"
+      ],
+      "published_at": "2026-12-29T11:00:43+08:00"
+    },
+    {
+      "id": "twilight_island",
+      "topic": "市场与爆款",
+      "title": "贪玩《暮光海岛》上线一周进微信小游戏畅销榜第 10，前 20 有 8 款模拟经营",
+      "source": "GameLook",
+      "link": "http://www.gamelook.com.cn/2026/12/609889/",
+      "summary_zh": "《暮光海岛》12 月 23 日上线，三天进入微信小游戏畅销榜前 20，12 月 29 日升到第 10。12 月 28 日畅销榜前 10 中有 4 款模拟经营，前 20 中有 8 款。游戏以海岛开荒为主，角色是蘑菇和贝壳，靠孵化抽取获得。",
+      "insight": "背景信息：模拟经营已经是微信小游戏头部的主力品类，靠买量起量。和 Neo 的 PC 长线方向不重合，不作为代理目标。",
+      "impact": "中",
+      "entities": [
+        "贪玩游戏",
+        "暮光海岛",
+        "微信小游戏"
+      ],
+      "published_at": "2026-12-30T09:27:56+08:00"
+    },
+    {
+      "id": "cypher",
+      "topic": "发行与投融资",
+      "title": "土耳其 Cypher Games 完成 7500 万美元 B 轮",
+      "source": "PocketGamer.biz",
+      "link": "https://www.pocketgamer.biz/trkiyes-cypher-games-raises-75-million/",
+      "summary_zh": "土耳其 Cypher Games 完成 7500 万美元 B 轮融资，The Raine Group 和 MIT 领投，e2vc 和 Play Ventures 跟投。同日腾讯领投伊斯坦布尔工作室 Garawell Games 的少数股权（产品为《Loop Sort》《Bridge Race》，累计下载超 10 亿次）。",
+      "insight": "印证 DoF 说的「土耳其是早期融资的例外」。资金流向的是混合休闲手游，不是 Neo 的方向，只作背景。",
+      "impact": "低",
+      "entities": [
+        "Cypher Games",
+        "腾讯",
+        "Garawell Games",
+        "Raine Group"
+      ],
+      "published_at": "2026-12-29T23:52:00+08:00"
+    },
+    {
+      "id": "unity_sl",
+      "topic": "平台与渠道",
+      "title": "Unity 最大股东 Silver Lake 减持约 2.07 亿美元",
+      "source": "PocketGamer.biz",
+      "link": "https://www.pocketgamer.biz/silver-lake-sells-207m-shares-in-unity/",
+      "summary_zh": "Silver Lake 以每股 51.75 美元出售约 400 万股，12 月 14 日向 SEC 披露。Unity 历史最高股价为 2021 年 11 月 18 日的 201 美元。",
+      "insight": "现价约为高点的 26%。DoF 把「Savvy 收购 Unity」列为 2027 大胆押注之一；引擎控股方变化可能影响授权政策，对 12-15 Unity 中国起诉冰川网络这类授权纠纷是背景。",
+      "impact": "低",
+      "entities": [
+        "Unity",
+        "Silver Lake"
+      ],
+      "published_at": "2026-12-29T23:51:00+08:00"
+    }
+  ],
+  "calendar": [
+    {
+      "date": "2026-12-31",
+      "name": "法国 Pégases Awards 报名截止",
+      "type": "展会",
+      "link": "https://www.pocketgamer.biz/submissions-for-frances-pgases-awards-close-december-31st/"
+    },
+    {
+      "date": "2027-01",
+      "name": "《燕云十六声》杨紫琼合作角色开放挑战",
+      "type": "上线",
+      "link": "https://www.taptap.cn/moment/886153568468339236"
+    },
+    {
+      "date": "2027-01",
+      "name": "《Bringer》安卓技术 Alpha 测试",
+      "type": "测试",
+      "link": "https://www.gematsu.com/2026/12/bringer-mobile-tech-alpha-for-android-set-for-january-2027"
+    },
+    {
+      "date": "2027-01-07",
+      "name": "《明日方舟：终末地》2.0 一周年版本上线",
+      "type": "上线",
+      "link": "https://www.gematsu.com/2026/12/arknights-endfield-version-2-0-update-the-pallids-end-launches-january-7-2027"
+    },
+    {
+      "date": "2027-01-11",
+      "name": "Apple 与 Epic 案美国最高法院辩论",
+      "type": "平台规则",
+      "link": "https://www.deconstructoroffun.com/blog/12-gaming-predictions-for-2027"
+    },
+    {
+      "date": "2027-01-11",
+      "name": "《The End of History》结束抢先体验正式发售",
+      "type": "发售",
+      "link": "https://www.gematsu.com/2026/12/the-end-of-history-launches-january-11-2027"
+    },
+    {
+      "date": "2027-01-12",
+      "name": "《ALL PASSENGERS BUCKLE UP》Steam 正式发售",
+      "type": "发售",
+      "link": "https://www.gcores.com/articles/224111"
+    },
+    {
+      "date": "2027-01-17",
+      "name": "《失落的方舟》移交 Smilegate 运营",
+      "type": "发行变更",
+      "link": "https://www.pcgamer.com/games/mmo/lost-ark-players-its-time-to-get-ready-for-the-big-handover-in-january/"
+    },
+    {
+      "date": "2027-01-18",
+      "name": "PG Connects London（至 1 月 19 日）",
+      "type": "展会",
+      "link": "https://www.pocketgamer.biz/jane-perry-to-speak-at-pgc-london/"
+    },
+    {
+      "date": "2027-01-20",
+      "name": "《剑隐侠踪录》三端公测",
+      "type": "上线",
+      "link": "https://www.gcores.com/articles/224103"
+    },
+    {
+      "date": "2027-01-21",
+      "name": "Farlight《WonderPaws》Beta 测试",
+      "type": "测试",
+      "link": "https://automaton-media.com/articles/newsjp/20261224-486987/"
+    },
+    {
+      "date": "2027-01-25",
+      "name": "「JAPAN INDIE GAME 祭」出展报名截止",
+      "type": "展会",
+      "link": "https://www.4gamer.net/games/991/G999101/20261225071/"
+    },
+    {
+      "date": "2027-01-26",
+      "name": "《英雄联盟电竞经理》停运",
+      "type": "停服",
+      "link": "https://www.pocketgamer.biz/tencent-to-shut-down-league-of-legends-esports-manager/"
+    },
+    {
+      "date": "2027-02",
+      "name": "《神鬼寓言》预计发售",
+      "type": "发售",
+      "link": "https://www.videogameschronicle.com/features/fable-2027/"
+    },
+    {
+      "date": "2027-02-03",
+      "name": "Roblox 向得州支付首期和解款",
+      "type": "平台规则",
+      "link": "https://www.pocketgamer.biz/roblox-agrees-to-pay-texas-75m-to-settle-child-safety-lawsuit/"
+    },
+    {
+      "date": "2027-02-13",
+      "name": "「プリコネフェス2027 Starring!」线上举办",
+      "type": "发布会",
+      "link": "https://www.4gamer.net/games/387/G038749/20261225030/"
+    },
+    {
+      "date": "2027-02-17",
+      "name": "《Zeverland》Steam 抢先体验",
+      "type": "发售",
+      "link": "https://automaton-media.com/articles/newsjp/20261225-487101/"
+    },
+    {
+      "date": "2027-02-22",
+      "name": "网易《命运：群星》关闭服务器",
+      "type": "停服",
+      "link": "https://www.gcores.com/radios/223718"
+    },
+    {
+      "date": "2027-02-22",
+      "name": "《Gangstar Mirage City》停服",
+      "type": "停服",
+      "link": "https://www.pocketgamer.biz/gangstar-mirage-city-to-shut-down-in-february-2027/"
+    },
+    {
+      "date": "2027-02-25",
+      "name": "《ARIA BLUE I. 夏音》Steam 发售，首发支持简繁中文",
+      "type": "发售",
+      "link": "https://www.gcores.com/articles/224113"
+    },
+    {
+      "date": "2027-02-25",
+      "name": "《战锤40K：Dark Heresy》延期后发售",
+      "type": "发售",
+      "link": "https://www.gematsu.com/2026/12/warhammer-40000-dark-heresy-delayed-to-february-25-2027"
+    },
+    {
+      "date": "2027-03",
+      "name": "Steam「JAPAN INDIE GAME 祭」",
+      "type": "展会",
+      "link": "https://automaton-media.com/articles/newsjp/20261225-487183/"
+    },
+    {
+      "date": "2027-03",
+      "name": "AWU FullPa Games 公布首批作品",
+      "type": "发布会",
+      "link": "https://www.4gamer.net/games/991/G999101/20261224043/"
+    },
+    {
+      "date": "2027-03-09",
+      "name": "《异形：火力小队精英 2》Switch 2 版发售",
+      "type": "发售",
+      "link": "https://www.4gamer.net/games/036/G103603/20261223040/"
+    },
+    {
+      "date": "2027-03-25",
+      "name": "《WHITE ALBUM2 Visual Enhanced》发售，Steam 版首次多语言",
+      "type": "发售",
+      "link": "https://www.4gamer.net/games/069/G106976/20261224004/"
+    },
+    {
+      "date": "2027-04",
+      "name": "《机动战士高达 RG XARX-ZERO》动画开播",
+      "type": "发布会",
+      "link": "https://www.4gamer.net/games/013/G101360/20261225072/"
+    },
+    {
+      "date": "2027-04-01",
+      "name": "任天堂将 PUX 并为合并子公司",
+      "type": "并购",
+      "link": "https://www.gcores.com/articles/223984"
+    },
+    {
+      "date": "2027-04-02",
+      "name": "WePlay Expo JAPAN 2027（至 4 月 4 日，幕张）",
+      "type": "展会",
+      "link": "https://www.4gamer.net/games/991/G999110/20261225035/"
+    },
+    {
+      "date": "2027-04-15",
+      "name": "《アインシュタインより愛を込めて＋APOLLOCRISIS》Switch 版发售",
+      "type": "发售",
+      "link": "https://automaton-media.com/articles/newsjp/20261229-487711/"
+    },
+    {
+      "date": "2027-04-28",
+      "name": "《Sugar Lies》Switch 版发售",
+      "type": "发售",
+      "link": "https://www.gematsu.com/2026/12/sugar-lies-for-switch-launches-april-28-2027"
+    },
+    {
+      "date": "2027-04-30",
+      "name": "《塞尔达传说》真人电影中国内地上映",
+      "type": "发布会",
+      "link": "http://www.chuapp.com/article/291874.html"
+    },
+    {
+      "date": "2027-05",
+      "name": "《战神劳菲》发售（PS5 预购收入第一）",
+      "type": "发售",
+      "link": "http://www.gamelook.com.cn/2026/12/609731/"
+    },
+    {
+      "date": "2028-01",
+      "name": "PlayStation 新作光盘停产",
+      "type": "平台规则",
+      "link": "https://www.4gamer.net/games/999/G999903/20261208033/"
+    }
+  ],
+  "sources": [
+    {
+      "name": "GameLook",
+      "status": "ok",
+      "count": 10
+    },
+    {
+      "name": "游戏葡萄",
+      "status": "failed",
+      "count": 0,
+      "note": "公众号接口失败：\"api\"；自 12-17 起连续 14 天失败，今天为接口频率限制（登录有效）"
+    },
+    {
+      "name": "游戏葡萄（TapTap 备份）",
+      "status": "partial",
+      "count": 0,
+      "note": "游戏葡萄主信源不可用，启用备份"
+    },
+    {
+      "name": "游戏陀螺",
+      "status": "ok",
+      "count": 2
+    },
+    {
+      "name": "触乐",
+      "status": "ok",
+      "count": 3
+    },
+    {
+      "name": "机核",
+      "status": "ok",
+      "count": 20
+    },
+    {
+      "name": "GamesIndustry.biz",
+      "status": "ok",
+      "count": 0
+    },
+    {
+      "name": "TheGameBusiness",
+      "status": "ok",
+      "count": 0
+    },
+    {
+      "name": "Game Developer",
+      "status": "ok",
+      "count": 2
+    },
+    {
+      "name": "PocketGamer.biz",
+      "status": "ok",
+      "count": 11
+    },
+    {
+      "name": "GameDiscoverCo",
+      "status": "ok",
+      "count": 0
+    },
+    {
+      "name": "Deconstructor of Fun",
+      "status": "ok",
+      "count": 1
+    },
+    {
+      "name": "Naavik",
+      "status": "ok",
+      "count": 0
+    },
+    {
+      "name": "Steam News",
+      "status": "ok",
+      "count": 0
+    },
+    {
+      "name": "VGC",
+      "status": "ok",
+      "count": 3
+    },
+    {
+      "name": "Eurogamer",
+      "status": "ok",
+      "count": 4
+    },
+    {
+      "name": "Gematsu",
+      "status": "ok",
+      "count": 3
+    },
+    {
+      "name": "Automaton",
+      "status": "ok",
+      "count": 10
+    },
+    {
+      "name": "4Gamer",
+      "status": "ok",
+      "count": 24
+    },
+    {
+      "name": "PC Gamer",
+      "status": "ok",
+      "count": 16
+    },
+    {
+      "name": "CRM 日报雷达",
+      "status": "failed",
+      "count": 0,
+      "note": "proxy:HTTPError:HTTP Error 404: Not Found"
+    }
+  ]
+}
